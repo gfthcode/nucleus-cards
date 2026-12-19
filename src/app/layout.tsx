@@ -42,7 +42,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         applicationCategory: "SportsApplication", operatingSystem: "Web", inLanguage: locale, isAccessibleForFree: true, isFamilyFriendly: true,
         author: { "@type": "Organization", name: productConfig.name, url: productConfig.siteUrl }, sameAs: [productConfig.repositoryUrl], dateModified: "2026-09-14",
       }) }} />
-      <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.dataset.theme=localStorage.getItem('nucleus-theme')||'dark'}catch(e){}` }} />
+      {/* Netlify adds a newline before its comment. React treats that head text as a hydration mismatch. */}
+      <script dangerouslySetInnerHTML={{ __html: `
+        {
+          const gap = document.head.querySelector('meta[charset]')?.nextSibling;
+          if (gap?.nodeType === Node.TEXT_NODE && !gap.data.trim() && gap.nextSibling?.nodeType === Node.COMMENT_NODE) {
+            gap.remove();
+          }
+        }
+        try{document.documentElement.dataset.theme=localStorage.getItem('nucleus-theme')||'dark'}catch(e){}
+      ` }} />
     </head>
     <body><LocaleProvider initialLocale={locale}><EnglishModeGuard /><AppShell>{children}</AppShell></LocaleProvider></body>
   </html>;

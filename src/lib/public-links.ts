@@ -9,6 +9,14 @@ export function publicUrl(path: string) {
   return new URL(path, productConfig.siteUrl).href;
 }
 
+const mirror = "https://nucleus-cards-gfthcode.netlify.app";
+
+// Keep the working public mirror without ever forwarding a preview host, query, or fragment.
+export function copyTarget(canonical: string, origin: string) {
+  const url = new URL(canonical);
+  return (origin === mirror ? mirror : url.origin) + url.pathname;
+}
+
 export function shareMetadata(
   path: string,
   title: string,

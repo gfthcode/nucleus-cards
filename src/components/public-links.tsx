@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Link2, Star } from "lucide-react";
 import { productConfig } from "@/config/product";
+import { copyTarget } from "@/lib/public-links";
 import { useI18n } from "@/i18n/client";
 import styles from "./public-links.module.css";
 
@@ -30,11 +31,14 @@ export function CopyPublicLink({ url }: { url: string }) {
   const { locale } = useI18n();
   const en = locale === "en";
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+  const [manualUrl, setManualUrl] = useState("");
   async function copy() {
+    const target = copyTarget(url, window.location.origin);
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(target);
       setState("copied");
     } catch {
+      setManualUrl(target);
       setState("manual");
     }
   }
@@ -49,7 +53,7 @@ export function CopyPublicLink({ url }: { url: string }) {
       {state === "manual" && (
         <label role="status">
           {en ? "Select and copy this public link" : "请手动复制公开链接"}
-          <input readOnly value={url} onFocus={(event) => event.currentTarget.select()} />
+          <input readOnly value={manualUrl} onFocus={(event) => event.currentTarget.select()} />
         </label>
       )}
     </div>

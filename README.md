@@ -2,7 +2,7 @@
 
 **同一张文班亚马新秀卡，挂牌 ¥7,350，真的有人按这个价格买了吗？**
 
-[打开交互示例](https://nucleus-cards.vercel.app/examples/asking-vs-sold) · [查看单卡记录](https://nucleus-cards.vercel.app/cards/2#recent-sales) · [浏览行情](https://nucleus-cards.vercel.app/market) · [本地运行](#快速启动)
+[打开交互示例](https://nucleus-cards-gfthcode.netlify.app/examples/asking-vs-sold) · [备用入口](https://nucleus-cards.vercel.app/examples/asking-vs-sold) · [查看单卡记录](https://nucleus-cards.vercel.app/cards/2#recent-sales) · [浏览行情](https://nucleus-cards.vercel.app/market) · [本地运行](#快速启动)
 
 [![演示数据。文班亚马新秀卡的挂牌价为 7350 元，两笔成交样本为 6596 元和 6780 元。点击试试如何筛选。](public/nucleus-preview.png)](https://nucleus-cards.vercel.app/examples/asking-vs-sold)
 

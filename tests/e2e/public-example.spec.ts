@@ -4,6 +4,25 @@ import { productConfig } from "../../src/config/product";
 const route = "/examples/asking-vs-sold";
 const permalink = new URL(route, productConfig.siteUrl).href;
 
+test("keep the server-rendered study and hosting comment when HTML includes a spacer", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("**" + route, async (request) => {
+    const response = await request.fetch();
+    const html = (await response.text()).replace(
+      /<meta charset=[^>]+>/i,
+      (tag) => tag + "\n<!-- host marker -->",
+    );
+    await request.fulfill({ response, body: html });
+  });
+  await page.goto(route);
+  await page.getByRole("button", { name: /排除挂牌/ }).click();
+  await expect(page.getByText("¥6,596 – ¥6,780")).toBeVisible();
+  const marker = await page.evaluate(() => document.head.querySelector("meta[charset]")?.nextSibling?.nodeValue);
+  expect(marker).toBe(" host marker ");
+  expect(errors).toEqual([]);
+});
+
 test("share a public card study without forwarding query parameters", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(route + "?ref=test-only#price");

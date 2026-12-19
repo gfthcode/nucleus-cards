@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("homepage capability hierarchy adapts to mobile", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const grid = page.locator("#features [class*='featureGrid']");
   const firstCard = grid.locator(":scope > a").first();
@@ -15,8 +15,8 @@ test("homepage capability hierarchy adapts to mobile", async ({ page }) => {
   });
 
   expect(await grid.locator(":scope > a").count()).toBe(3);
-  expect(desktopLayout.columns).toBe(2);
-  expect(desktopLayout.firstCardRowEnd).toBe("span 2");
+  expect(desktopLayout.columns).toBe(3);
+  expect(desktopLayout.firstCardRowEnd).toBe("auto");
 
   await page.setViewportSize({ width: 390, height: 844 });
 
@@ -31,4 +31,7 @@ test("homepage capability hierarchy adapts to mobile", async ({ page }) => {
   expect(mobileLayout.columns).toBe(1);
   expect(mobileLayout.firstCardRowEnd).toBe("auto");
   await expect(firstCard).toBeVisible();
+  await expect(page.locator('header a[data-analytics-event="github_clicked"]')).toBeVisible();
+  await expect(page.locator('a[href="/examples/asking-vs-sold"]').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

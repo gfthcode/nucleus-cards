@@ -1,5 +1,6 @@
 "use client";
 
+import { examplePath } from "@/lib/public-links";
 import Link from "next/link";
 import { ArrowUpRight, MoveRight } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -29,7 +30,10 @@ export function EditorialIntro({ rows }: { rows: IntroRow[] }) {
       <span className={styles.introEyebrow}>{copy.eyebrow}</span>
       <h2 id="editorial-intro-title"><span>{copy.lineOne}</span><em>{copy.lineTwo}</em><span>{copy.lineThree}</span></h2>
       <p>{copy.description}</p>
-      <Link className={styles.introLink} href="/market">{copy.action} <ArrowUpRight size={15} /></Link>
+      <div className={styles.introActions}>
+        <Link className={styles.introLink} href="/market">{copy.action} <ArrowUpRight size={15} /></Link>
+        <Link className={styles.introLink} href={examplePath}>{locale === "en" ? "Asking vs. sold" : "看文班亚马卡的成交示例"} <ArrowUpRight size={15} /></Link>
+      </div>
     </div>
     <div className={styles.introStage}>
       <div className={styles.introStageTopline}><span>{copy.signal}</span><span>{String(activeIndex + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}</span></div>

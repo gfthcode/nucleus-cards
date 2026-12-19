@@ -1,3 +1,4 @@
+import { examplePath } from "@/lib/public-links";
 import type { MetadataRoute } from "next";
 import { cards, players, teams } from "@/lib/demo-data";
 import { productConfig } from "@/config/product";
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/methodology", 0.7, "monthly"],
   ] as const;
   return [
+    { url: `${base}${examplePath}`, changeFrequency: "monthly", priority: 0.85 },
     ...coreRoutes.map(([path, priority, changeFrequency]) => ({
       url: `${base}${path}`,
       lastModified: snapshotDate,

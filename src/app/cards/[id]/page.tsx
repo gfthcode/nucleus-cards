@@ -1,3 +1,5 @@
+import { shareMetadata } from "@/lib/public-links";
+import { getLocale } from "@/i18n/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CardDetailHero } from "@/components/card-detail-hero";
@@ -26,14 +28,11 @@ export async function generateMetadata({
   const card = getCard(id);
   const player = card ? getPlayer(card.playerId) : undefined;
   if (!card || !player) return { title: "卡片不存在" };
-  const title = `${player.name} ${card.releaseYear} ${card.productLine} ${card.cardNumber}`;
-  const description = `${card.parallel} · ${card.condition === "graded" ? `${card.gradingCompany} ${card.grade}` : "裸卡"} · Nucleus Cards 演示行情`;
-  return {
-    title,
-    description,
-    openGraph: { title, description, images: [] },
-    twitter: { card: "summary", title, description, images: [] },
-  };
+  const en = (await getLocale()) === "en";
+  const grade = card.condition === "graded" ? `${card.gradingCompany} ${card.grade}` : (en ? "Raw" : "裸卡");
+  const title = `${player.name} · ${card.releaseYear} ${card.productLine} ${card.cardNumber}`;
+  const description = [card.parallel, grade, en ? "Demo sales and asking price" : "演示成交样本与在售标价"].join(" · ");
+  return { title, description, ...shareMetadata(`/cards/${card.id}`, title, description, en) };
 }
 
 export default async function CardPage({ params }: PageProps<"/cards/[id]">) {

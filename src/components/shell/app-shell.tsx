@@ -1,5 +1,7 @@
 "use client";
 
+import { RepositoryLink } from "@/components/public-links";
+import { examplePath } from "@/lib/public-links";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,6 +24,7 @@ import { RelatedSiteCard } from "@/components/related-site-card";
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { t } = useI18n();
+  if (pathname === examplePath) return <><Analytics />{children}</>;
   if (pathname === "/") return <><Analytics /><MarketingChrome>{children}</MarketingChrome><PwaRegister /></>;
   return <>
     <Analytics />
@@ -42,7 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className={styles.disclaimer}><ShieldCheck size={14} aria-hidden /><span>{t("shell.disclaimer")}</span><Link href="/methodology">{t("common.dataMethodology")}</Link></div>
       <DataTrustBar />
       <div id="main-content" className={styles.content}>{children}</div>
-      <RelatedSiteCard compact /><footer className={styles.footer}><p>{t("shell.disclaimer")}</p><Link href="/methodology">{t("navigation.methodology")}</Link><Link href="/settings">{t("shell.privacy")}</Link></footer>
+      <RelatedSiteCard compact /><footer className={styles.footer}><p>{t("shell.disclaimer")}</p><Link href="/methodology">{t("navigation.methodology")}</Link><Link href="/settings">{t("shell.privacy")}</Link><RepositoryLink placement="footer" /></footer>
     </div>
     <ShellMobileNavigation />
     <PwaRegister />
@@ -72,12 +75,12 @@ function MarketingChrome({ children }: { children: React.ReactNode }) {
       <div className={marketingStyles.marketingActions}>
         <span className={marketingStyles.marketingCurrent} aria-live="polite"><small>{t("shell.current")}</small><b>{t(activeSection.labelKey)}</b></span>
         <LanguageSwitcher />
-        <a href="https://github.com/gfthcode/nucleus-cards" target="_blank" rel="noreferrer">GitHub</a>
+        <RepositoryLink placement="header" />
         <Link href="/market">{t("shell.enterApp")}</Link>
       </div>
     </header>
     <div id="main-content" className={marketingStyles.marketingContent}>{children}</div>
     <nav className={marketingStyles.marketingMobileNav} aria-label={t("shell.mobileNavigation")}><Link href="/">{t("navigation.home")}</Link><Link href="/market">{t("navigation.market")}</Link><Link href="/collections/demo">{t("navigation.collection")}</Link><Link href="/analysis">AI</Link></nav>
-    <footer className={marketingStyles.marketingFooter}><div><b>{brandName}</b><span>{t("shell.footerSummary")}</span></div><nav aria-label={t("shell.mainNavigation")}><a href="#features">{t("homepage.section.featuresShort")}</a><a href="#market">{t("homepage.section.marketShort")}</a><Link href="/methodology">{t("common.dataMethodology")}</Link><Link href="/settings">{t("shell.privacy")}</Link></nav><small>{t("shell.snapshot")}</small></footer>
+    <footer className={marketingStyles.marketingFooter}><div><b>{brandName}</b><span>{t("shell.footerSummary")}</span></div><nav aria-label={t("shell.mainNavigation")}><a href="#features">{t("homepage.section.featuresShort")}</a><a href="#market">{t("homepage.section.marketShort")}</a><Link href="/methodology">{t("common.dataMethodology")}</Link><Link href="/settings">{t("shell.privacy")}</Link><RepositoryLink placement="footer" /></nav><small>{t("shell.snapshot")}</small></footer>
   </div>;
 }

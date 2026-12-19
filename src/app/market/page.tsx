@@ -1,3 +1,4 @@
+import { shareMetadata } from "@/lib/public-links";
 import type { Metadata } from "next";
 import { getLocale, getServerTranslator } from "@/i18n/server";
 import { MarketExplorer } from "@/components/market-explorer";
@@ -9,8 +10,11 @@ import { FreshnessBadge, MetricCard } from "@/components/hud/hud";
 import { getDataHealth } from "@/lib/data-health";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = getServerTranslator(await getLocale());
-  return { title: t("market.title"), description: t("market.description"), alternates: { canonical: "/market" } };
+  const locale = await getLocale();
+  const t = getServerTranslator(locale);
+  const title = t("market.title");
+  const description = t("market.description");
+  return { title, description, ...shareMetadata("/market", title, description, locale === "en") };
 }
 
 export default async function MarketPage() {

@@ -17,3 +17,12 @@ The research-agent MVP uses project-native tools and Supabase RLS rather than im
 | [rhanka/pokemon-cards](https://github.com/rhanka/pokemon-cards) | Mobile collector PWA | Reference only | A collector product benefits from clear separation between a durable personal collection and transient market assistance. Nucleus preserves private-holding boundaries in the homepage and research desk. |
 
 No external code, styles, components, or dependencies were copied. The interface refinement uses the project-native Next.js, CSS Modules, image pipeline, and Lucide dependency already present in the repository.
+
+## 2026-12-19 — Public card example and repository discovery
+
+| Repository | Reference inspected | Decision |
+| --- | --- | --- |
+| [tcgdex/cards-database](https://github.com/tcgdex/cards-database) | README, multilingual card schema and contribution path | Offer a single card identity and a bilingual example above setup instructions. Keep all card data local to the existing demo. |
+| [swar/nba_api](https://github.com/swar/nba_api) | README, examples, static player lookup | Link a reproducible example directly to its method and source records. Retain the existing IDs and avoid new live-data dependencies. |
+
+Both are design references. No implementation, data, artwork or dependency was imported. The new diagram uses the existing public demo amounts. The share button builds a public permalink and discards query strings and fragments.

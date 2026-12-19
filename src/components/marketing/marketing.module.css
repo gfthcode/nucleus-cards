@@ -131,3 +131,20 @@
 /* Keep editorial hero type readable on the light canvas. */
 .marketingHome.marketingHome .heroCopy h1 span{color:#261a1a}
 .marketingHome.marketingHome .heroCopy h1 span:nth-child(2){color:#7e2931}
+
+.marketingShell .marketingCurrent b {color:#462923}
+.marketingShell .marketingCurrent small {color:#715952}
+@media (max-width: 620px) {
+  .marketingShell .marketingActions .marketingCurrent,
+  .marketingShell .marketingActions :global(.language-switcher) {display:none}
+  .marketingShell .marketingActions a[data-analytics-event="github_clicked"] {
+    display:inline-flex; background:none; color:#622c2b; padding:8px 3px;
+    font-size:.7rem; letter-spacing:0; text-transform:none; gap:4px;
+  }
+  .marketingShell .marketingActions {gap:5px}
+}
+@media (max-width: 359px) {
+  .marketingShell .marketingHeader {gap:10px 5px; padding-inline:10px}
+  .marketingShell .marketingBrand img {width:25px; height:25px}
+  .marketingShell .marketingActions a:last-child {padding-inline:7px}
+}

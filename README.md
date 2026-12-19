@@ -1,4 +1,18 @@
-# Nucleus Cards
+# Nucleus Cards · NBA 球星卡研究
+
+**同一张文班亚马新秀卡，挂牌 ¥7,350，真的有人按这个价格买了吗？**
+
+[打开交互示例](https://nucleus-cards.vercel.app/examples/asking-vs-sold) · [查看单卡记录](https://nucleus-cards.vercel.app/cards/2#recent-sales) · [浏览行情](https://nucleus-cards.vercel.app/market) · [本地运行](#快速启动)
+
+[![演示数据。文班亚马新秀卡的挂牌价为 7350 元，两笔成交样本为 6596 元和 6780 元。点击试试如何筛选。](public/nucleus-preview.png)](https://nucleus-cards.vercel.app/examples/asking-vs-sold)
+
+[Try the bilingual demo](https://nucleus-cards.vercel.app/examples/asking-vs-sold) and select **EN**. Separate a seller’s asking price from two illustrative sales of the same NBA rookie card. Explore the sample range, inspect the records and share a public link. No account or API key is needed for this example.
+
+示例中的三条记录均为演示数据。排除卖家报价后，两笔成交相差 ¥184。样本少时先看区间，无法据此推断真实市价。计算逻辑见 [market-math.ts](src/lib/market-math.ts)，页面实现见 [price-example.tsx](src/app/examples/asking-vs-sold/price-example.tsx)。
+
+如果这个示例对你有用，可以点右上角 **Star** 收藏仓库。想了解这位球员在场上的表现，可以去 [CourtMatch 看文班亚马和格林的直接对位](https://gfthcode.github.io/courtmatch-analytics/duel/)。
+
+## 项目简介
 
 面向中国内地与中国香港 NBA 球星卡收藏者的行情监控、持仓管理与辅助分析 MVP。项目采用 Next.js App Router、TypeScript、Supabase 数据模型、Zod、Recharts、Vitest 与 Playwright；没有任何外部账号或 API Key 时也能以确定性的演示数据完整运行。
 
@@ -140,4 +154,4 @@ docs/                  架构、API、授权与截图说明
 
 ## 贡献
 
-请先阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。项目尚未选择开源协议，因此没有添加 LICENSE；在明确授权前不要将代码视为已获得开源许可。
+请先阅读 [贡献指南](CONTRIBUTING.md)和仓库中的 [MIT License](LICENSE)。提交问题时请附复现步骤、卡片编号和可公开核验的来源。请勿上传私有持仓、交易凭证或未经授权的图片。

@@ -1,3 +1,4 @@
+import { shareMetadata } from "@/lib/public-links";
 import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/shell/app-shell";
 import { productConfig } from "@/config/product";
@@ -21,10 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: productConfig.name,
     publisher: productConfig.name,
     category: "sports",
-    alternates: { canonical: "/" },
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
-    openGraph: { type: "website", locale: english ? "en_US" : "zh_CN", url: productConfig.siteUrl, siteName: productConfig.name, title, description, images: [{ url: "/icon.svg", width: 512, height: 512, alt: "Nucleus Cards" }] },
-    twitter: { card: "summary", title, description, images: ["/icon.svg"] },
+    ...shareMetadata("/", title, description, english),
     manifest: "/manifest.webmanifest",
     icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon.svg", sizes: "512x512", type: "image/svg+xml" }], shortcut: "/icon.svg", apple: "/icon.svg" },
   };

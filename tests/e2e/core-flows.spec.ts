@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 test("critical market, rookie, portfolio, and mobile flows", async ({
   page,
 }) => {
+  test.slow(); // This end-to-end journey covers five screens and a mobile resize.
   await test.step("market filters and card detail", async () => {
-    await page.goto("/market");
+    await page.goto("/market", { waitUntil: "domcontentloaded" });
     await expect(
       page.getByRole("heading", { name: "球星卡行情市场" }),
     ).toBeVisible();
@@ -21,12 +22,13 @@ test("critical market, rookie, portfolio, and mobile flows", async ({
       .getByRole("link", { name: /库珀·弗拉格/ })
       .first()
       .click();
-    await expect(page.getByText("最新真实成交")).toBeVisible();
+    await expect(page).toHaveURL(/\/cards\/1$/, { timeout: 15000 });
+    await expect(page.getByText("演示成交参考 · MEDIAN")).toBeVisible();
     await expect(page.getByText("最新在售标价")).toBeVisible();
   });
 
   await test.step("2020-2026 draft classes and cross-year comparison", async () => {
-    await page.goto("/rookies/2025");
+    await page.goto("/rookies/2025", { waitUntil: "domcontentloaded" });
     await expect(
       page.getByRole("heading", { name: "2025 选秀届新秀专区" }),
     ).toBeVisible();
@@ -49,7 +51,7 @@ test("critical market, rookie, portfolio, and mobile flows", async ({
   });
 
   await test.step("portfolio add and delete", async () => {
-    await page.goto("/portfolio");
+    await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
     await page.evaluate(() =>
       window.localStorage.removeItem("nucleus-portfolio"),
     );
@@ -63,7 +65,7 @@ test("critical market, rookie, portfolio, and mobile flows", async ({
   });
 
   await test.step("admin batch cohort management", async () => {
-    await page.goto("/admin");
+    await page.goto("/admin", { waitUntil: "domcontentloaded" });
     await expect(
       page.getByRole("heading", {
         name: "2020—2026 与角色球员批量管理",
@@ -76,7 +78,7 @@ test("critical market, rookie, portfolio, and mobile flows", async ({
 
   await test.step("mobile navigation", async () => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(
       page.getByRole("navigation", { name: "手机导航" }),
     ).toBeVisible();

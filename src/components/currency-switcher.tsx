@@ -17,9 +17,11 @@ function readStoredCurrency(locale: "zh-CN" | "en"): Currency {
 
 export function CurrencyValue({
   cny,
+  upperCny,
   className,
 }: {
   cny?: number;
+  upperCny?: number;
   className?: string;
 }) {
   const { locale } = useI18n();
@@ -53,6 +55,8 @@ export function CurrencyValue({
 
   const choices = useMemo<Currency[]>(() => locale === "en" ? ["USD"] : ["CNY", "HKD"], [locale]);
   const displayCurrency: Currency = locale === "en" ? "USD" : currency === "USD" ? "CNY" : currency;
+  const formatted = (value: number) => symbols[displayCurrency] +
+    (value * rates[displayCurrency]).toLocaleString(locale === "en" ? "en-US" : "zh-CN", { maximumFractionDigits: 0 });
   return (
     <div className={`currency-value ${className ?? ""}`}>
       <div role="group" aria-label="显示币种">
@@ -74,10 +78,8 @@ export function CurrencyValue({
         <b className="no-data">暂无可信成交数据</b>
       ) : (
         <b>
-          {symbols[displayCurrency]}
-          {(cny * rates[displayCurrency]).toLocaleString(undefined, {
-            maximumFractionDigits: 0,
-          })}
+          {formatted(cny)}
+          {upperCny != null && upperCny !== cny && " – " + formatted(upperCny)}
         </b>
       )}
       <small>{rateSource === "live"

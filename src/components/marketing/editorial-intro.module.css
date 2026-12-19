@@ -2,3 +2,6 @@
 @media(max-width:1000px){.editorialIntro{gap:30px;grid-template-columns:.85fr 1.15fr}.introCard{left:calc(50% + (var(--intro-index) - (var(--intro-total) - 1) / 2) * min(18vw,150px))}}
 @media(max-width:620px){.editorialIntro{gap:26px;grid-template-columns:1fr;min-height:0;padding:48px 0 42px}.introCopy{max-width:390px}.introCopy h2{font-size:clamp(3.6rem,18vw,5.2rem)}.introCopy p{font-size:.9rem}.introOrbit{height:276px}.introOrbitLine{height:220px;top:24px;width:90%}.introCard{left:calc(50% + (var(--intro-index) - (var(--intro-total) - 1) / 2) * 22vw);top:calc(32px + (var(--intro-index) % 2) * 20px);width:27vw}.introCardLabel{padding:7px}.introCardLabel b{font-size:.56rem}.introCardLabel small{font-size:.36rem}.introStamp{height:66px;top:111px;width:66px}.introStamp span{font-size:.95rem}.introStamp small{font-size:.3rem}.introProgress{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.introCopy h2 span,.introCopy h2 em{animation:none}.introCard{transition:none}.introCard:hover,.introCardActive{transform:translateX(-50%) rotate(0deg)}}
+
+.introActions {display:flex; align-items:center; flex-wrap:wrap; gap:12px 22px; margin-top:24px}
+.introActions .introLink {margin-top:0; min-height:34px}

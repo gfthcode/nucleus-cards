@@ -1,4 +1,32 @@
 import { test, expect, type Page } from "@playwright/test";
+import catalog from "../../src/data/public-card-photos.json";
+
+test("retries the same reviewed card once if the CDN is temporarily unavailable", async ({
+  page,
+}) => {
+  const id = "202609027C240427";
+  const photo = catalog.records.find((record) => record.sourceId === id)!;
+  let attempts = 0;
+  await page.route(photo.imageUrl, async (route) => {
+    attempts += 1;
+    if (attempts === 1) return route.abort("connectionreset");
+    // Local test fixture keeps this recovery check independent of the remote host.
+    return route.fulfill({
+      path: "public/icon.svg",
+      contentType: "image/svg+xml",
+    });
+  });
+  await open(page, "/market");
+  const image = page
+    .getByTestId("market-gallery")
+    .locator(`[data-card-id="photo-${id}"] img`);
+  await expect.poll(() => attempts).toBe(2);
+  await expect(image).toHaveAttribute("src", photo.imageUrl);
+  await expect
+    .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+    .toBeGreaterThan(0);
+  expect(attempts).toBe(2);
+});
 
 async function open(page: Page, path: string) {
   const response = await page.goto(path, { waitUntil: "domcontentloaded" });
@@ -9,6 +37,7 @@ async function open(page: Page, path: string) {
     await expect(page.locator("#market-search")).toHaveAttribute(
       "aria-busy",
       "false",
+      { timeout: 15000 },
     );
   } else {
     await page.waitForLoadState("load");
@@ -60,6 +89,12 @@ test("keeps a comparison across filters and restores it from a shared URL", asyn
   const dialog = page.getByRole("dialog", { name: "球星卡对比" });
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('a[href^="/analysis?card="]')).toHaveCount(2);
+  const matchup = dialog.getByRole("link", { name: /CourtMatch/ });
+  await expect(matchup).toHaveAttribute(
+    "href",
+    "https://gfthcode.github.io/courtmatch-analytics/matchups/player/?season=2026-27&type=regular&leftPlayer=1641705&rightPlayer=1628983",
+  );
+  await expect(matchup).toHaveAttribute("rel", "noreferrer");
   await expect(dialog.locator("thead th").last()).toBeInViewport({
     ratio: 0.95,
   });
@@ -91,6 +126,7 @@ test("keeps all three card columns in view down to a 320px phone", async ({
   const dialog = page.getByRole("dialog", { name: "球星卡对比" });
   const region = dialog.getByRole("region");
   await expect(dialog.locator("thead th")).toHaveCount(4);
+  await expect(dialog.getByRole("link", { name: /CourtMatch/ })).toHaveCount(0);
   for (const width of [768, 390, 320]) {
     await page.setViewportSize({ width, height: 784 });
     await expect(dialog.locator("thead th").last()).toBeInViewport({
@@ -257,4 +293,64 @@ test("opens the reviewed source collection and retains the exact card record", a
     "https://cardpricer.co/api/v1/cards/a11aea1d-9482-4095-8725-cd69a977f342",
   );
   await expect(page.locator("main")).toContainText("暂无已核验成交价格");
+});
+
+test("keeps season evidence and market windows independent on desktop and mobile", async ({
+  page,
+}) => {
+  await open(page, "/analysis?card=photo-202609027C240427");
+  const panel = page.getByRole("region", { name: /赛季表现/ });
+  await expect(panel).toContainText("2026-27");
+  await expect(panel).toContainText("2026-12-18");
+  await expect(panel).toContainText("1545.4");
+  const box = panel.getByRole("group", { name: "常规赛场均" });
+  await expect(box).toContainText("PBPStats");
+  await expect(box).toContainText("2026-12-08");
+  await expect(box).toContainText("31.4");
+  await expect(
+    panel.getByRole("link", { name: "查看球员对位" }),
+  ).toHaveAttribute(
+    "href",
+    "https://gfthcode.github.io/courtmatch-analytics/matchups/?season=2026-27&type=regular&player=1641705",
+  );
+  await page.getByRole("button", { name: "90 天", exact: true }).click();
+  await expect(box).toContainText("31.4");
+  const selector = page.getByRole("combobox", { name: "研究卡片" });
+  await selector.selectOption("photo-2026081816C227516");
+  await expect(box).toContainText("31.6");
+  await expect(panel).toContainText("1612.4");
+  await expect(panel).not.toContainText("1545.4");
+  await selector.selectOption("photo-202609101C251645");
+  await expect(panel).toContainText("2025-26");
+  await expect(panel).toContainText("仅作历史背景");
+  await expect(box).toHaveCount(0);
+  await selector.selectOption("photo-2023071341C679");
+  await expect(panel.getByRole("link")).toHaveCount(0);
+  await expect(panel).toContainText("暂无唯一匹配");
+});
+
+test("waits for interaction handlers before offering player tabs", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const paused = new Promise<void>((done) => {
+    release = done;
+  });
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await paused;
+    await route.continue();
+  });
+  const tab = page.getByRole("button", { name: "球员数据", exact: true });
+  try {
+    await page.goto("/players/nba-1641705", { waitUntil: "commit" });
+    await expect(tab).toBeDisabled();
+  } finally {
+    release();
+  }
+  await expect(tab).toBeEnabled({ timeout: 15000 });
+  await tab.click();
+  await expect(page.getByRole("group", { name: "常规赛场均" })).toContainText(
+    "31.4",
+  );
+  await expect(page.locator("#main-content")).toContainText("2026-12-18");
 });

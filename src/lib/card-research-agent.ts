@@ -46,6 +46,13 @@ export type CollectionContext = {
   positionQuantity: number;
 };
 
+/** Check private records only for questions that ask for a collection or position match. */
+export function asksForHoldings(question: string) {
+  return /重复(吗|了|持有|收藏|购买|入手|买|卡)|查重|买重|我的?(?:收藏里|收藏中|藏品|卡册|持仓|持有|已[有买]|买过|收过|有没有|有几张|有多少张)|我的收藏|我(?:已经|之前|是否|现在)?(?:有这张|收藏过|买过|收过|持有|拥有)|查(?:一下|看)?(?:持仓|收藏记录)|是否(?:已|有)(?:买|收|持有|入手|拥有)|\b(duplicate|my (?:portfolio|holdings|collection|cards)|do i (?:already )?(?:own|have|hold)|have i (?:bought|collected))\b/i.test(
+    question,
+  );
+}
+
 function formatPrice(value: number | undefined) {
   return value == null
     ? "暂无"
@@ -69,11 +76,35 @@ export function researchCard(
   if (!card || !player) return null;
 
   const now = new Date().toISOString();
-  const context = getCourtMatchPlayerContext(player.name);
-  const cardDate = card.photoEvidence?.retrievedAt ?? (card.demo?productConfig.demoUpdatedAt:now);
-  const isDuplicateQuestion = /重复|已有|持仓|收藏|duplicate|portfolio/i.test(
-    question,
-  );
+  const context = getCourtMatchPlayerContext(player.name, player.id);
+  const box = context?.boxScore;
+  const isPerformanceQuestion =
+    /赛季|表现|场均|得分|篮板|助攻|对位|球场|season|matchup|performance|points per game|box score/i.test(
+      question,
+    );
+  const english = !/[\u4e00-\u9fff]/.test(question);
+  const scored =
+    context?.offensePointsPer100MatchupPossessions?.toFixed(1) ?? "—";
+  const allowed =
+    context?.defensePointsAllowedPer100MatchupPossessions?.toFixed(1) ?? "—";
+  const matchupLine = context
+    ? english
+      ? `${player.name} · ${context.season}${context.status === "stale" ? " (archive)" : ""} · ${context.lastUpdated.slice(0, 10)}. Points scored / allowed per 100 matchup possessions: ${scored} / ${allowed} across ${context.offenseMatchupPossessions} offensive and ${context.defenseMatchupPossessions} defensive possessions.`
+      : `${player.name} · ${context.season}${context.status === "stale" ? " 历史赛季" : ""}，截至 ${context.lastUpdated.slice(0, 10)}。每百对位回合得 ${scored} 分、失 ${allowed} 分，分别覆盖 ${context.offenseMatchupPossessions} 个进攻回合和 ${context.defenseMatchupPossessions} 个防守回合。`
+    : english
+      ? "No unique matchup record for this player."
+      : player.name + " 暂无唯一匹配的对位数据。";
+  const boxLine = box
+    ? english
+      ? `PBPStats · ${box.updatedAt.slice(0, 10)} · ${box.gamesPlayed} games. Per game: ${box.pointsPerGame.toFixed(1)} PTS, ${box.reboundsPerGame.toFixed(1)} REB and ${box.assistsPerGame.toFixed(1)} AST in ${box.minutesPerGame.toFixed(1)} minutes.`
+      : `PBPStats 截至 ${box.updatedAt.slice(0, 10)} 共 ${box.gamesPlayed} 场，场均 ${box.minutesPerGame.toFixed(1)} 分钟、${box.pointsPerGame.toFixed(1)} 分、${box.reboundsPerGame.toFixed(1)} 篮板、${box.assistsPerGame.toFixed(1)} 助攻。`
+    : english
+      ? "No matched per-game data."
+      : "没有对应的场均统计。";
+  const cardDate =
+    card.photoEvidence?.retrievedAt ??
+    (card.demo ? productConfig.demoUpdatedAt : now);
+  const isDuplicateQuestion = asksForHoldings(question);
   const isEvidenceQuestion = /证据|成交|行情|样本|价格|sales|evidence/i.test(
     question,
   );
@@ -95,14 +126,18 @@ export function researchCard(
   const evidence = [
     {
       label: "卡片身份核验",
-      source: card.photoEvidence?.sourceName??"Nucleus 卡片目录",
+      source: card.photoEvidence?.sourceName ?? "Nucleus 卡片目录",
       updatedAt: cardDate,
       status: card.demo ? ("demo" as const) : ("limited" as const),
-      detail: `${card.releaseYear} ${card.productLine} · ${card.parallel==="Unspecified"?"版本未披露":card.parallel} · 卡号 ${card.cardNumber}${card.grade ? ` · ${card.gradingCompany} ${card.grade}` : ""}`,
+      detail: `${card.releaseYear} ${card.productLine} · ${card.parallel === "Unspecified" ? "版本未披露" : card.parallel} · 卡号 ${card.cardNumber}${card.grade ? ` · ${card.gradingCompany} ${card.grade}` : ""}`,
     },
     {
       label: "市场样本",
-      source: card.demo ? "Nucleus 演示市场指标" : card.sales30d?"Nucleus 已核验成交汇总":"目录未提供成交",
+      source: card.demo
+        ? "Nucleus 演示市场指标"
+        : card.sales30d
+          ? "Nucleus 已核验成交汇总"
+          : "目录未提供成交",
       updatedAt: cardDate,
       sampleSize: card.sales30d,
       status: card.demo
@@ -121,21 +156,44 @@ export function researchCard(
         : card.listingsCount < 4
           ? ("limited" as const)
           : ("verified" as const),
-      detail: !card.demo && !card.sales30d && !card.listingsCount ? "暂无挂牌和成交依据，无法评估流动性。" : `当前 ${card.listingsCount} 条挂牌记录；流动性 ${card.liquidity}/100。挂牌价不能替代真实成交价。`,
+      detail:
+        !card.demo && !card.sales30d && !card.listingsCount
+          ? "暂无挂牌和成交依据，无法评估流动性。"
+          : `当前 ${card.listingsCount} 条挂牌记录；流动性 ${card.liquidity}/100。挂牌价不能替代真实成交价。`,
     },
     {
       label: "球员上下文",
-      source: context ? "CourtMatch Analytics · " + context.season : player.demo ? "Nucleus 演示球员资料" : "NBA.com 名单快照",
-      updatedAt: context?.lastUpdated ?? (player.demo?productConfig.demoUpdatedAt:rosterUpdatedAt),
-      status: !context&&player.demo ? ("demo" as const) : ("limited" as const),
-      detail: context ? player.name+" · 历史对位每百回合得分 "+(context.offensePointsPer100MatchupPossessions?.toFixed(1)??"—")+"，失分 "+(context.defensePointsAllowedPer100MatchupPossessions?.toFixed(1)??"—")+"。仅作赛场背景。" : player.name+" · 暂无唯一匹配的对位数据，未推断热度或伤病。",
+      source: context
+        ? "CourtMatch Analytics · " + context.season
+        : player.demo
+          ? "Nucleus 演示球员资料"
+          : "NBA.com 名单快照",
+      updatedAt:
+        context?.lastUpdated ??
+        (player.demo ? productConfig.demoUpdatedAt : rosterUpdatedAt),
+      status:
+        !context && player.demo ? ("demo" as const) : ("limited" as const),
+      detail: matchupLine,
     },
+    ...(box && context
+      ? [
+          {
+            label: "赛季场均",
+            source:
+              "CourtMatch Analytics · " + context.season + " · " + box.source,
+            status: "limited" as const,
+            sampleSize: box.gamesPlayed,
+            updatedAt: box.updatedAt,
+            detail: boxLine,
+          },
+        ]
+      : []),
   ];
 
   const ownership = collection.collectionQuantity + collection.positionQuantity;
   const ownershipLine =
     ownership > 0
-      ? `你的私有收藏记录中有 ${ownership} 件匹配持有记录（收藏 ${collection.collectionQuantity}、持仓 ${collection.positionQuantity}）；这只用于核对重复，不会向其他用户公开。`
+      ? `你的私有收藏中有 ${collection.collectionQuantity} 张匹配记录，持仓中有 ${collection.positionQuantity} 张。两处可能指向同一张卡，请核对后再添加。`
       : "你的私有收藏和持仓中未发现匹配记录；这不代表你未在其他平台持有。";
   const baseConclusion =
     observation === "supportive"
@@ -146,10 +204,21 @@ export function researchCard(
           ? "当前可用成交样本或完整度不足，系统不能形成可靠的行情判断。"
           : "现有指标没有形成一致方向，结论应保持中性并等待新增成交证据。";
   const answer = isDuplicateQuestion
-    ? `${ownershipLine} ${baseConclusion}`
-    : isEvidenceQuestion
-      ? `${baseConclusion} 目前最有用的证据是身份、成交样本、挂牌/流动性和球员上下文；其中演示或样本不足的来源不能被当作真实历史成交。`
-      : `${baseConclusion} ${ownershipLine}`;
+    ? (english
+        ? `This card matches ${collection.collectionQuantity} in your collection and ${collection.positionQuantity} in your portfolio. These records may refer to the same item.`
+        : ownershipLine) +
+      (isPerformanceQuestion ? " " + matchupLine + " " + boxLine : "")
+    : isPerformanceQuestion
+      ? [
+          matchupLine,
+          boxLine,
+          english
+            ? "On-court statistics do not establish card prices."
+            : "赛场数据仅供研究，无法据此推算卡价。",
+        ].join(" ")
+      : isEvidenceQuestion
+        ? `${baseConclusion} 目前最有用的证据是身份、成交样本、挂牌/流动性和球员上下文；其中演示或样本不足的来源不能被当作真实历史成交。`
+        : baseConclusion;
 
   return researchResponseSchema.parse({
     title: `${player.displayNameZh} · ${card.releaseYear} ${card.brand} 研究`,
@@ -187,13 +256,17 @@ export function researchCard(
       {
         name: "player_context",
         status: "read-only",
-        summary: "核对球员目录与 CourtMatch 历史对位",
+        summary: "核对球员身份、赛季对位和场均统计",
       },
-      {
-        name: "collection_match",
-        status: "read-only",
-        summary: "仅在当前登录用户的私有收藏与持仓内核对重复",
-      },
+      ...(isDuplicateQuestion
+        ? [
+            {
+              name: "collection_match",
+              status: "read-only",
+              summary: "仅在当前登录用户的私有收藏与持仓内核对重复",
+            },
+          ]
+        : []),
     ],
     disclaimer: productConfig.disclaimer,
     generatedAt: now,

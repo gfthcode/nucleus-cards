@@ -1,0 +1,55 @@
+.strip,
+.empty {
+  color: var(--copy);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 14px 0;
+}
+.strip {
+  container-type: inline-size;
+}
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 16px;
+  flex-wrap: wrap;
+}
+.heading > span:first-child {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 10px;
+  padding: 15px 0;
+  gap: 12px 0;
+  background: var(--tint);
+  border-radius: 9px;
+}
+.metrics > div {
+  display: grid;
+  padding: 0 clamp(12px, 2cqi, 24px);
+  gap: 4px;
+}
+.metrics > div + div {
+  border-left: 1px solid var(--edge);
+}
+.metrics strong {
+  color: var(--ink);
+  font-size: clamp(22px, 3cqi, 29px);
+  letter-spacing: -0.03em;
+  font-weight: 640;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 415px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics > div:nth-child(3) {
+    border: 0;
+  }
+}

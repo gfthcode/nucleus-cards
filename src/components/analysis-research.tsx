@@ -1,9 +1,12 @@
 "use client";
 
+import { useInteractive } from "@/components/use-interactive";
+
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, BookOpenCheck, Clock3 } from "lucide-react";
+import { SeasonLine } from "./season-line";
 import { CardVisual } from "@/components/card-visual";
 import { useI18n } from "@/i18n/client";
 import { displayPlayerName } from "@/i18n/display-names";
@@ -27,6 +30,7 @@ export function AnalysisResearch({
   queue,
 }: Props) {
   const { locale } = useI18n();
+  const interactive = useInteractive();
   const en = locale === "en";
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -89,8 +93,8 @@ export function AnalysisResearch({
           <h1>{en ? "Card research" : "卡片研究"}</h1>
           <p>
             {en
-              ? "Rule-based review of sources and historical matchups. No price predictions."
-              : "按卡片身份核对行情证据，结合历史对位数据解读。以下为规则分析，不预测价格。"}
+              ? "Rule-based review of card evidence and season performance. No price predictions."
+              : "按卡片身份核对行情证据，结合赛季表现解读。以下为规则分析，不预测价格。"}
           </p>
         </div>
         <a href="#research-desk">
@@ -103,7 +107,7 @@ export function AnalysisResearch({
           <select
             aria-label={en ? "Research card" : "研究卡片"}
             value={card.id}
-            disabled={pending}
+            disabled={pending || !interactive}
             onChange={(event) => {
               const href =
                 "/analysis?card=" +
@@ -123,6 +127,7 @@ export function AnalysisResearch({
             <button
               type="button"
               key={p}
+              disabled={!interactive}
               aria-pressed={p === period}
               onClick={() => setPeriod(p)}
             >
@@ -215,10 +220,10 @@ export function AnalysisResearch({
           </div>
         </div>
       </section>
-      <section className={styles.context}>
+      <section className={styles.context} aria-labelledby="court-season">
         <div className={styles.header}>
-          <h3>
-            {en ? "Matchup context" : "赛场对位背景"} · CourtMatch{" "}
+          <h3 id="court-season">
+            {en ? "Season performance" : "赛季表现"} · CourtMatch{" "}
             {context?.season}
           </h3>
           {context && (
@@ -227,17 +232,18 @@ export function AnalysisResearch({
               target="_blank"
               rel="noopener noreferrer"
             >
-              CourtMatch <ArrowUpRight size={15} />
+              {en ? "View matchups" : "查看球员对位"} <ArrowUpRight size={15} />
             </a>
           )}
         </div>
         {context ? (
           <>
+            <SeasonLine context={context} en={en} />
             <div className={styles.stats}>
               <div>
                 <p>
                   {en
-                    ? "Points scored / 100 possessions"
+                    ? "Points scored / 100 matchup possessions"
                     : "每 100 个对位回合得分"}
                 </p>
                 <b>
@@ -253,7 +259,7 @@ export function AnalysisResearch({
               <div>
                 <p>
                   {en
-                    ? "Points allowed / 100 possessions"
+                    ? "Points allowed / 100 matchup possessions"
                     : "每 100 个对位回合失分"}
                 </p>
                 <b>
@@ -268,10 +274,11 @@ export function AnalysisResearch({
                 </small>
               </div>
               <div>
-                <p>{en ? "Snapshot" : "数据快照"}</p>
+                <p>{en ? "Matchups as of" : "对位数据更新"}</p>
                 <b>
-                  {context.teamAbbreviation} ·{" "}
-                  {context.lastUpdated.slice(0, 10)}
+                  <time dateTime={context.lastUpdated}>
+                    {context.lastUpdated.slice(0, 10)}
+                  </time>
                 </b>
                 <small>
                   <Clock3 size={13} aria-hidden />{" "}
@@ -279,15 +286,24 @@ export function AnalysisResearch({
                     ? en
                       ? "Historical only"
                       : "仅作历史背景"
-                    : context.status}
+                    : en
+                      ? "Season teams"
+                      : "统计期球队"}{" "}
+                  · {context.teamAbbreviation}
                 </small>
               </div>
             </div>
             <small>
               {en
-                ? "Season matchup possessions, separate from box scores and card prices."
+                ? "Matchup rates exclude zero-possession records. The two sources update independently."
                 : context.metricNote}{" "}
               · {context.dataSource}
+              {context.status === "snapshot" && (
+                <a href={context.datasetUrl} target="_blank" rel="noreferrer">
+                  {en ? "Source manifest" : "数据清单"}{" "}
+                  <ArrowUpRight size={13} aria-hidden />
+                </a>
+              )}
             </small>
           </>
         ) : (
@@ -330,7 +346,7 @@ export function AnalysisResearch({
           <p key={item.source + item.label}>
             {en
               ? item.source.includes("CourtMatch")
-                ? "CourtMatch"
+                ? item.source
                 : item.label.includes("球员目录")
                   ? "NBA roster"
                   : (source?.sourceName ?? "Demo data")

@@ -1,3 +1,4 @@
+import { getCourtMatchPlayerContext } from "@/lib/courtmatch-context";
 import { CopyPublicLink } from "@/components/public-links";
 import { publicUrl } from "@/lib/public-links";
 import Link from "next/link";
@@ -28,6 +29,7 @@ export async function PhotoDetail({
   const en = locale === "en";
   const source = card.photoEvidence;
   if (!source) return null;
+  const matchup = getCourtMatchPlayerContext(player.name, player.id);
   const cardPricer = source.sourceName === "CardPricer";
   const team = player.currentTeamId ? getTeam(player.currentTeamId) : undefined;
   const name = displayPlayerName(player, locale);
@@ -162,6 +164,18 @@ export async function PhotoDetail({
             {en ? "Pick another card to compare" : "带上这张卡去对比"}{" "}
             <ArrowRight size={15} />
           </Link>
+          {matchup && (
+            <a
+              className={styles.compare}
+              href={matchup.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              CourtMatch · {matchup.season}{" "}
+              {en ? "player matchups" : "球员对位"}
+              <ArrowUpRight size={15} aria-hidden />
+            </a>
+          )}
         </div>
       </section>
       {!!related.length && (

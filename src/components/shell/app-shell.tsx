@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {t("shell.skipToContent")}
       </a>
       <aside className={styles.sidebar}>
-        <Link className={styles.brand} href="/" aria-label={productConfig.name}>
+        <Link prefetch={false} className={styles.brand} href="/" aria-label={productConfig.name}>
           <Image src="/icon.svg" alt="" width={36} height={36} unoptimized />
           <span>
             <b>NUCLEUS</b>
@@ -62,6 +62,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className={styles.canvas}>
         <header className={styles.topbar}>
           <Link
+            prefetch={false}
             className={styles.mobileBrand}
             href="/"
             aria-label={productConfig.name}
@@ -83,11 +84,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <ShieldCheck size={14} aria-hidden />
             {t("shell.disclaimer")}
           </p>
-          <Link href="/methodology">
+          <Link href="/methodology" prefetch={false}>
             <BookOpen size={14} aria-hidden />
             {t("common.dataMethodology")}
           </Link>
-          <Link href="/settings">{t("shell.privacy")}</Link>
+          <Link href="/settings" prefetch={false}>{t("shell.privacy")}</Link>
           {catalogue && (
             <a href="https://cardpricer.co" target="_blank" rel="noreferrer">
               {en ? "Photo credits" : "部分卡图来源"} · CardPricer

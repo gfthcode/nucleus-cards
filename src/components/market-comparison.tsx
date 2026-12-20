@@ -1,5 +1,7 @@
 "use client";
 
+import { useInteractive } from "@/components/use-interactive";
+
 import Link from "next/link";
 import { ExternalLink, Link2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -11,6 +13,7 @@ import {
   marketShareUrl,
   type MarketRow,
 } from "@/lib/market-browser";
+import { pairMatchupLink } from "@/lib/courtmatch-links";
 import { CardVisual } from "./card-visual";
 import { DisplayedAmount } from "./currency-switcher";
 import styles from "./market-explorer.module.css";
@@ -18,6 +21,7 @@ import styles from "./market-explorer.module.css";
 export function ShareView({ href }: { href: string }) {
   const { locale } = useI18n();
   const en = locale === "en";
+  const interactive = useInteractive();
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
   useEffect(() => {
     if (state !== "copied") return;
@@ -26,7 +30,9 @@ export function ShareView({ href }: { href: string }) {
   }, [state]);
   async function copy() {
     try {
-      await navigator.clipboard.writeText(marketShareUrl(href, location.origin));
+      await navigator.clipboard.writeText(
+        marketShareUrl(href, location.origin),
+      );
       setState("copied");
     } catch {
       setState("manual");
@@ -34,7 +40,12 @@ export function ShareView({ href }: { href: string }) {
   }
   return (
     <div className={styles.share}>
-      <button type="button" onClick={copy} aria-live="polite">
+      <button
+        type="button"
+        disabled={!interactive}
+        onClick={copy}
+        aria-live="polite"
+      >
         <Link2 size={15} aria-hidden />
         {state === "copied"
           ? en
@@ -71,6 +82,7 @@ export function MarketComparison({
   const en = locale === "en";
   const dialog = useRef<HTMLDialogElement>(null);
   const ready = cards.length >= 2;
+  const matchup = pairMatchupLink(cards.map((c) => c.tracking));
   useEffect(() => {
     const modal = dialog.current;
     if (ready && location.hash === "#compare" && !modal?.open)
@@ -251,6 +263,19 @@ export function MarketComparison({
                 ))}
               </tbody>
             </table>
+            {matchup && (
+              <a
+                className={styles.matchupLink}
+                href={matchup}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {en
+                  ? "Check head-to-head on CourtMatch"
+                  : "在 CourtMatch 查询两人对位"}
+                <ExternalLink size={15} aria-hidden />
+              </a>
+            )}
           </div>
         </div>
       </dialog>

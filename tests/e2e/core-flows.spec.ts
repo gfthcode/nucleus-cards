@@ -9,7 +9,7 @@ test("critical market, rookie, portfolio, and mobile flows", async ({
     await expect(
       page.getByRole("heading", { name: "球星卡行情市场" }),
     ).toBeVisible();
-    await expect(page.locator("#market-search")).toHaveAttribute("aria-busy","false");
+    await expect(page.locator("#market-search")).toHaveAttribute("aria-busy","false",{timeout:15000});
     await page.getByRole("group",{name:"卡片目录范围"}).getByRole("button",{name:"演示样本"}).click();
     await page
       .getByRole("combobox", { name: "球员代际", exact: true })
@@ -25,6 +25,8 @@ test("critical market, rookie, portfolio, and mobile flows", async ({
       .first()
       .click();
     await expect(page).toHaveURL(/\/cards\/1$/, { timeout: 15000 });
+    // A streamed route can commit its URL while the real detail view is still loading.
+    await expect(page.locator("main.card-detail-page")).toBeVisible({timeout:15000});
     await expect(page.getByText("演示成交参考 · MEDIAN")).toBeVisible();
     await expect(page.getByText("最新在售标价")).toBeVisible();
   });

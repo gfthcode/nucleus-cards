@@ -12,6 +12,7 @@ import {
   rosterUpdatedAt,
   publicPhotoCards,
 } from "@/lib/demo-data";
+import { getCourtMatchPlayerContext } from "@/lib/courtmatch-context";
 import { toMarketRow } from "@/lib/market-browser";
 import { photoCatalogSnapshot } from "@/lib/public-card-catalog";
 import styles from "./market.module.css";
@@ -43,13 +44,17 @@ const missing = officialRosterRecords.filter(
 const rows = [...publicPhotoCards, ...cards].flatMap((card) => {
   const player = getPlayer(card.playerId);
   if (!player) return [];
-  return [
-    toMarketRow(
-      card,
-      player,
-      player.currentTeamId ? getTeam(player.currentTeamId) : undefined,
-    ),
-  ];
+  const row = toMarketRow(
+    card,
+    player,
+    player.currentTeamId ? getTeam(player.currentTeamId) : undefined,
+  );
+  if (card.photoEvidence && !card.demo) {
+    const context = getCourtMatchPlayerContext(player.name, player.id);
+    if (context?.status === "snapshot")
+      row.tracking = { playerId: context.playerId, season: context.season };
+  }
+  return [row];
 });
 
 export default async function MarketPage() {

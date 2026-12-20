@@ -120,7 +120,7 @@ const output = {
   seasonMatchupRecordCount: seasonRows.length,
   standardPlayerStatsCount: playerStats.length,
   metricNote:
-    "进攻/防守指标由赛季球员对位记录聚合计算，不是场均数据或逐场 box score；CourtMatch 当前球员场均统计文件记录数为零。",
+    "进攻和防守指标来自该赛季的对位记录，仅供历史参考。这份归档没有收录场均数据。",
   players: contexts,
 };
 

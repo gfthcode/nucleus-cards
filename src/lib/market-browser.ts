@@ -1,3 +1,4 @@
+import type { TrackingRef } from "@/lib/courtmatch-links";
 import type { Card, Player, Team } from "@/types/domain";
 import { displayTeamName } from "@/i18n/display-names";
 import { copyTarget, publicUrl } from "@/lib/public-links";
@@ -41,6 +42,7 @@ type GalleryCard = Pick<
   >;
 };
 export type MarketRow = GalleryCard & {
+  tracking?: TrackingRef;
   player: Pick<Player, "name" | "displayNameZh" | "cohort">;
   team?: Team;
 };

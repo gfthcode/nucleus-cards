@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  asksForHoldings,
   researchQuestionSchema,
 } from "@/lib/card-research-agent";
 import {
@@ -54,6 +55,7 @@ export async function POST(
     .from("research_sessions")
     .select("id, card_id")
     .eq("id", sessionId)
+    .eq("user_id", user.id)
     .single();
   if (sessionError || !session)
     return Response.json(
@@ -61,22 +63,32 @@ export async function POST(
       { status: 404 },
     );
 
+  const privateLookup = asksForHoldings(body.data.question);
+  const readHoldings = (table: "collection_items" | "portfolio_positions") =>
+    privateLookup
+      ? supabase
+          .from(table)
+          .select("quantity")
+          .eq("user_id", user.id)
+          .eq("card_id", session.card_id)
+      : { data: [], error: null };
   const [collectionItems, positions, history] = await Promise.all([
-    supabase
-      .from("collection_items")
-      .select("quantity")
-      .eq("card_id", session.card_id),
-    supabase
-      .from("portfolio_positions")
-      .select("quantity")
-      .eq("card_id", session.card_id),
-    supabase
-      .from("research_messages")
-      .select("role, content")
-      .eq("session_id", session.id)
-      .order("created_at", { ascending: false })
-      .limit(12),
+    readHoldings("collection_items"),
+    readHoldings("portfolio_positions"),
+    privateLookup
+      ? { data: [], error: null }
+      : supabase
+          .from("research_messages")
+          .select("role, content, tool_trace")
+          .eq("session_id", session.id)
+          .order("created_at", { ascending: false })
+          .limit(12),
   ]);
+  if (collectionItems.error || positions.error)
+    return Response.json(
+      { error: "暂时无法核对个人收藏和持仓，请稍后重试。" },
+      { status: 503 },
+    );
   const collectionQuantity = (collectionItems.data ?? []).reduce(
     (sum, item) => sum + Number(item.quantity ?? 0),
     0,
@@ -87,13 +99,26 @@ export async function POST(
   );
   let response: ResearchResponse;
   try {
-    response = await researchWithLLM(session.card_id, body.data.question, {
-      collectionQuantity,
-      positionQuantity,
-    }, (history.data ?? [])
-      .reverse()
-      .filter((message) => message.role === "user" || message.role === "assistant")
-      .map((message) => ({ role: message.role, content: message.content })));
+    response = await researchWithLLM(
+      session.card_id,
+      body.data.question,
+      {
+        collectionQuantity,
+        positionQuantity,
+      },
+      (history.data ?? [])
+        .reverse()
+        .filter((message) =>
+          message.role === "user"
+            ? !asksForHoldings(message.content)
+            : message.role === "assistant" &&
+              Array.isArray(message.tool_trace) &&
+              !message.tool_trace.some(
+                (tool: { name?: string }) => tool?.name === "collection_match",
+              ),
+        )
+        .map((message) => ({ role: message.role, content: message.content })),
+    );
   } catch (error) {
     if (error instanceof ResearchProviderUnavailableError) {
       return Response.json({ error: error.message }, { status: 503 });
@@ -120,6 +145,7 @@ export async function POST(
   await supabase
     .from("research_sessions")
     .update({ updated_at: new Date().toISOString() })
-    .eq("id", session.id);
+    .eq("id", session.id)
+    .eq("user_id", user.id);
   return Response.json({ data: response });
 }

@@ -20,8 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: en ? "Card research" : "球星卡研究",
     description: en
-      ? "Review card identity, sale evidence and CourtMatch history."
-      : "核对卡片身份、成交依据和 CourtMatch 历史对位数据。",
+      ? "Review card identity, sale evidence and CourtMatch season statistics."
+      : "核对卡片身份、成交依据和 CourtMatch 赛季数据。",
     alternates: { canonical: "/analysis" },
   };
 }
@@ -45,7 +45,7 @@ export default async function AnalysisPage({
   if (!requested) notFound();
   const playerRecord = getPlayer(requested.playerId);
   if (!playerRecord) notFound();
-  const context = getCourtMatchPlayerContext(playerRecord.name);
+  const context = getCourtMatchPlayerContext(playerRecord.name, playerRecord.id);
   const provider = new DeterministicDemoAI();
   const [month, quarter] = await Promise.all([
     provider.analyze(requested, playerRecord, "7-30d", null, context),

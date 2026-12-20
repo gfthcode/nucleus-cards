@@ -1,6 +1,7 @@
 export default function Loading() {
   return (
-    <main
+    <div
+      role="status"
       className="page-shell inner-page"
       aria-busy="true"
       aria-label="加载中"
@@ -12,6 +13,6 @@ export default function Loading() {
           <div className="skeleton skeleton-card" key={index} />
         ))}
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,30 @@
+---
+name: collector-market-validation
+description: Validate the Nucleus Cards catalog, public sharing, research, portfolio and release across desktop and phone.
+---
+
+## When to use
+Use after changes to cards, roster, filters, research, comparison links, the app shell or personal holdings.
+
+## Inputs
+Clean revision, expected source manifests and dates, approved public URLs and a local production build. Use anonymous sessions or synthetic local fixtures.
+
+## Workflow
+1. Reconcile public-card-photos.json and nba-official-roster.json by personId. Check uniqueness, source URL, card number, date and exact identity. Separate demo rows, directory records, verified photos and sales.
+2. Run `pnpm check`. Run `E2E_PORT=3189 pnpm test:e2e` after building, using an unused local port. Verify that the test server serves that revision.
+3. Inspect home, market, team directory, single-card viewer, research, login, example and portfolio on desktop and phone. Exercise keyboard focus, Escape, reduced motion, first interaction on a slow connection and switching languages.
+4. Try an alias, accented name and exact card number. Scroll past the first batch. Switch views, save filters, compare two and three cards, reopen a copied URL and check manual copy without clipboard permission. Confirm public links exclude private state, preview hosts and account arguments.
+5. Test image failure, source attribution and missing sale values. A missing value must not create a zero valuation or fictional profit. Check dates and separate CourtMatch performance from sale evidence.
+6. After an authorized release, correlate the merged SHA with CI, deployment and the public host. Check /api/cards/photo-coverage, the first public cards, an example and a shared comparison on the actual deployment.
+
+## Tools
+pnpm, Vitest, Playwright, read-only public endpoints, GitHub and configured deployment integrations.
+
+## Validation
+Compare counts with the active manifest, never a target contract count. Inspect real mobile and desktop renders. Review failed source links independently of build success.
+
+## Failure modes
+Keep rejected entries out of the catalog. Preserve the previous release on failed checks. If a site or an optional image is unavailable, report that precise scope and distinguish automated, local and live evidence. Do not write to production user accounts.
+
+## Output
+Revision, tested URLs, pass counts, data coverage, unresolved gaps and rollback reference.

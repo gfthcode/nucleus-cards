@@ -1,0 +1,129 @@
+{
+  "reviewed": "2026-12-20",
+  "cacheDays": 14,
+  "refreshOn": [
+    "API or version change",
+    "security change",
+    "new sources or usage terms"
+  ],
+  "scope": "Nucleus Cards collector workflow",
+  "topics": [
+    "trading card collection tracker variants saved views",
+    "React stable comparison selection",
+    "SKILL.md React Next.js performance",
+    "SKILL.md accessibility keyboard and mobile"
+  ],
+  "scoreDimensions": {
+    "taskFit": 25,
+    "quality": 20,
+    "maintenance": 15,
+    "architecturalFit": 15,
+    "validation": 10,
+    "license": 5,
+    "dependencyCost": 5,
+    "security": 5
+  },
+  "notes": "Engineering estimates only. Scores follow scoreDimensions order. Blobs identify reviewed files. No external code installed.",
+  "references": [
+    {
+      "repo": "vercel-labs/agent-skills",
+      "file": "skills/react-best-practices/SKILL.md",
+      "ref": "main",
+      "blob": "f5a51b96071cb285913badc2376c2aa56d9124a7",
+      "version": "1.0.0",
+      "category": "React performance",
+      "pattern": "Keep compact market rows at the server boundary and index filters once. Verify first interaction with delayed scripts.",
+      "limits": "Avoid runtime dependencies or applying every convention across unrelated routes.",
+      "scores": [
+        25,
+        19,
+        14,
+        15,
+        8,
+        5,
+        5,
+        5
+      ],
+      "total": 96,
+      "license": "MIT",
+      "reviewed": "2026-12-20",
+      "decision": "reference only",
+      "url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md"
+    },
+    {
+      "repo": "addyosmani/web-quality-skills",
+      "file": "skills/accessibility/SKILL.md",
+      "ref": "main",
+      "blob": "22a244430f890fe44cbd7a50590d5cbf8528c77b",
+      "version": "2.0",
+      "category": "Accessibility",
+      "pattern": "Use native dialogs, Escape, visible focus, reduced motion and accessible status messages.",
+      "limits": "Checklist review cannot certify conformance. Exercise with keyboard and mobile layouts.",
+      "scores": [
+        24,
+        18,
+        13,
+        15,
+        8,
+        5,
+        5,
+        5
+      ],
+      "total": 93,
+      "license": "MIT",
+      "reviewed": "2026-12-20",
+      "decision": "reference only",
+      "url": "https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md"
+    },
+    {
+      "repo": "TanStack/table",
+      "file": "packages/table-core/src/features/RowSelection.ts",
+      "ref": "v8.21.3",
+      "blob": "90166823aaadb2c45d44d02d22de6279aacaf0c3",
+      "version": "v8.21.3",
+      "category": "Comparison",
+      "pattern": "Use stable IDs for selection across filters and sorting. Keep comparison separate from stars.",
+      "limits": "Skip a table dependency for a three-card comparison and two views.",
+      "scores": [
+        24,
+        19,
+        14,
+        13,
+        9,
+        5,
+        4,
+        5
+      ],
+      "total": 93,
+      "license": "MIT",
+      "reviewed": "2026-12-20",
+      "decision": "reference only",
+      "url": "https://github.com/TanStack/table/blob/v8.21.3/packages/table-core/src/features/RowSelection.ts"
+    },
+    {
+      "repo": "ArthurFachel/pokevault",
+      "file": "index.html",
+      "ref": "main",
+      "blob": "83296c0ee604331120aaa993d3d139fb2e89f76a",
+      "version": "main",
+      "category": "Collection management",
+      "pattern": "Separate variant identity from locally saved collection preferences. Validate stored data before use.",
+      "limits": "Skip Pokémon-specific identity, art, storage schema and pricing assumptions. Maintenance has not been established.",
+      "scores": [
+        21,
+        15,
+        7,
+        12,
+        6,
+        5,
+        5,
+        5
+      ],
+      "total": 76,
+      "license": "MIT",
+      "reviewed": "2026-12-20",
+      "decision": "reference only",
+      "url": "https://github.com/ArthurFachel/pokevault/blob/main/index.html"
+    }
+  ]
+}

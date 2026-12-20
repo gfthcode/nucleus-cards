@@ -1,6 +1,6 @@
 .desk {
   border-top: 1px solid var(--nucleus-border);
-  margin-top: 44px;
+  margin-top: 12px;
   padding-top: 36px;
 }
 .desk header {
@@ -10,7 +10,7 @@
   gap: 24px;
 }
 .desk header > div > span {
-  color: #f07468;
+  color: var(--focus);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.13em;
@@ -31,7 +31,7 @@
 .boundary {
   align-items: center;
   border-left: 1px solid var(--nucleus-border);
-  color: #a996a7;
+  color: var(--copy);
   display: flex;
   flex: none;
   font-size: 0.67rem;
@@ -40,7 +40,7 @@
   padding: 5px 0 5px 14px;
 }
 .boundary svg {
-  color: #f08a7e;
+  color: var(--focus);
 }
 .grid {
   border: 1px solid var(--nucleus-border);
@@ -55,14 +55,14 @@
   padding: 15px;
 }
 .history > b {
-  color: #e8dfe8;
+  color: var(--ink);
   font-size: 0.74rem;
   margin-bottom: 14px;
 }
 .history button {
   background: transparent;
   border: 0;
-  color: #aa98a7;
+  color: var(--copy);
   cursor: pointer;
   font: inherit;
   font-size: 0.72rem;
@@ -71,11 +71,11 @@
 }
 .history button:not(.newSession):hover,
 .history .activeSession {
-  background: rgba(240, 116, 104, 0.1);
-  color: #f1e9ee;
+  background: var(--tint);
+  color: var(--ink);
 }
 .history button small {
-  color: #7e6d7a;
+  color: var(--copy);
   display: block;
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -83,11 +83,11 @@
 }
 .newSession {
   border: 1px solid var(--nucleus-border) !important;
-  color: #f08a7e !important;
+  color: var(--focus) !important;
   margin-bottom: 14px;
 }
 .history > p {
-  color: #867582;
+  color: var(--copy);
   font-size: 0.68rem;
   line-height: 1.55;
 }
@@ -99,26 +99,27 @@
   border-bottom: 1px solid var(--nucleus-border);
   display: grid;
   gap: 8px;
-  grid-template-columns: 1fr minmax(160px, 0.55fr);
+  grid-template-columns: auto minmax(0, 1fr);
   padding-bottom: 16px;
 }
 .target label,
 .chat form > label {
-  color: #a996a7;
+  color: var(--copy);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.08em;
 }
 .target select {
-  background: #1c121a;
-  border: 1px solid #604150;
-  color: #ede4ea;
+  min-width:0;width:100%;text-overflow:ellipsis;
+  background: var(--panel-base);
+  border: 1px solid var(--edge);
+  color: var(--ink);
   font: inherit;
   font-size: 0.76rem;
   padding: 9px;
 }
 .target small {
-  color: #8e7c89;
+  color: var(--copy);
   font-size: 0.62rem;
   grid-column: 2;
 }
@@ -130,15 +131,15 @@
 }
 .empty {
   align-items: flex-start;
-  border-left: 2px solid rgba(240, 116, 104, 0.55);
-  color: #a996a7;
+  border-left: 2px solid var(--tint);
+  color: var(--copy);
   display: flex;
   gap: 10px;
   max-width: 640px;
   padding: 10px 14px;
 }
 .empty svg {
-  color: #f08a7e;
+  color: var(--focus);
   flex: none;
 }
 .empty p {
@@ -153,10 +154,10 @@
   margin-top: 14px;
 }
 .questionSuggestions button {
-  background: rgba(240, 116, 104, 0.08);
-  border: 1px solid rgba(240, 116, 104, 0.34);
+  background: var(--tint);
+  border: 1px solid var(--tint);
   border-radius: 10px;
-  color: #e9dce5;
+  color: var(--ink);
   cursor: pointer;
   font: inherit;
   font-size: 0.65rem;
@@ -167,8 +168,8 @@
 }
 .questionSuggestions button:hover,
 .questionSuggestions button:focus-visible {
-  background: rgba(240, 116, 104, 0.16);
-  border-color: rgba(240, 116, 104, 0.7);
+  background: var(--tint);
+  border-color: var(--tint);
 }
 .questionSuggestions button:active {
   transform: translateY(1px) scale(0.985);
@@ -183,17 +184,17 @@
   max-width: 76%;
 }
 .agentMessage {
-  border-color: #f08a7e;
+  border-color: var(--focus);
   max-width: 94%;
 }
 .userMessage b,
 .agentMessage > b {
-  color: #f1e8ed;
+  color: var(--ink);
   font-size: 0.68rem;
 }
 .userMessage p,
 .agentMessage > p {
-  color: #c9bac3;
+  color: var(--copy);
   font-size: 0.78rem;
   line-height: 1.65;
   margin: 8px 0 0;
@@ -209,7 +210,7 @@
   padding: 10px 0;
 }
 .evidence strong {
-  color: #e9e0e6;
+  color: var(--ink);
   font-size: 0.7rem;
 }
 .evidence span {
@@ -227,17 +228,17 @@
   color: #f3c66c;
 }
 .demo {
-  color: #a996ff;
+  color: var(--focus);
 }
 .evidence p {
-  color: #bbaab4;
+  color: var(--copy);
   font-size: 0.68rem;
   line-height: 1.55;
   margin: 6px 0;
 }
 .evidence small,
 .tools {
-  color: #84717e;
+  color: var(--copy);
   font-family: var(--font-mono);
   font-size: 0.58rem;
 }
@@ -256,9 +257,9 @@
   margin-top: 8px;
 }
 .chat textarea {
-  background: #171017;
-  border: 1px solid #5c3d4b;
-  color: #eee5eb;
+  background: var(--panel-base);
+  border: 1px solid var(--edge);
+  color: var(--ink);
   font: inherit;
   font-size: 0.78rem;
   line-height: 1.5;
@@ -268,9 +269,9 @@
 }
 .chat form button {
   align-items: center;
-  background: #f07468;
+  background: var(--blue-action);
   border: 0;
-  color: #251219;
+  color: #fff;
   cursor: pointer;
   display: flex;
   font-weight: 700;
@@ -284,13 +285,13 @@
 }
 .chat form button:not(:disabled):hover,
 .chat form button:not(:disabled):focus-visible {
-  background: #f18a80;
+  background: #1053b5;
 }
 .chat form button:not(:disabled):active {
   transform: translateY(1px) scale(0.985);
 }
 .notice {
-  color: #9c8794;
+  color: var(--copy);
   font-size: 0.66rem;
   line-height: 1.55;
   margin: 10px 0 0;
@@ -308,22 +309,22 @@
 }
 .documentHeading > div {
   align-items: center;
-  color: #e9dfe7;
+  color: var(--ink);
   display: flex;
   font-size: 0.72rem;
   gap: 7px;
 }
-.documentHeading svg { color: #f08a7e; }
+.documentHeading svg { color: var(--focus); }
 .documentHeading label {
-  border: 1px solid #694653;
-  color: #efc3bd;
+  border: 1px solid var(--edge);
+  color: var(--focus);
   cursor: pointer;
   font-size: 0.65rem;
   padding: 7px 9px;
 }
 .documentHeading input { display: none; }
 .documents > p {
-  color: #8e7c89;
+  color: var(--copy);
   font-size: 0.65rem;
   line-height: 1.55;
   margin: 10px 0 0;
@@ -340,14 +341,14 @@
   grid-template-columns: minmax(0, 1fr) auto;
   padding: 10px;
 }
-.documentList strong { color: #e7dce4; display: block; font-size: 0.68rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.documentList small { color: #887582; display: block; font-family: var(--font-mono); font-size: 0.57rem; margin-top: 4px; }
-.documentList button { background: transparent; border: 1px solid #704b59; color: #f0b3aa; cursor: pointer; font: inherit; font-size: 0.62rem; height: fit-content; padding: 6px 8px; }
-.documentList p { color: #bdaeb7; font-size: 0.65rem; grid-column: 1 / -1; line-height: 1.55; margin: 0; }
+.documentList strong { color: var(--ink); display: block; font-size: 0.68rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.documentList small { color: var(--copy); display: block; font-family: var(--font-mono); font-size: 0.57rem; margin-top: 4px; }
+.documentList button { background: transparent; border: 1px solid var(--edge); color: var(--focus); cursor: pointer; font: inherit; font-size: 0.62rem; height: fit-content; padding: 6px 8px; }
+.documentList p { color: var(--copy); font-size: 0.65rem; grid-column: 1 / -1; line-height: 1.55; margin: 0; }
 .documentList .warning { color: #e9bc6f; grid-column: 1 / -1; }
 .desk footer {
   align-items: center;
-  color: #8d7885;
+  color: var(--copy);
   display: flex;
   font-size: 0.66rem;
   gap: 6px;
@@ -396,3 +397,5 @@
   }
   .documentList article { grid-template-columns: 1fr; }
 }
+
+.signin{display:inline-block;margin-top:16px;color:var(--focus)}.desk :is(.chat,.history,.target,header,.empty,.grid,textarea){min-width:0;overflow-wrap:anywhere}.desk button:disabled{opacity:.65}.desk button,.desk :is(input,select,textarea,p){font-size:max(13px,.83rem)}.desk footer{min-height:0;margin-top:12px;color:var(--copy)}.desk .target small{color:var(--copy)}@media(max-width:600px){.target select,.chat textarea{font-size:16px}.chat form>div{grid-template-columns:minmax(0,1fr) auto}.desk header{flex-wrap:wrap;gap:10px}}

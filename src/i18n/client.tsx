@@ -12,11 +12,10 @@ export function LocaleProvider({ initialLocale, children }: { initialLocale: Loc
   const setLocale = useCallback((nextLocale: Locale) => {
     if (nextLocale === locale) return;
     document.cookie = `${localeCookieName}=${nextLocale}; Path=/; Max-Age=31536000; SameSite=Lax`;
-    window.localStorage.setItem(localeCookieName, nextLocale);
+    try { window.localStorage.setItem(localeCookieName, nextLocale); } catch { /* The cookie still carries the language. */ }
     document.documentElement.lang = nextLocale === "en" ? "en" : "zh-CN";
     setCurrentLocale(nextLocale);
-    // EnglishModeGuard sanitizes text nodes in-place. A full reload is required
-    // when switching back so the server renders a fresh tree in the new locale.
+    // Server-rendered labels read the language cookie on the next request.
     window.location.reload();
   }, [locale]);
   const value = useMemo(() => ({ locale, messages: getMessages(locale), t: (key: TranslationKey) => getMessages(locale)[key], setLocale }), [locale, setLocale]);

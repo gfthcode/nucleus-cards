@@ -1,5 +1,6 @@
 "use client";
 
+import { useInteractive } from "./use-interactive";
 import { useMemo, useState } from "react";
 import { PlayerCohortBadges } from "@/components/player-cohort-badges";
 import type { Card, Player } from "@/types/domain";
@@ -13,6 +14,7 @@ export function RookieComparison({
   players: Player[];
   cards: Card[];
 }) {
+  const interactive = useInteractive();
   const [selectedYears, setSelectedYears] = useState([2023, 2024, 2025]);
   const comparison = useMemo(
     () =>
@@ -42,9 +44,10 @@ export function RookieComparison({
         </div>
         <div className="comparison-selects" aria-label="选择对比年份">
           {selectedYears.map((selected, index) => (
-            <label key={`${index}-${selected}`}>
+            <label key={index}>
               <span>年份 {index + 1}</span>
               <select
+                disabled={!interactive}
                 aria-label={`对比年份 ${index + 1}`}
                 value={selected}
                 onChange={(event) =>

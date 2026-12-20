@@ -230,7 +230,7 @@ function escapeSvg(value: string) {
   return value.replace(/[&<>\"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;", "'": "&apos;" })[character] ?? character);
 }
 
-export function buildGeneratedCardArt(card: Card, playerName = "NBA Player"): CardImageRecord {
+export function buildGeneratedCardArt(card: Pick<Card,"id"|"brand"|"releaseYear"|"cardNumber"|"productLine"|"parallel">, playerName = "NBA Player"): CardImageRecord {
   const title = escapeSvg(playerName.slice(0, 28));
   const set = escapeSvg(`${card.releaseYear} ${card.brand} ${card.productLine}`.slice(0, 34));
   const number = escapeSvg("#" + card.cardNumber.replace(/^#+/, ""));
@@ -267,7 +267,16 @@ function buildRosterCatalogImage(card: Card, playerName?: string): CardImageReco
   };
 }
 
+export type PhotoRef = Pick<CardImageRecord, "cardId" | "frontUrl" | "backUrl" | "width" | "height" | "imageVerified">;
+
+// The gallery only needs display fields, never the full attribution record or generated art.
+export function getDisplayPhoto(card: {id:string;image?:PhotoRef}):PhotoRef | undefined {
+  if (card.image) return card.image.cardId === card.id ? card.image : undefined;
+  return userProvidedCardImages[card.id] ?? publicCatalogCardImages[card.id];
+}
+
 export function getCardImage(card: Card, playerName?: string): CardImageRecord {
+  if (card.image?.cardId === card.id) return card.image;
   const userProvidedImage = userProvidedCardImages[card.id];
   if (userProvidedImage) return userProvidedImage;
   const publicCatalogImage = publicCatalogCardImages[card.id];

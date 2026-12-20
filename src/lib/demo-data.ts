@@ -10,7 +10,10 @@ import type {
   PlayerTeamMembership,
 } from "@/types/domain";
 import officialRosterSnapshot from "@/data/nba-official-roster.json";
+import { buildPublicPhotoCards } from "@/lib/public-card-catalog";
 
+export const rosterUpdatedAt = officialRosterSnapshot.fetchedAt;
+export const rosterSourceUrl = officialRosterSnapshot.sourceUrl;
 type OfficialRosterRecord = (typeof officialRosterSnapshot.records)[number];
 
 export const officialRosterRecords: OfficialRosterRecord[] =
@@ -281,9 +284,11 @@ const teamRows = [
   ],
 ] as const;
 
+const rosterTeamNames = new Map(officialRosterRecords.map(row => [row.teamAbbreviation, row.teamCity + " " + row.teamName]));
 export const teams: Team[] = teamRows.map(
   ([slug, abbreviation, name, city, conference, division, color], index) => ({
     id: `team-${index + 1}`,
+    fullName: rosterTeamNames.get(abbreviation),
     slug,
     abbreviation,
     name,
@@ -298,14 +303,10 @@ const teamId = (abbr: string) =>
   teams.find((team) => team.abbreviation === abbr)?.id;
 
 function createOfficialPlayer(record: OfficialRosterRecord, currentTeamId?: string): Player {
-  const currentYear = new Date().getFullYear();
-  const draftYear = Number(record.draftYear) || currentYear;
+  // The roster snapshot explicitly uses 0 for an unknown draft year.
+  const draftYear = Number(record.draftYear) || 0;
   const cohort: Player["cohort"] =
-    draftYear >= currentYear - 1
-      ? "recent_rookie"
-      : draftYear >= currentYear - 4
-        ? "young_core"
-        : "veteran";
+    draftYear >= 2025 ? "core_rookie" : draftYear >= 2020 ? "recent_rookie" : "veteran";
   return {
     id: `nba-${record.personId}`,
     name: record.name,
@@ -886,6 +887,13 @@ export const players: Player[] = [
     demo: true,
   },
 ];
+
+const translatedNames = new Map(players.map((player) => [player.name, player.displayNameZh]));
+const officialPlayers = officialRosterRecords.map((record) => ({
+  ...createOfficialPlayer(record, teamId(record.teamAbbreviation)),
+  displayNameZh: translatedNames.get(record.name) ?? record.name,
+}));
+const playerIndex = new Map([...officialPlayers, ...players].map((player) => [player.id, player]));
 
 const makeIdentity = (card: Omit<Card, "identityKey">) =>
   [
@@ -1885,16 +1893,17 @@ export const brands = [
 ];
 
 export function getPlayer(id: string) {
-  return players.find((item) => item.id === id) ??
-    officialRosterRecords
-      .map((record) => createOfficialPlayer(record, teamId(record.teamAbbreviation)))
-      .find((item) => item.id === id);
+  return playerIndex.get(id);
 }
+export const publicPhotoCards: Card[] = buildPublicPhotoCards(
+  officialPlayers,
+);
+
 export function getCard(id: string) {
-  return cards.find((item) => item.id === id);
+  return cards.find((item) => item.id === id) ?? publicPhotoCards.find((item) => item.id === id);
 }
 export function getTeam(idOrSlug: string) {
-  return teams.find((item) => item.id === idOrSlug || item.slug === idOrSlug);
+  return teams.find((item) => item.id === idOrSlug || item.slug === idOrSlug || item.abbreviation === idOrSlug);
 }
 
 // The UI consumes memberships rather than treating Player.currentTeamId as permanent history.
@@ -1902,15 +1911,14 @@ export function getTeam(idOrSlug: string) {
 export const playerTeamMemberships: PlayerTeamMembership[] = players.flatMap((player) => player.currentTeamId ? [{ id: `membership-${player.id}-${player.currentTeamId}`, playerId: player.id, teamId: player.currentTeamId, status: "active" as const, startDate: `${player.draftYear}-10-01`, rosterType: "active" as const, source: "demo", lastVerifiedAt: "2026-09-03T09:30:00Z", verificationStatus: "probable" as const }] : []);
 
 export function getCurrentTeamPlayers(targetTeamId: string) {
-  const officialPlayers = officialRosterRecords
-    .filter((record) => teamId(record.teamAbbreviation) === targetTeamId)
-    .map((record) => createOfficialPlayer(record, targetTeamId));
-  if (officialPlayers.length) return officialPlayers;
+  const snapshotPlayers = officialPlayers.filter((player)=> player.currentTeamId === targetTeamId);
+  if (snapshotPlayers.length) return snapshotPlayers;
   const memberIds = new Set(playerTeamMemberships.filter((membership) => membership.teamId === targetTeamId && membership.status === "active" && ["active", "two_way"].includes(membership.rosterType)).map((membership) => membership.playerId));
   return players.filter((player) => memberIds.has(player.id));
 }
 export function getPlayerCards(playerId: string) {
-  return cards.filter((item) => item.playerId === playerId);
+  const player = getPlayer(playerId);
+  return [...cards, ...publicPhotoCards].filter((item) => item.playerId === playerId || (player && getPlayer(item.playerId)?.name === player.name));
 }
 export function getCardSales(cardId: string) {
   return sales.filter((item) => item.cardId === cardId);

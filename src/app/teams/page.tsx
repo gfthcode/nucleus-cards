@@ -1,82 +1,136 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/page-header";
-import { cards, getCurrentTeamPlayers, teams } from "@/lib/demo-data";
-import { activeAuctions } from "@/lib/auction-data";
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { getLocale } from "@/i18n/server";
+import { displayTeamName } from "@/i18n/display-names";
+import {
+  publicPhotoCards,
+  getPlayer,
+  getTeam,
+  officialRosterRecords,
+  rosterUpdatedAt,
+  rosterSourceUrl,
+  teams,
+} from "@/lib/demo-data";
+import { RosterBrowser } from "@/components/roster-browser";
+import styles from "./teams.module.css";
 
-export const metadata: Metadata = {
-  title: "NBA 球队与球星卡行情",
-  description:
-    "浏览 NBA 东西部 30 支球队，查看当前阵容、关联球星卡、卡牌覆盖、成交样本和拍卖活动。当前阵容来源与演示回退状态会明确标注。",
-  alternates: { canonical: "/teams" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const en = (await getLocale()) === "en";
+  return {
+    title: en ? "NBA teams and players" : "NBA 球队与球员",
+    description: en
+      ? "Browse the NBA roster snapshot and find actual card photographs by team."
+      : "按球员、球队和实物卡图收录状态浏览 NBA 名单快照。",
+    alternates: { canonical: "/teams" },
+  };
+}
 
-export default function TeamsPage() {
+const photos = new Map(publicPhotoCards.map((c) => [c.playerId, c.id]));
+const entries = officialRosterRecords
+  .flatMap((row) => {
+    const player = getPlayer("nba-" + row.personId);
+    const team = getTeam(row.teamAbbreviation);
+    if (!player || !team) return [];
+    return [
+      {
+        id: player.id,
+        name: player.name,
+        displayNameZh: player.displayNameZh,
+        team: team.abbreviation,
+        teamName: displayTeamName(team, "en"),
+        teamNameZh: team.name,
+        position: player.position,
+        cardId: photos.get(player.id),
+      },
+    ];
+  })
+  .sort((a, b) => a.name.localeCompare(b.name, "en"));
+
+export default async function TeamsPage() {
+  const locale = await getLocale();
+  const en = locale === "en";
   return (
-    <main className="page-shell inner-page">
-      <PageHeader
-        eyebrow="30 NBA TEAMS"
-        title="球队行情地图"
-        description="覆盖 NBA 全部 30 支球队。球员当前球队与卡片印刷球队在数据模型和页面中分别记录。"
-      />
-      <div className="conference-grid">
+    <main className={"page-shell inner-page " + styles.page}>
+      <header className={styles.heroTitle}>
+        <div>
+          <span className={styles.label}>
+            NBA · {teams.length} {en ? "teams" : "支球队"} · {photos.size}{" "}
+            {en ? "photos" : "张实物图"}
+          </span>
+          <h1>{en ? "Teams & players" : "球队与球员"}</h1>
+          <p>
+            {en
+              ? "Roster snapshot includes offseason entries. Contract types and subsequent moves are not reflected."
+              : "名单含休赛期登记，不区分正式和双向合同。卡面球队可能与名单不同。"}
+          </p>
+          <a href={rosterSourceUrl} target="_blank" rel="noreferrer">
+            NBA.com · {rosterUpdatedAt.slice(0, 10)}{" "}
+            <ArrowUpRight size={13} aria-hidden />
+          </a>
+        </div>
+        <Link className={styles.cta} href="/market">
+          {en ? "Browse photos" : "进入实物卡目录"}
+          <ArrowRight size={15} />
+        </Link>
+      </header>
+      <RosterBrowser entries={entries} />
+      <div className={styles.grid}>
         {(["West", "East"] as const).map((conference) => (
-          <section className="data-panel" key={conference}>
-            <div className="section-heading">
-              <div>
-                <span className="section-kicker">
-                  {conference === "West"
-                    ? "WESTERN CONFERENCE"
-                    : "EASTERN CONFERENCE"}
-                </span>
-                <h2>{conference === "West" ? "西部联盟" : "东部联盟"}</h2>
-              </div>
-              <small>15 支球队</small>
-            </div>
-            <div className="team-grid">
-              {teams
-                .filter((team) => team.conference === conference)
-                .map((team) => {
-                  const roster = getCurrentTeamPlayers(team.id);
-                  const rosterIds = new Set(roster.map((player) => player.id));
-                  const teamCards = cards.filter((card) =>
-                    rosterIds.has(card.playerId),
-                  );
-                  const teamAuctions = activeAuctions.filter((auction) =>
-                    rosterIds.has(auction.playerId),
-                  );
-                  return (
-                    <Link
-                      className="team-tile"
-                      href={`/teams/${team.slug}`}
-                      key={team.id}
-                    >
+          <section key={conference}>
+            <header className={styles.row}>
+              <h2>
+                {en
+                  ? conference + "ern Conference"
+                  : conference === "West"
+                    ? "西部联盟"
+                    : "东部联盟"}
+              </h2>
+              <small>
+                {teams.filter((t) => t.conference === conference).length}{" "}
+                {en ? "teams" : "支球队"}
+              </small>
+            </header>
+            {teams
+              .filter((t) => t.conference === conference)
+              .map((team) => {
+                const roster = entries.filter(
+                  (p) => p.team === team.abbreviation,
+                );
+                const count = roster.filter((p) => p.cardId).length;
+                return (
+                  <div className={styles.item} key={team.id}>
+                    <Link href={"/teams/" + team.slug} prefetch={false}>
                       <span
-                        className="team-mark"
-                        style={{ background: team.color }}
+                        className={styles.mark}
+                        style={{ "--club": team.color } as CSSProperties}
                       >
                         {team.abbreviation}
                       </span>
-                      <span>
-                        <b>{team.name}</b>
+                      <div>
+                        <b>{displayTeamName(team, locale)}</b>
                         <small>
-                          {team.city} · {team.division}
+                          {team.division} · {roster.length}{" "}
+                          {en ? "players" : "位球员"}
                         </small>
-                      </span>
-                      <em>
-                        {roster.length} 球员 ·{" "}
-                        {teamCards.length
-                          ? `${teamCards.length} 张演示卡`
-                          : "卡牌数据待接入"}{" "}
-                        ·{" "}
-                        {teamAuctions.length
-                          ? `${teamAuctions.length} 场演示拍卖`
-                          : "拍卖数据待接入"}
-                      </em>
+                      </div>
                     </Link>
-                  );
-                })}
-            </div>
+                    <Link
+                      prefetch={false}
+                      href={"/market?team=" + team.abbreviation}
+                      aria-label={
+                        team.abbreviation +
+                        " · " +
+                        count +
+                        (en ? " photos" : " 张实物卡")
+                      }
+                    >
+                      {count} {en ? "photos" : "张实物卡"} ↗
+                    </Link>
+                  </div>
+                );
+              })}
           </section>
         ))}
       </div>

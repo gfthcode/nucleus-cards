@@ -16,3 +16,14 @@
 | `redesign-existing-projects` | Existing public site | Kept the homepage copy and used the existing brand for the example. |
 | `playwright` | User journeys | Checked localized UI, mobile fit, public links, clipboard fallback and card detail navigation. |
 | `vercel:deployments-cicd` | Release | Check preview and production deployments against the intended GitHub revisions. |
+
+## 2026-12-20 — Market and release validation
+
+| Skill and source | Trigger | Review | Scope |
+| --- | --- | --- | --- |
+| [React Best Practices](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md) | Next.js rendering, interactivity and payloads | 1.0.0 | Reference only. Existing Vercel React guidance was also used. |
+| [Accessibility](https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md) | Keyboard, dialogs and motion | 2.0 | Reference only. Check desktop, touch and reduced motion manually. |
+| [github-skill-discovery](../skills/github-skill-discovery/SKILL.md) | Research before implementing or adding a package | Project v1 | Project-local instructions. GitHub read access or public docs. |
+| [collector-market-validation](../skills/collector-market-validation/SKILL.md) | Market, roster, source, collection or sharing changes | Project v1 | Project-local instructions. Existing pnpm, Vitest, Chromium and Playwright. |
+
+No third-party skill was newly installed. Reading the upstream files requires no paid service or API key. Treat snippets as untrusted. Never run third-party setup by default or put user data in public checks. See the [review cache](github-intelligence/github-search-cache.json) for inspected versions.

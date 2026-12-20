@@ -1,5 +1,6 @@
 "use client";
 
+import { useInteractive } from "./use-interactive";
 import { useMemo, useState } from "react";
 import { PlayerCohortBadges } from "@/components/player-cohort-badges";
 import type { Player, PlayerCohort } from "@/types/domain";
@@ -14,6 +15,7 @@ const cohortOptions: Array<{ value: PlayerCohort; label: string }> = [
 ];
 
 export function PlayerBatchManager({ seed }: { seed: Player[] }) {
+  const interactive = useInteractive();
   const [rows, setRows] = useState(seed);
   const [selected, setSelected] = useState<string[]>([]);
   const [action, setAction] = useState<string>("recent_rookie");
@@ -72,6 +74,7 @@ export function PlayerBatchManager({ seed }: { seed: Player[] }) {
         <label>
           <span>批量动作</span>
           <select
+            disabled={!interactive}
             value={action}
             onChange={(event) => setAction(event.target.value)}
           >
@@ -89,10 +92,15 @@ export function PlayerBatchManager({ seed }: { seed: Player[] }) {
             </optgroup>
           </select>
         </label>
-        <button className="button button-primary compact" onClick={applyBatch}>
+        <button
+          disabled={!interactive}
+          className="button button-primary compact"
+          onClick={applyBatch}
+        >
           应用至 {selected.length} 位球员
         </button>
         <button
+          disabled={!interactive}
           className="button button-secondary compact"
           onClick={() =>
             setSelected(
@@ -113,6 +121,7 @@ export function PlayerBatchManager({ seed }: { seed: Player[] }) {
             className={selected.includes(player.id) ? "selected" : ""}
           >
             <input
+              disabled={!interactive}
               type="checkbox"
               checked={selected.includes(player.id)}
               onChange={() => togglePlayer(player.id)}

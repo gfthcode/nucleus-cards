@@ -61,7 +61,7 @@ export function getPlayerCardMarketRows(
         Math.min(playerAuctions.length * 8, 24),
         (average(playerAuctions.map((auction) => auction.heatScore)) ?? 0) * 0.35,
       ];
-      const cardHeat = playerCards.length ? Math.min(100, Math.round(heatInputs.reduce((sum, value) => sum + value, 0))) : null;
+      const cardHeat = (playerSales.length || playerAuctions.length || playerCards.some(c=>c.sales30d>0 || c.listingsCount>0)) ? Math.min(100, Math.round(heatInputs.reduce((sum, value) => sum + value, 0))) : null;
       const auctionHeat = playerAuctions.length
         ? Math.round(average(playerAuctions.map((auction) => auction.heatScore)) ?? 0)
         : null;
@@ -93,7 +93,7 @@ export function getTeamCardCoverage(
   const teamCards = cards.filter((card) => rosterIds.has(card.playerId));
   const playersWithCards = new Set(teamCards.map((card) => card.playerId));
   const verifiedCards = teamCards.filter((card) => card.matchConfidence >= 85);
-  const cardsWithImage = teamCards.filter((card) => getCardImage(card).imageType !== "placeholder");
+  const cardsWithImage = teamCards.filter((card) => getCardImage(card).imageVerified);
   const cardsWithMarketData = teamCards.filter((card) => card.sales30d > 0 || typeof card.latestSaleCny === "number");
   const playersWithAuctions = new Set(auctions.filter((auction) => rosterIds.has(auction.playerId)).map((auction) => auction.playerId));
   return {

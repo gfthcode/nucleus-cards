@@ -105,7 +105,10 @@ export function portfolioItemValue(
     item.shipping +
     item.tax +
     item.gradingCost;
-  const current = (currentPriceCny ?? 0) * item.quantity;
+  if (currentPriceCny == null || !Number.isFinite(currentPriceCny) || currentPriceCny <= 0) {
+    return {cost, current: null, profit: null, profitRate: null};
+  }
+  const current = currentPriceCny * item.quantity;
   const profit = current - cost;
   return {
     cost,

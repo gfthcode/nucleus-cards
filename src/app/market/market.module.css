@@ -1,2 +1,103 @@
-.masthead{border-bottom-color:var(--nucleus-border)}.masthead>div>span{color:#f07468}.masthead h1{color:#a996a7}.headline{color:var(--nucleus-text)}.masthead>div>p{color:var(--nucleus-text-muted)}.masthead aside{border-left-color:var(--nucleus-border)}.masthead aside strong{color:var(--nucleus-text)}.masthead aside strong small,.masthead aside p{color:#a996a7}
-.marketHonesty{align-items:center;background:rgba(23,16,23,.68);border:1px solid var(--nucleus-border);border-radius:var(--nucleus-radius-md);color:#b9a6b5;display:flex;font-size:.76rem;gap:10px;line-height:1.5;margin:16px 0 0;padding:11px 13px}
+.masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.masthead h1 {
+  font-size: clamp(22px, 2.15vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0;
+  font-weight: 700;
+}
+.masthead p {
+  font-size: 13px;
+  color: var(--copy);
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+.coverage {
+  color: var(--copy);
+  font-size: 13px;
+  max-width: 100%;
+}
+.coverage[open] {
+  flex-basis: 100%;
+}
+.coverage > div {
+  margin-top: 10px;
+  padding: 16px;
+  background: var(--panel-base);
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+}
+.coverage summary,
+.coverage a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--focus);
+}
+.coverage summary {
+  padding: 7px 0;
+}
+.coverage summary:after {
+  content: "+";
+  font-size: 15px;
+}
+.coverage[open] summary:after {
+  content: "−";
+}
+.coverage a {
+  margin: 10px 16px 0 0;
+}
+.missing {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 17px;
+  color: var(--copy);
+  font-size: 13px;
+}
+.missing summary {
+  font-weight: 600;
+}
+.missing > div {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-top: 20px;
+}
+.missing a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.missing a:hover {
+  color: var(--focus);
+}
+.missing small {
+  color: var(--subtle);
+}
+@media (max-width: 720px) {
+  .masthead {
+    gap: 4px;
+  }
+  .masthead p {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .coverage summary {
+    padding: 3px 0;
+    font-size: 12px;
+  }
+}
+
+.coverage,
+.missing {
+  scroll-margin-top: calc(var(--bar) + 18px);
+}

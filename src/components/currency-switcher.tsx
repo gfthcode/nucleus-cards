@@ -1,125 +1,196 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type { Currency } from "@/config/product";
 import { useI18n } from "@/i18n/client";
 
-const symbols: Record<Currency, string> = { CNY: "¥", HKD: "HK$", USD: "$" };
-const fallbackRates: Record<Currency, number> = { CNY: 1, HKD: 1.09, USD: 0.14 };
-const currencyStorageKey = "nucleus-currency";
-const currencyEventName = "nucleus-currency-change";
+const storageKey = "nucleus-currency";
+const fallbackRates = { CNY: 1, HKD: 1.09, USD: 0.14 };
+type Rates = {
+  rates: typeof fallbackRates;
+  source: "live" | "fallback";
+  asOf?: string | null;
+};
+const fallback: Rates = { rates: fallbackRates, source: "fallback" };
+const CurrencyContext = createContext<{
+  currency: Currency;
+  choose: (currency: Currency) => void;
+  rates: Rates;
+} | null>(null);
 
-function readStoredCurrency(locale: "zh-CN" | "en"): Currency {
-  if (locale === "en") return "USD";
-  if (typeof window === "undefined") return "CNY";
-  return window.localStorage.getItem(currencyStorageKey) === "HKD" ? "HKD" : "CNY";
+// One read for the shell. Amounts never start requests or register individual listeners.
+const subscribe = (callback: () => void) => {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+};
+function readCurrency() {
+  try {
+    return localStorage.getItem(storageKey) === "HKD" ? "HKD" : "CNY";
+  } catch {
+    return "CNY";
+  }
+}
+export function CurrencyProvider({ children }: { children: React.ReactNode }) {
+  const { locale } = useI18n();
+  const stored = useSyncExternalStore(
+    subscribe,
+    readCurrency,
+    () => "CNY" as const,
+  );
+  const [override, setOverride] = useState<Currency>();
+  const currency = locale === "en" ? "USD" : (override ?? stored);
+  const [rates, setRates] = useState<Rates>(fallback);
+  const choose = useCallback(
+    (next: Currency) => {
+      if (locale === "en" || next === "USD") return;
+      try {
+        localStorage.setItem(storageKey, next);
+      } catch {
+        /* tab-only selection */
+      }
+      setOverride(next);
+    },
+    [locale],
+  );
+  const convert = currency !== "CNY";
+  useEffect(() => {
+    if (!convert) return;
+    const controller = new AbortController();
+    async function refresh() {
+      try {
+        const response = await fetch("/api/exchange-rates", {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Rates unavailable");
+        const data: Rates = await response.json();
+        if (
+          data.source !== "live" ||
+          ![data.rates?.HKD, data.rates?.USD].every(
+            (rate) => Number.isFinite(rate) && rate > 0,
+          )
+        ) {
+          throw new Error("Incomplete rates");
+        }
+        if (!controller.signal.aborted) setRates(data);
+      } catch {
+        if (!controller.signal.aborted) setRates(fallback);
+      }
+    }
+    const timer = window.setTimeout(refresh, 0);
+    const interval = window.setInterval(refresh, 3600000);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+      window.clearInterval(interval);
+    };
+  }, [convert]);
+  return (
+    <CurrencyContext.Provider value={{ currency, choose, rates }}>
+      {children}
+    </CurrencyContext.Provider>
+  );
+}
+
+export function useCurrency() {
+  const state = useContext(CurrencyContext);
+  if (!state) throw new Error("CurrencyProvider required");
+  return state;
+}
+
+type AmountProps = { cny?: number; className?: string };
+export function DisplayedAmount({ cny, className }: AmountProps) {
+  const { currency, rates } = useCurrency();
+  if (cny == null || !Number.isFinite(cny))
+    return <span className={className}>–</span>;
+  const label =
+    currency === "CNY" ? "人民币 ¥" : currency === "HKD" ? "港币 HK$" : "USD $";
+  const estimated = currency !== "CNY" && rates.source !== "live";
+  const hint = estimated
+    ? currency === "USD"
+      ? "Estimated conversion"
+      : "参考汇率换算"
+    : undefined;
+  return (
+    <span className={className} title={hint}>
+      {estimated ? "≈ " : ""}
+      {label}
+      {Math.round(cny * rates.rates[currency]).toLocaleString(
+        currency === "USD" ? "en-US" : "zh-CN",
+      )}
+    </span>
+  );
 }
 
 export function CurrencyValue({
   cny,
   upperCny,
   className,
-}: {
-  cny?: number;
-  upperCny?: number;
-  className?: string;
-}) {
+}: AmountProps & { upperCny?: number }) {
   const { locale } = useI18n();
-  const [currency, setCurrency] = useState<Currency>(() => readStoredCurrency(locale));
-  const [rates, setRates] = useState<Record<Currency, number>>(fallbackRates);
-  const [rateSource, setRateSource] = useState<"live" | "fallback">("fallback");
-
-  useEffect(() => {
-    const onCurrencyChange = (event: Event) => {
-      const next = (event as CustomEvent<Currency>).detail;
-      if (locale === "en" && next !== "USD") return;
-      if (locale === "zh-CN" && next === "USD") return;
-      setCurrency(next);
-    };
-    window.addEventListener(currencyEventName, onCurrencyChange);
-    return () => window.removeEventListener(currencyEventName, onCurrencyChange);
-  }, [locale]);
-
-  useEffect(() => {
-    let active = true;
-    void fetch("/api/exchange-rates", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() as Promise<{ rates?: Partial<Record<Currency, number>>; source?: "live" | "fallback" }> : null)
-      .then((payload) => {
-        if (!active || !payload?.rates) return;
-        setRates((current) => ({ ...current, ...payload.rates }));
-        setRateSource(payload.source === "fallback" ? "fallback" : "live");
-      })
-      .catch(() => undefined);
-    return () => { active = false; };
-  }, []);
-
-  const choices = useMemo<Currency[]>(() => locale === "en" ? ["USD"] : ["CNY", "HKD"], [locale]);
-  const displayCurrency: Currency = locale === "en" ? "USD" : currency === "USD" ? "CNY" : currency;
-  const formatted = (value: number) => symbols[displayCurrency] +
-    (value * rates[displayCurrency]).toLocaleString(locale === "en" ? "en-US" : "zh-CN", { maximumFractionDigits: 0 });
+  const { currency, choose, rates } = useCurrency();
+  const en = locale === "en";
+  const choices: Currency[] = en ? ["USD"] : ["CNY", "HKD"];
   return (
     <div className={`currency-value ${className ?? ""}`}>
-      <div role="group" aria-label="显示币种">
+      <div role="group" aria-label={en ? "Currency" : "显示币种"}>
         {choices.map((item) => (
           <button
-            className={displayCurrency === item ? "active" : ""}
-            onClick={() => {
-              setCurrency(item);
-              window.localStorage.setItem(currencyStorageKey, item);
-              window.dispatchEvent(new CustomEvent<Currency>(currencyEventName, { detail: item }));
-            }}
+            type="button"
             key={item}
+            className={currency === item ? "active" : ""}
+            aria-pressed={currency === item}
+            disabled={choices.length === 1}
+            onClick={() => choose(item)}
           >
             {item}
           </button>
         ))}
       </div>
       {cny == null ? (
-        <b className="no-data">暂无可信成交数据</b>
-      ) : (
-        <b>
-          {formatted(cny)}
-          {upperCny != null && upperCny !== cny && " – " + formatted(upperCny)}
+        <b className="no-data">
+          {en ? "No verified sale" : "暂无可信成交数据"}
         </b>
+      ) : (
+        <>
+          <b>
+            <DisplayedAmount cny={cny} />
+            {upperCny != null && upperCny !== cny && (
+              <>
+                {" "}
+                – <DisplayedAmount cny={upperCny} />
+              </>
+            )}
+          </b>
+          {currency !== "CNY" && (
+            <small>
+              {rates.source === "live" ? (
+                <>
+                  <a
+                    href="https://www.exchangerate-api.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    ExchangeRate-API
+                  </a>{" "}
+                  · {rates.asOf?.slice(0, 10)}{" "}
+                  {en ? "Converted from CNY" : "由人民币换算"}
+                </>
+              ) : en ? (
+                "Estimated conversion · rate unavailable"
+              ) : (
+                "暂用参考汇率估算"
+              )}
+            </small>
+          )}
+        </>
       )}
-      <small>{rateSource === "live"
-        ? (locale === "en" ? "Live exchange rate · source amount remains in CNY" : "实时汇率 · 原始金额仍保留 CNY")
-        : (locale === "en" ? "Live rate unavailable · safe fallback shown" : "实时汇率暂不可用 · 已显示安全回退值")}</small>
     </div>
   );
 }
-
-/** Compact price renderer shared by market cards and homepage surfaces. */
-export function DisplayedAmount({ cny, className }: { cny?: number; className?: string }) {
-  const { locale } = useI18n();
-  const [currency, setCurrency] = useState<Currency>(() => readStoredCurrency(locale));
-  const [rates, setRates] = useState<Record<Currency, number>>(fallbackRates);
-
-  useEffect(() => {
-    const onCurrencyChange = (event: Event) => {
-      const next = (event as CustomEvent<Currency>).detail;
-      if (locale === "en" && next !== "USD") return;
-      if (locale === "zh-CN" && next === "USD") return;
-      setCurrency(next);
-    };
-    window.addEventListener(currencyEventName, onCurrencyChange);
-    return () => window.removeEventListener(currencyEventName, onCurrencyChange);
-  }, [locale]);
-
-  useEffect(() => {
-    let active = true;
-    void fetch("/api/exchange-rates", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() as Promise<{ rates?: Partial<Record<Currency, number>> }> : null)
-      .then((payload) => {
-        if (active && payload?.rates) setRates((current) => ({ ...current, ...payload.rates }));
-      })
-      .catch(() => undefined);
-    return () => { active = false; };
-  }, []);
-
-  if (cny == null) return <span className={className}>—</span>;
-  const displayCurrency: Currency = locale === "en" ? "USD" : currency === "USD" ? "CNY" : currency;
-  const label = displayCurrency === "CNY" ? "人民币" : displayCurrency === "HKD" ? "港币" : "USD";
-  return <span className={className}>{label} {symbols[displayCurrency]}{Math.round(cny * rates[displayCurrency]).toLocaleString(locale === "en" ? "en-US" : "zh-CN")}</span>;
-}
-

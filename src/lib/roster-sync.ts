@@ -11,6 +11,7 @@ import {
   playerTeamMemberships,
   players,
   officialRosterRecords,
+  rosterUpdatedAt,
   getPlayer,
 } from "@/lib/demo-data";
 
@@ -77,7 +78,7 @@ export function getRosterSourceStatus(): RosterSourceStatus {
         authorization: "official-web",
         configured: true,
         endpoint: "https://www.nba.com/players",
-        message: "阵容来自 NBA.com 公开号单快照；不需要 API 密钥，卡片与行情仍需独立来源。",
+        message: "阵容来自 NBA.com 公开名单快照，名单不区分正式和双向合同。",
       };
     }
     return {
@@ -260,7 +261,7 @@ async function fetchSportradarRoster(team: Team): Promise<NormalizedRoster> {
 }
 
 function fetchOfficialWebRoster(team: Team): NormalizedRoster {
-  const fetchedAt = "2026-09-08T00:00:00.000Z";
+  const fetchedAt = rosterUpdatedAt;
   return {
     provider: "nba_official",
     teamExternalId: team.abbreviation,
@@ -312,7 +313,7 @@ export function buildMembershipSyncPlan({
   now?: string;
 }): MembershipSyncPlan {
   const matched = roster.players
-    .map((rosterPlayer) => ({ rosterPlayer, player: matchedPlayer(rosterPlayer) }))
+    .map((rosterPlayer) => ({ rosterPlayer, player: roster.provider==="nba_official" ? getPlayer("nba-"+rosterPlayer.sourcePlayerId) : matchedPlayer(rosterPlayer) }))
     .filter(
       (entry): entry is { rosterPlayer: NormalizedRosterPlayer; player: Player } =>
         Boolean(entry.player),

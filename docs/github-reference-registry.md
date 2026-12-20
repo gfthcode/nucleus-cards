@@ -26,3 +26,14 @@ No external code, styles, components, or dependencies were copied. The interface
 | [swar/nba_api](https://github.com/swar/nba_api) | README, examples, static player lookup | Link a reproducible example directly to its method and source records. Retain the existing IDs and avoid new live-data dependencies. |
 
 Both are design references. No implementation, data, artwork or dependency was imported. The new diagram uses the existing public demo amounts. The share button builds a public permalink and discards query strings and fragments.
+
+## 2026-12-20 — Collector workflows
+
+| Reference and file reviewed | Scope | Pattern applied | Exclusions | Score |
+| --- | --- | --- | --- | --- |
+| [vercel-labs/agent-skills · skills/react-best-practices/SKILL.md](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md) | React performance (1.0.0) | Keep compact market rows at the server boundary and index filters once. Verify first interaction with delayed scripts. | Avoid runtime dependencies or applying every convention across unrelated routes. | 96/100 |
+| [addyosmani/web-quality-skills · skills/accessibility/SKILL.md](https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md) | Accessibility (2.0) | Use native dialogs, Escape, visible focus, reduced motion and accessible status messages. | Checklist review cannot certify conformance. Exercise with keyboard and mobile layouts. | 93/100 |
+| [TanStack/table · packages/table-core/src/features/RowSelection.ts](https://github.com/TanStack/table/blob/v8.21.3/packages/table-core/src/features/RowSelection.ts) | Comparison (v8.21.3) | Use stable IDs for selection across filters and sorting. Keep comparison separate from stars. | Skip a table dependency for a three-card comparison and two views. | 93/100 |
+| [ArthurFachel/pokevault · index.html](https://github.com/ArthurFachel/pokevault/blob/main/index.html) | Collection management (main) | Separate variant identity from locally saved collection preferences. Validate stored data before use. | Skip Pokémon-specific identity, art, storage schema and pricing assumptions. Maintenance has not been established. | 76/100 |
+
+The reviewed files or repositories identify the MIT license. All four are references only. Implementation uses local components, tests and the existing toolchain. No external skill scripts, data or artwork were imported from these projects. [Review cache](github-intelligence/github-search-cache.json) records Git blob IDs and the subjective evaluation dimensions.

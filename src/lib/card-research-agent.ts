@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { productConfig } from "@/config/product";
-import { getCard, getPlayer } from "@/lib/demo-data";
+import { getCourtMatchPlayerContext } from "@/lib/courtmatch-context";
+import { getCard, getPlayer, rosterUpdatedAt } from "@/lib/demo-data";
 
 export const researchQuestionSchema = z
   .string()
@@ -68,6 +69,8 @@ export function researchCard(
   if (!card || !player) return null;
 
   const now = new Date().toISOString();
+  const context = getCourtMatchPlayerContext(player.name);
+  const cardDate = card.photoEvidence?.retrievedAt ?? (card.demo?productConfig.demoUpdatedAt:now);
   const isDuplicateQuestion = /重复|已有|持仓|收藏|duplicate|portfolio/i.test(
     question,
   );
@@ -92,15 +95,15 @@ export function researchCard(
   const evidence = [
     {
       label: "卡片身份核验",
-      source: "Nucleus 卡片目录",
-      updatedAt: now,
-      status: card.demo ? ("demo" as const) : ("verified" as const),
-      detail: `${card.releaseYear} ${card.brand} ${card.productLine} · ${card.parallel} · 卡号 ${card.cardNumber}${card.grade ? ` · ${card.gradingCompany} ${card.grade}` : ""}`,
+      source: card.photoEvidence?.sourceName??"Nucleus 卡片目录",
+      updatedAt: cardDate,
+      status: card.demo ? ("demo" as const) : ("limited" as const),
+      detail: `${card.releaseYear} ${card.productLine} · ${card.parallel==="Unspecified"?"版本未披露":card.parallel} · 卡号 ${card.cardNumber}${card.grade ? ` · ${card.gradingCompany} ${card.grade}` : ""}`,
     },
     {
       label: "市场样本",
-      source: card.demo ? "Nucleus 演示市场指标" : "Nucleus 已核验成交汇总",
-      updatedAt: now,
+      source: card.demo ? "Nucleus 演示市场指标" : card.sales30d?"Nucleus 已核验成交汇总":"目录未提供成交",
+      updatedAt: cardDate,
       sampleSize: card.sales30d,
       status: card.demo
         ? ("demo" as const)
@@ -112,20 +115,20 @@ export function researchCard(
     {
       label: "供给与流动性",
       source: card.demo ? "Nucleus 演示市场指标" : "Nucleus 挂牌与成交汇总",
-      updatedAt: now,
+      updatedAt: cardDate,
       status: card.demo
         ? ("demo" as const)
         : card.listingsCount < 4
           ? ("limited" as const)
           : ("verified" as const),
-      detail: `当前 ${card.listingsCount} 条挂牌记录；流动性 ${card.liquidity}/100。挂牌价不能替代真实成交价。`,
+      detail: !card.demo && !card.sales30d && !card.listingsCount ? "暂无挂牌和成交依据，无法评估流动性。" : `当前 ${card.listingsCount} 条挂牌记录；流动性 ${card.liquidity}/100。挂牌价不能替代真实成交价。`,
     },
     {
       label: "球员上下文",
-      source: player.demo ? "Nucleus 演示球员资料" : "Nucleus 球员资料",
-      updatedAt: now,
-      status: player.demo ? ("demo" as const) : ("verified" as const),
-      detail: `${player.displayNameZh}：市场热度 ${player.marketHeat}/100；当前伤病状态 ${player.injuryStatus === "healthy" ? "未见信号" : "需持续观察"}。`,
+      source: context ? "CourtMatch Analytics · " + context.season : player.demo ? "Nucleus 演示球员资料" : "NBA.com 名单快照",
+      updatedAt: context?.lastUpdated ?? (player.demo?productConfig.demoUpdatedAt:rosterUpdatedAt),
+      status: !context&&player.demo ? ("demo" as const) : ("limited" as const),
+      detail: context ? player.name+" · 历史对位每百回合得分 "+(context.offensePointsPer100MatchupPossessions?.toFixed(1)??"—")+"，失分 "+(context.defensePointsAllowedPer100MatchupPossessions?.toFixed(1)??"—")+"。仅作赛场背景。" : player.name+" · 暂无唯一匹配的对位数据，未推断热度或伤病。",
     },
   ];
 
@@ -184,7 +187,7 @@ export function researchCard(
       {
         name: "player_context",
         status: "read-only",
-        summary: "读取球员市场热度与状态上下文",
+        summary: "核对球员目录与 CourtMatch 历史对位",
       },
       {
         name: "collection_match",

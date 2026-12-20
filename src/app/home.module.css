@@ -1,0 +1,323 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 24px var(--gutter) 38px;
+}
+.dashboard h2 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--ink);
+}
+.dashboard a {
+  text-decoration: none;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--panel-base);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 16px 0;
+}
+.metrics a {
+  padding: 0 clamp(16px, 2vw, 34px);
+  border-right: 1px solid var(--edge);
+  display: grid;
+  gap: 5px;
+}
+.metrics a:last-child {
+  border: none;
+}
+.metrics span,
+.caption,
+.panel header,
+.faq header,
+.mover,
+.end,
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.metrics span {
+  font-size: 13px;
+  color: var(--copy);
+}
+.metrics strong {
+  font-weight: 620;
+  font-size: clamp(23px, 2vw, 32px);
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.metrics svg {
+  color: var(--subtle);
+}
+.metrics a:hover :is(strong, svg) {
+  color: var(--focus);
+}
+.caption {
+  margin-top: 10px;
+  color: var(--subtle);
+  font-size: 12px;
+}
+.caption a,
+.panel header a,
+.faq header a,
+.tools a,
+.check a,
+.end a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--focus);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.caption a:hover,
+.panel header a:hover,
+.faq header a:hover,
+.tools a:hover,
+.check a:hover,
+.end a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.featureGrid a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  padding: 18px;
+  background: var(--panel-base);
+  transition: border-color 0.18s;
+}
+.featureGrid a:hover {
+  border-color: var(--focus);
+}
+.featureGrid svg {
+  color: var(--focus);
+  margin-top: 2px;
+}
+.featureGrid b {
+  display: block;
+  color: var(--ink);
+  font-weight: 620;
+  font-size: 15px;
+}
+.featureGrid small,
+.panel small,
+.check p,
+.faq p {
+  display: block;
+  color: var(--copy);
+  line-height: 1.6;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+.discovery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr);
+  gap: 16px;
+}
+.panel,
+.check {
+  padding: 22px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--panel-base);
+  min-width: 0;
+}
+.panel header {
+  margin-bottom: 18px;
+}
+.panel header span {
+  font-size: 12px;
+  color: var(--copy);
+}
+.teams {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.teams a {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 9px;
+  font: 12px var(--font-mono);
+  background: var(--panel-alt);
+  color: var(--ink);
+  border-radius: 6px;
+}
+.teams a:hover {
+  background: var(--tint);
+  color: var(--focus);
+}
+.teams span {
+  color: var(--subtle);
+  font-size: 11px;
+}
+.mover {
+  color: var(--ink);
+  padding: 7px 0;
+}
+.mover b {
+  font-size: 13px;
+}
+.mover:hover b {
+  color: var(--focus);
+}
+.mover small {
+  font-size: 11px;
+  margin: 0;
+}
+.mover strong {
+  font: 600 13px var(--font-mono);
+}
+.up {
+  color: #51d6ab;
+}
+.down {
+  color: #ff8692;
+}
+:global(html[data-theme="light"]) .up {
+  color: #067348;
+}
+:global(html[data-theme="light"]) .down {
+  color: #b42f3b;
+}
+.end {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+}
+.tools,
+.tools > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.tools {
+  padding: 8px 0;
+}
+.tools a {
+  color: var(--copy);
+}
+.check {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+}
+.check > svg {
+  color: var(--focus);
+}
+.faq header {
+  margin: 4px 0 14px;
+}
+.faq details {
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+}
+.faq summary {
+  font-weight: 550;
+  font-size: 14px;
+}
+.faq p {
+  margin: 8px 0 0 18px;
+  max-width: 70ch;
+  font-size: 13px;
+}
+@media (max-width: 1100px) {
+  .teams {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .featureGrid a {
+    gap: 8px;
+    padding: 14px;
+  }
+}
+@media (max-width: 767px) {
+  .dashboard {
+    padding-block: 14px 26px;
+    gap: 16px;
+  }
+  .featureGrid,
+  .discovery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .featureGrid a {
+    align-items: center;
+    gap: 12px;
+  }
+  .featureGrid small {
+    margin-top: 1px;
+  }
+  .metrics {
+    padding: 12px 0;
+  }
+  .metrics a {
+    padding: 0 9px;
+  }
+  .metrics span {
+    font-size: 11px;
+  }
+  .metrics svg {
+    display: none;
+  }
+  .metrics strong {
+    font-size: 21px;
+  }
+  .caption,
+  .caption a {
+    font-size: 11px;
+  }
+  .panel,
+  .check {
+    padding: 16px;
+  }
+  .check {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+  }
+  .check a {
+    grid-column: 2;
+  }
+  .tools > div {
+    gap: 12px 18px;
+  }
+  .teams a {
+    font-size: 11px;
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 400px) {
+  .teams {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .metrics a {
+    padding: 0 7px;
+  }
+  .metrics span {
+    font-size: 10px;
+  }
+}

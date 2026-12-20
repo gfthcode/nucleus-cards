@@ -1,5 +1,6 @@
 "use client";
 
+import { useInteractive } from "./use-interactive";
 import { useState } from "react";
 import { Check, Link2, Star } from "lucide-react";
 import { productConfig } from "@/config/product";
@@ -31,6 +32,7 @@ export function CopyPublicLink({ url }: { url: string }) {
   const { locale } = useI18n();
   const en = locale === "en";
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+  const interactive = useInteractive();
   const [manualUrl, setManualUrl] = useState("");
   async function copy() {
     const target = copyTarget(url, window.location.origin);
@@ -44,7 +46,7 @@ export function CopyPublicLink({ url }: { url: string }) {
   }
   return (
     <div className={styles.share}>
-      <button type="button" onClick={copy} className={styles.copy}>
+      <button type="button" disabled={!interactive} onClick={copy} className={styles.copy}>
         {state === "copied" ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}
         <span aria-live="polite">
           {state === "copied" ? (en ? "Link copied" : "已复制链接") : (en ? "Copy link" : "复制链接")}

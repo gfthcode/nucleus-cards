@@ -1,116 +1,882 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Grid2X2, List, Search, SlidersHorizontal, Star, Database } from "lucide-react";
-import { CardVisual } from "@/components/card-visual";
-import { MetricHelp } from "@/components/data-provenance";
-import type { Card, Player, Team } from "@/types/domain";
-import styles from "./market-explorer.module.css";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import {
+  ArrowUp,
+  Columns2,
+  ExternalLink,
+  Grid2X2,
+  List,
+  Search,
+  SlidersHorizontal,
+  Star,
+  X,
+} from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { displayPlayerName, displayTeamName } from "@/i18n/display-names";
-import { DisplayedAmount } from "@/components/currency-switcher";
+import {
+  browseCards,
+  cardKinds,
+  comparisonLimit,
+  indexMarketRow,
+  initialFilters,
+  knownSale,
+  marketHref,
+  maxQueryLength,
+  readMarketState,
+  readSavedViews,
+  scopes,
+  sortOptions,
+  type Filters,
+  type MarketRow,
+  type MarketState,
+  type View,
+} from "@/lib/market-browser";
+import { CardVisual } from "./card-visual";
+import { DisplayedAmount, useCurrency } from "./currency-switcher";
+import { MarketComparison, ShareView } from "./market-comparison";
+import styles from "./market-explorer.module.css";
 
-type MarketRow = Card & { player: Player; team?: Team };
-type View = "gallery" | "table";
-type SavedView = { id: string; name: string; query: string; brand: string; draftYear: string; price: string; cohort: string; risk: string; onlySales: boolean; highLiquidity: boolean };
-const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
-const savedViewsKey = "nucleus-market-saved-views";
+const viewsKey = "nucleus-market-saved-views";
+const starsKey = "nucleus-market-stars-v1";
+const changed = "nucleus-page-anchor";
+function listen(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  window.addEventListener(changed, callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(changed, callback);
+  };
+}
+function readSearch() {
+  return window.location.search.slice(1);
+}
+function writeState(changes: Partial<MarketState>) {
+  const state = readMarketState(new URLSearchParams(location.search));
+  const next = marketHref({ ...state, ...changes });
+  if (next !== location.pathname + location.search || location.hash) {
+    window.history.replaceState(null, "", next);
+    window.dispatchEvent(new Event(changed));
+  }
+}
+
+function useLocalList<T>(key: string, decode: (raw: string | null) => T[]) {
+  const [list, setList] = useState<T[]>([]);
+  const [temporary, setTemporary] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    function read() {
+      try {
+        setList(decode(localStorage.getItem(key)));
+      } catch {
+        setTemporary(true);
+      } finally {
+        setReady(true);
+      }
+    }
+    const timer = window.setTimeout(read, 0);
+    function sync(event: StorageEvent) {
+      if (event.key === key || event.key === null) read();
+    }
+    window.addEventListener("storage", sync);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("storage", sync);
+    };
+  }, [key, decode]);
+  const save = useCallback(
+    (next: T[]) => {
+      setList(next);
+      try {
+        localStorage.setItem(key, JSON.stringify(next));
+        setTemporary(false);
+      } catch {
+        setTemporary(true);
+      }
+    },
+    [key],
+  );
+  return { list, save, temporary, ready };
+}
+
+function readStars(raw: string | null): string[] {
+  try {
+    const value: unknown = JSON.parse(raw ?? "[]");
+    return Array.isArray(value)
+      ? [...new Set(value.filter((id) => typeof id === "string"))]
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+const Product = memo(function Product({
+  row,
+  view,
+  selected,
+  full,
+  starred,
+  onChoose,
+  onStar,
+  ready,
+  priority,
+}: {
+  priority: boolean;
+  row: MarketRow;
+  view: View;
+  selected: boolean;
+  full: boolean;
+  starred: boolean;
+  ready: boolean;
+  onChoose: (id: string) => void;
+  onStar: (id: string) => void;
+}) {
+  const { t, locale } = useI18n();
+  const en = locale === "en";
+  const name = displayPlayerName(row.player, locale);
+  const source = row.photoEvidence;
+  const compareLabel = selected
+    ? en
+      ? "Remove from comparison"
+      : "移出对比"
+    : en
+      ? "Add to comparison"
+      : "加入对比";
+  const watchLabel = starred
+    ? en
+      ? "Remove local star"
+      : "取消本机星标"
+    : en
+      ? "Star on this device"
+      : "添加本机星标";
+  const identity =
+    name +
+    " " +
+    row.releaseYear +
+    " " +
+    row.productLine +
+    " #" +
+    row.cardNumber.replace(/^#+/, "");
+  const controls = (
+    <div className={styles.productTools}>
+      <button
+        type="button"
+        aria-label={compareLabel + " · " + identity}
+        aria-pressed={selected}
+        disabled={!ready || (!selected && full)}
+        title={
+          !selected && full
+            ? en
+              ? "Select up to three cards"
+              : "最多同时对比三张卡"
+            : compareLabel
+        }
+        onClick={() => onChoose(row.id)}
+      >
+        <Columns2 size={16} aria-hidden />
+      </button>
+      <button
+        type="button"
+        aria-label={watchLabel + " · " + identity}
+        disabled={!ready}
+        aria-pressed={starred}
+        title={watchLabel}
+        onClick={() => onStar(row.id)}
+      >
+        <Star size={16} aria-hidden fill={starred ? "currentColor" : "none"} />
+      </button>
+    </div>
+  );
+  const evidence = source ? (
+    <a
+      aria-label={
+        (en ? "Photo source" : "卡图来源") +
+        " · " +
+        source.sourceName +
+        " · " +
+        name
+      }
+      title={source.retrievedAt.slice(0, 10)}
+      href={source.sourceUrl}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {source.sourceName} <ExternalLink size={11} aria-hidden />
+    </a>
+  ) : (
+    <span>{t("market.demoNotSale")}</span>
+  );
+  const href = "/cards/" + row.id;
+  if (view === "table")
+    return (
+      <tr data-evidence={row.demo ? "demo" : "photo"}>
+        <td>
+          <Link aria-label={identity} href={href} prefetch={false}>
+            <b>{name}</b>
+            <small>
+              {row.releaseYear} {row.productLine} · {row.parallel} · #
+              {row.cardNumber.replace(/^#+/, "")}
+            </small>
+          </Link>
+        </td>
+        <td>
+          {row.gradingCompany
+            ? [row.gradingCompany, row.grade].join(" ")
+            : en
+              ? "Unlisted"
+              : "未披露"}
+        </td>
+        <td>{evidence}</td>
+        <td>
+          {knownSale(row) ? (
+            <DisplayedAmount cny={knownSale(row)} />
+          ) : (
+            t("market.noSales")
+          )}
+        </td>
+        <td>
+          {row.change30d == null
+            ? "–"
+            : (row.change30d > 0 ? "+" : "") + row.change30d + "%"}
+        </td>
+        <td>{row.sales30d}</td>
+        <td>{row.demo || row.sales30d > 0 ? row.liquidity + "/100" : "–"}</td>
+        <td>{controls}</td>
+      </tr>
+    );
+  return (
+    <article
+      className={styles.product}
+      data-selected={selected}
+      data-evidence={row.demo ? "demo" : "photo"}
+    >
+      <Link
+        aria-label={identity}
+        href={href}
+        prefetch={false}
+        data-analytics-event="card_viewed"
+        data-analytics-label={row.player.name}
+      >
+        <CardVisual
+          card={row}
+          player={row.player}
+          density="compact"
+          priority={priority}
+        />
+      </Link>
+      <footer>
+        <div className={styles.evidence}>
+          {source && (
+            <span>
+              {en ? "Card details & photo source" : "卡片资料与图片来源"}
+            </span>
+          )}
+          {evidence}
+        </div>
+        {controls}
+      </footer>
+    </article>
+  );
+});
+
+function unique(values: (string | undefined)[]) {
+  return [...new Set(values.filter((v): v is string => !!v))].sort((a, b) =>
+    a.localeCompare(b, "en"),
+  );
+}
+function years(values: number[]) {
+  return [...new Set(values.filter((y) => y > 0))].sort((a, b) => b - a);
+}
 
 export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
-  const { locale, t } = useI18n();
-  const searchParams = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const [brand, setBrand] = useState("all");
-  const [draftYear, setDraftYear] = useState("all");
-  const [price, setPrice] = useState("all");
-  const [cohort, setCohort] = useState("all");
-  const [risk, setRisk] = useState("all");
-  const [advancedOpen, setAdvancedOpen] = useState(false);
-  const [onlySales, setOnlySales] = useState(false);
-  const [highLiquidity, setHighLiquidity] = useState(false);
-  const [view, setView] = useState<View>("gallery");
-  const [watched, setWatched] = useState<Set<string>>(new Set());
-  const [savedViews, setSavedViews] = useState<SavedView[]>([]);
-  const [savingView, setSavingView] = useState(false);
-  const [viewName, setViewName] = useState("");
-
+  const { t, locale } = useI18n();
+  const en = locale === "en";
+  const { currency, rates } = useCurrency();
+  const params = useSearchParams();
+  // App Router navigation updates history in its commit phase, after render.
+  // Let the synchronous filter store reread that URL on same-page navigation.
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      try {
-        const stored = window.localStorage.getItem(savedViewsKey);
-        if (stored) setSavedViews(JSON.parse(stored) as SavedView[]);
-      } catch { /* Ignore unavailable or malformed local storage. */ }
-    }, 0);
-    return () => window.clearTimeout(timer);
+    window.dispatchEvent(new Event(changed));
+  }, [params]);
+  useEffect(() => {
+    function openSection() {
+      const id = window.location.hash.slice(1);
+      if (id !== "coverage" && id !== "missing") return;
+      const details = document.getElementById(id);
+      if (details instanceof HTMLDetailsElement) {
+        details.open = true;
+        details.scrollIntoView({ block: "start" });
+        details.querySelector("summary")?.focus({ preventScroll: true });
+      }
+    }
+    openSection();
+    window.addEventListener("hashchange", openSection);
+    return () => window.removeEventListener("hashchange", openSection);
   }, []);
+  const search = useSyncExternalStore(listen, readSearch, () =>
+    params.toString(),
+  );
+  const state = useMemo(
+    () => readMarketState(new URLSearchParams(search)),
+    [search],
+  );
+  const { filters: f, view } = state;
+  const [advanced, setAdvanced] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [name, setName] = useState("");
+  const [onlyStars, setOnlyStars] = useState(false);
+  const views = useLocalList(viewsKey, readSavedViews);
+  const stars = useLocalList(starsKey, readStars);
+  const { list: starIds, save: saveStars } = stars;
 
-  function persistViews(next: SavedView[]) {
-    setSavedViews(next);
-    try { window.localStorage.setItem(savedViewsKey, JSON.stringify(next)); } catch { /* Ignore private browsing storage limits. */ }
+  const data = useMemo(() => {
+    const teams = new Map(
+      rows.flatMap((row) =>
+        row.team ? [[row.team.abbreviation, row.team] as const] : [],
+      ),
+    );
+    return {
+      index: rows.map(indexMarketRow),
+      ids: new Map(rows.map((r) => [r.id, r])),
+      teams: Array.from(teams.values()).sort((a, b) =>
+        a.abbreviation.localeCompare(b.abbreviation, "en"),
+      ),
+      sources: unique(rows.map((r) => r.photoEvidence?.sourceName)),
+      brands: unique(rows.map((r) => r.brand)),
+      years: years(rows.map((r) => r.releaseYear)),
+      drafts: years(rows.map((r) => r.draftYear)),
+    };
+  }, [rows]);
+  const watched = useMemo(
+    () => new Set(starIds.filter((id) => data.ids.has(id))),
+    [starIds, data],
+  );
+  const chosen = useMemo(
+    () => state.selected.flatMap((id) => data.ids.get(id) ?? []),
+    [data, state.selected],
+  );
+  const comparison = chosen.map((c) => c.id);
+  const select = useCallback(
+    (id: string) => {
+      const current = readMarketState(
+        new URLSearchParams(location.search),
+      ).selected.filter((i) => data.ids.has(i));
+      writeState({
+        selected: current.includes(id)
+          ? current.filter((i) => i !== id)
+          : [...current, id].slice(0, comparisonLimit),
+      });
+    },
+    [data],
+  );
+  const star = useCallback(
+    (id: string) => {
+      saveStars(
+        watched.has(id) ? starIds.filter((i) => i !== id) : [...starIds, id],
+      );
+    },
+    [watched, starIds, saveStars],
+  );
+  const filtered = useMemo(
+    () => browseCards(data.index, f, onlyStars ? watched : undefined),
+    [data, f, onlyStars, watched],
+  );
+  const playerCount = new Set(filtered.map((row) => row.player.name)).size;
+  const photoCount = filtered.filter((row) => row.photoEvidence).length;
+  const href = marketHref({ ...state, selected: comparison });
+  const active = Object.keys(initialFilters).filter(
+    (k) => f[k as keyof Filters] !== initialFilters[k as keyof Filters],
+  );
+  const kindNames = en
+    ? ["All cards", "Autographs", "Rookies", "Grade 10", "Graded", "Back photo"]
+    : ["全部卡片", "签名卡", "新秀卡", "评级 10", "评级卡", "有背面图"];
+  const orderNames = en
+    ? [
+        "Featured",
+        "Name A–Z",
+        "Newest year",
+        "Oldest year",
+        "Highest grade",
+        "Highest sale",
+      ]
+    : [
+        "精选优先",
+        "姓名 A–Z",
+        "发行年份从新到旧",
+        "发行年份从旧到新",
+        "评级从高到低",
+        "成交价从高到低",
+      ];
+  const scopeNames = en
+    ? ["Real card photos", "Demo samples", "All records"]
+    : ["实物卡图", "演示样本", "全部记录"];
+  function set(values: Partial<Filters>) {
+    writeState({ filters: { ...f, ...values } });
   }
-
-  function currentView(name: string): SavedView {
-    return { id: `${Date.now()}`, name, query, brand, draftYear, price, cohort, risk, onlySales, highLiquidity };
+  function reset() {
+    setOnlyStars(false);
+    writeState({ filters: initialFilters });
   }
-
-  function saveCurrentView() {
-    const name = viewName.trim();
-    if (!name) return;
-    persistViews([currentView(name), ...savedViews].slice(0, 8));
-    setViewName("");
-    setSavingView(false);
-  }
-
-  function applySavedView(saved: SavedView) {
-    setQuery(saved.query); setBrand(saved.brand); setDraftYear(saved.draftYear); setPrice(saved.price); setCohort(saved.cohort); setRisk(saved.risk); setOnlySales(saved.onlySales); setHighLiquidity(saved.highLiquidity);
-  }
-
-  const filtered = useMemo(() => rows.filter((row) => {
-    const haystack = `${row.player.name} ${row.player.displayNameZh} ${row.brand} ${row.productLine} ${displayTeamName(row.team, locale)}`.toLowerCase();
-    const amount = row.latestSaleCny ?? row.latestListingCny ?? 0;
-    return haystack.includes(query.toLowerCase()) &&
-      (brand === "all" || row.brand === brand) &&
-      (draftYear === "all" || row.draftYear === Number(draftYear)) &&
-      (risk === "all" || row.riskLevel === risk) &&
-      (cohort === "all" || row.player.cohort === cohort) &&
-      (price === "all" || (price === "under1k" && amount < 1000) || (price === "1k5k" && amount >= 1000 && amount <= 5000) || (price === "over5k" && amount > 5000)) &&
-      (!onlySales || row.sales30d > 0) && (!highLiquidity || row.liquidity >= 70);
-  }).sort((a, b) => (b.latestSaleCny ?? b.latestListingCny ?? 0) - (a.latestSaleCny ?? a.latestListingCny ?? 0)), [rows, query, brand, draftYear, price, risk, cohort, onlySales, highLiquidity, locale]);
-
-  function reset() { setQuery(""); setBrand("all"); setDraftYear("all"); setPrice("all"); setRisk("all"); setCohort("all"); setOnlySales(false); setHighLiquidity(false); }
-  function toggleWatch(id: string) { setWatched((current) => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; }); }
-
-  return <section id="market-search" className={`${styles.explorer} ${styles.anchorTarget}`} aria-label={t("market.browserLabel")}>
-    <div className={styles.controls}>
-      <label className={styles.search}><Search size={17} aria-hidden /><input aria-label={t("search.label")} data-analytics-event="search_used" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("market.searchPlaceholder")} /></label>
-      <div className={styles.selects}>
-        <label><span>{t("market.year")}</span><select value={draftYear} onChange={(event) => setDraftYear(event.target.value)}><option value="all">{t("market.allYears")}</option>{years.map((year) => <option key={year}>{year}</option>)}</select></label>
-        <label><span>{t("market.brand")}</span><select value={brand} onChange={(event) => setBrand(event.target.value)}><option value="all">{t("market.allBrands")}</option><option>Topps</option><option>Panini</option><option>Upper Deck</option></select></label>
-        <label><span>{t("market.priceRange")}</span><select value={price} onChange={(event) => setPrice(event.target.value)}><option value="all">{t("market.allPrices")}</option><option value="under1k">{t("market.under1k")}</option><option value="1k5k">{t("market.price1k5k")}</option><option value="over5k">{t("market.over5k")}</option></select></label>
-        <label><span>{t("market.cohort")}</span><select aria-label={t("market.cohort")} value={cohort} onChange={(event) => setCohort(event.target.value)}><option value="all">{t("market.allCohorts")}</option><option value="core_rookie">{t("market.coreRookie")}</option><option value="recent_rookie">{t("market.recentRookie")}</option><option value="young_core">{t("market.youngCore")}</option><option value="prime">{t("market.prime")}</option><option value="veteran">{t("market.veteran")}</option><option value="retired_legend">{t("market.retiredLegend")}</option></select></label>
+  const products = filtered.map((row, i) => (
+    <Product
+      priority={i < 3}
+      key={row.id}
+      row={row}
+      view={view}
+      selected={comparison.includes(row.id)}
+      full={comparison.length >= comparisonLimit}
+      starred={watched.has(row.id)}
+      ready={stars.ready}
+      onChoose={select}
+      onStar={star}
+    />
+  ));
+  const priceLabel = (amount: number) =>
+    Math.round(amount * rates.rates[currency]).toLocaleString(
+      en ? "en-US" : "zh-CN",
+    );
+  const low = priceLabel(1000),
+    high = priceLabel(5000);
+  const unit =
+    currency !== "CNY" && rates.source !== "live" ? "≈ " + currency : currency;
+  const advancedCount = active.filter((k) =>
+    [
+      "source",
+      "draftYear",
+      "risk",
+      "cohort",
+      "price",
+      "onlySales",
+      "highLiquidity",
+    ].includes(k),
+  ).length;
+  return (
+    <section
+      className={styles.explorer}
+      id="market-search"
+      aria-busy={!stars.ready || !views.ready}
+      aria-label={t("market.browserLabel")}
+    >
+      <div className={styles.tabs}>
+        <div
+          className={styles.scopes}
+          role="group"
+          aria-label={en ? "Catalog scope" : "卡片目录范围"}
+        >
+          {scopes.map((scope, i) => (
+            <button
+              type="button"
+              key={scope}
+              disabled={!stars.ready}
+              aria-pressed={f.scope === scope}
+              onClick={() => set({ scope })}
+            >
+              {scopeNames[i]}
+            </button>
+          ))}
+        </div>
+        <div className={styles.tools}>
+          <button
+            type="button"
+            disabled={!stars.ready}
+            aria-pressed={onlyStars}
+            onClick={() => setOnlyStars(!onlyStars)}
+          >
+            <Star size={15} aria-hidden />
+            {en ? "Local stars" : "本机星标"} {watched.size}
+          </button>
+          <button
+            type="button"
+            disabled={!views.ready}
+            aria-expanded={saving}
+            onClick={() => setSaving(!saving)}
+          >
+            {t("market.saveView")}
+          </button>
+          <ShareView key={href} href={href} />
+        </div>
       </div>
-      <button className={advancedOpen ? styles.utilityActive : styles.utility} onClick={() => setAdvancedOpen((open) => !open)}><SlidersHorizontal size={15} /> {t("market.filter")}</button>
-    </div>
-    <div className={styles.chips} aria-label={t("market.quickFilters")}>
-      <button className={!onlySales ? styles.selected : ""} onClick={() => setOnlySales(false)}>{t("market.allCards")}</button>
-      <button className={onlySales ? styles.selected : ""} onClick={() => setOnlySales((value) => !value)}>{t("market.withSales")}</button>
-      <button className={highLiquidity ? styles.selected : ""} onClick={() => setHighLiquidity((value) => !value)}>{t("market.highLiquidity")}</button>
-      <button className={risk === "high" ? styles.danger : ""} onClick={() => setRisk((value) => value === "high" ? "all" : "high")}>{t("market.highRisk")}</button>
-    </div>
-    <div className={styles.savedViews} aria-label={t("market.savedViews")}>
-      <div className={styles.savedViewsHeader}><span>{t("market.savedViews")}</span><button type="button" onClick={() => setSavingView((value) => !value)}>{t("market.saveView")}</button></div>
-      {savingView && <div className={styles.saveViewForm}><input aria-label={t("market.viewName")} placeholder={t("market.viewNamePlaceholder")} value={viewName} onChange={(event) => setViewName(event.target.value)} onKeyDown={(event) => event.key === "Enter" && saveCurrentView()} /><button type="button" onClick={saveCurrentView} disabled={!viewName.trim()}>{t("market.save")}</button><small>{t("market.saveViewHint")}</small></div>}
-      {savedViews.length ? <div className={styles.savedViewList}>{savedViews.map((saved) => <span className={styles.savedView} key={saved.id}><button type="button" onClick={() => applySavedView(saved)}>{saved.name}</button><button type="button" aria-label={`${t("market.removeView")}: ${saved.name}`} onClick={() => persistViews(savedViews.filter((item) => item.id !== saved.id))}>×</button></span>)}</div> : <small className={styles.noSavedViews}>{t("market.noSavedViews")}</small>}
-    </div>
-    {advancedOpen && <div className={styles.advanced} role="region" aria-label={t("market.filter")}><label><span>{t("market.riskLevel")}</span><select value={risk} onChange={(event) => setRisk(event.target.value)}><option value="all">{t("market.all")}</option><option value="low">{t("market.low")}</option><option value="medium">{t("market.medium")}</option><option value="high">{t("market.high")}</option></select></label><label><span>{t("market.observationType")}</span><select disabled aria-label={t("market.observationType")}><option>{t("market.realRowsRequired")}</option></select></label><label><span>{t("market.dataSource")}</span><select disabled aria-label={t("market.dataSource")}><option>eBay Browse API</option></select></label><p>{t("market.filterHint")} {t("market.realFiltersPending")}</p></div>}
-    <div id="recent-sales" className={`${styles.resultsBar} ${styles.salesAnchor}`}>
-      <div><span>{t("market.discovered")}</span><strong>{filtered.length}</strong><small> {t("market.cards")}</small></div>
-      <p>{t("market.sortHint")} <MetricHelp label={t("market.liquidityScore")} description={t("market.liquidityDescription")} /></p>
-      <div className={styles.viewSwitch} aria-label={t("market.displayMode")}><button className={view === "gallery" ? styles.selected : ""} onClick={() => setView("gallery")} aria-label={t("market.galleryView")}><Grid2X2 size={16} /></button><button className={view === "table" ? styles.selected : ""} onClick={() => setView("table")} aria-label={t("market.tableView")}><List size={17} /></button></div>
-    </div>
-    {!filtered.length ? <div className={styles.empty}><Database aria-hidden size={20}/><b>{t("market.noMatch")}</b><span>{t("market.tryAgain")}</span><button onClick={reset}>{t("market.clearFilters")}</button></div> : view === "gallery" ? <div className={styles.gallery}>{filtered.map((row) => <article className={styles.product} key={row.id}><Link aria-label={`${displayPlayerName(row.player, locale)} ${row.releaseYear} ${row.productLine}`} href={`/cards/${row.id}`} data-analytics-event="card_viewed" data-analytics-label={row.player.name}><CardVisual card={row} player={row.player} density="compact" /></Link><footer><span>{row.demo ? t("market.demoNotSale") : t("market.verifiedSale")}</span><button className={watched.has(row.id) ? styles.watching : ""} onClick={() => toggleWatch(row.id)} aria-label={watched.has(row.id) ? t("market.removeWatch") : t("market.addWatch")}><Star size={14} fill={watched.has(row.id) ? "currentColor" : "none"} /></button></footer></article>)}</div> : <div className={styles.tableWrap}><table><thead><tr><th>{t("market.card")}</th><th>{t("market.latestSale")}</th><th>{t("market.thirtyDay")}</th><th>{t("market.samples")}</th><th>{t("market.liquidity")}</th><th aria-label={t("market.removeWatch")} /></tr></thead><tbody>{filtered.map((row) => <tr key={row.id}><td><Link aria-label={`${displayPlayerName(row.player, locale)} ${row.releaseYear} ${row.productLine}`} href={`/cards/${row.id}`}><b>{displayPlayerName(row.player, locale)}</b><small>{row.releaseYear} {row.brand} · {row.parallel} · {row.cardNumber.startsWith("#") ? row.cardNumber : "#" + row.cardNumber}</small></Link></td><td><b><DisplayedAmount cny={row.latestSaleCny} /></b><small>{row.demo ? t("market.demoNotSale") : t("market.verifiedSample")}</small></td><td className={(row.change30d ?? 0) >= 0 ? styles.up : styles.down}>{row.change30d == null ? "—" : `${row.change30d > 0 ? "+" : ""}${row.change30d}%`}</td><td>{row.sales30d} {t("market.salesCount")}</td><td>{row.liquidity}/100</td><td><button className={watched.has(row.id) ? styles.watching : ""} onClick={() => toggleWatch(row.id)} aria-label={watched.has(row.id) ? t("market.removeWatch") : t("market.addWatch")}><Star size={14} fill={watched.has(row.id) ? "currentColor" : "none"} /></button></td></tr>)}</tbody></table></div>}
-    <p className={styles.methodology}>{t("market.methodology")}<Link href="/methodology#metrics">{t("market.readMethodology")}</Link></p>
-  </section>;
+      {saving && (
+        <form
+          className={styles.save}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!name.trim()) return;
+            views.save(
+              [
+                { ...f, id: String(Date.now()), name: name.trim() },
+                ...views.list,
+              ].slice(0, 8),
+            );
+            setName("");
+            setSaving(false);
+          }}
+        >
+          <input
+            aria-label={t("market.viewName")}
+            placeholder={t("market.viewNamePlaceholder")}
+            value={name}
+            maxLength={48}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <button type="submit" disabled={!name.trim()}>
+            {t("market.save")}
+          </button>
+          <small>
+            {en
+              ? "Up to 8 filters on this device. Stars are private to this browser."
+              : "最多保留 8 组本机筛选，链接不含星标记录。"}
+          </small>
+        </form>
+      )}
+      {!!views.list.length && (
+        <div className={styles.saved} aria-label={t("market.savedViews")}>
+          {views.list.map((saved) => {
+            const { name, id, ...filters } = saved;
+            return (
+              <span key={id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOnlyStars(false);
+                    writeState({ filters });
+                  }}
+                >
+                  {name}
+                </button>
+                <button
+                  type="button"
+                  aria-label={t("market.removeView") + " " + name}
+                  onClick={() =>
+                    views.save(views.list.filter((v) => v.id !== id))
+                  }
+                >
+                  <X size={13} />
+                </button>
+              </span>
+            );
+          })}
+        </div>
+      )}
+      {(stars.temporary || views.temporary) && (
+        <p role="status">
+          {en
+            ? "Device storage is disabled. Changes last for this visit only."
+            : "当前浏览器禁止存储，改动仅在本次浏览有效。"}
+        </p>
+      )}
+      <div
+        className={styles.controls}
+        data-expanded={
+          advanced || [f.team, f.year, f.brand].some((v) => v !== "all")
+        }
+      >
+        <label className={styles.search}>
+          <Search size={17} aria-hidden />
+          <input
+            type="search"
+            aria-label={en ? "Search this catalogue" : "在目录中搜索"}
+            maxLength={maxQueryLength}
+            data-analytics-event="search_used"
+            disabled={!stars.ready}
+            value={f.query}
+            onChange={(e) => set({ query: e.target.value })}
+            placeholder={t("market.searchPlaceholder")}
+          />
+        </label>
+        <label>
+          <span>{en ? "Card year" : "发行年份"}</span>
+          <select
+            value={f.year}
+            onChange={(e) => set({ year: e.target.value })}
+          >
+            <option value="all">{t("market.allYears")}</option>
+            {data.years.map((y) => (
+              <option key={y}>{y}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{t("market.brand")}</span>
+          <select
+            value={f.brand}
+            onChange={(e) => set({ brand: e.target.value })}
+          >
+            <option value="all">{t("market.allBrands")}</option>
+            {data.brands.map((b) => (
+              <option key={b}>{b}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{en ? "Roster team" : "名单球队"}</span>
+          <select
+            value={f.team}
+            onChange={(e) => set({ team: e.target.value })}
+          >
+            <option value="all">{en ? "All teams" : "全部球队"}</option>
+            {data.teams.map((team) => (
+              <option key={team.id} value={team.abbreviation}>
+                {team.abbreviation} · {displayTeamName(team, locale)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          aria-expanded={advanced}
+          aria-controls="market-advanced"
+          onClick={() => setAdvanced(!advanced)}
+        >
+          <SlidersHorizontal size={15} aria-hidden />
+          {t("market.filter")}
+          {advancedCount ? " · " + advancedCount : ""}
+        </button>
+      </div>
+      <div id="market-advanced" className={styles.advanced} hidden={!advanced}>
+        <label>
+          <span>{t("market.dataSource")}</span>
+          <select
+            value={f.source}
+            onChange={(e) => set({ source: e.target.value })}
+          >
+            <option value="all">{t("market.all")}</option>
+            {data.sources.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{en ? "Draft year" : "选秀年份"}</span>
+          <select
+            value={f.draftYear}
+            onChange={(e) => set({ draftYear: e.target.value })}
+          >
+            <option value="all">{t("market.allYears")}</option>
+            {data.drafts.map((y) => (
+              <option key={y}>{y}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{t("market.riskLevel")}</span>
+          <select
+            value={f.risk}
+            onChange={(e) => set({ risk: e.target.value })}
+          >
+            <option value="all">{t("market.all")}</option>
+            <option value="low">{t("market.low")}</option>
+            <option value="medium">{t("market.medium")}</option>
+            <option value="high">{t("market.high")}</option>
+          </select>
+        </label>
+        <button
+          type="button"
+          aria-pressed={f.onlySales}
+          onClick={() => set({ onlySales: !f.onlySales })}
+        >
+          {t("market.withSales")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={f.highLiquidity}
+          onClick={() => set({ highLiquidity: !f.highLiquidity })}
+        >
+          {t("market.highLiquidity")}
+        </button>
+      </div>
+      <div
+        className={styles.chips}
+        role="group"
+        aria-label={t("market.quickFilters")}
+      >
+        <div className={styles.kinds}>
+          {cardKinds.map((kind, i) => (
+            <button
+              type="button"
+              key={kind}
+              aria-pressed={f.kind === kind}
+              onClick={() => set({ kind: f.kind === kind ? "all" : kind })}
+            >
+              {kindNames[i]}
+            </button>
+          ))}
+        </div>
+        <select
+          aria-label={t("market.cohort")}
+          value={f.cohort}
+          onChange={(e) => set({ cohort: e.target.value })}
+        >
+          <option value="all">{t("market.allCohorts")}</option>
+          <option value="core_rookie">{t("market.coreRookie")}</option>
+          <option value="recent_rookie">{t("market.recentRookie")}</option>
+          <option value="young_core">{t("market.youngCore")}</option>
+          <option value="prime">{t("market.prime")}</option>
+          <option value="veteran">{t("market.veteran")}</option>
+          <option value="retired_legend">{t("market.retiredLegend")}</option>
+        </select>
+        <select
+          aria-label={t("market.priceRange")}
+          value={f.price}
+          onChange={(e) => set({ price: e.target.value })}
+        >
+          <option value="all">{t("market.allPrices")}</option>
+          <option value="under1k">
+            {unit} &lt; {low}
+          </option>
+          <option value="1k5k">
+            {unit} {low} – {high}
+          </option>
+          <option value="over5k">
+            {unit} &gt; {high}
+          </option>
+        </select>
+        {!!filtered.length && (!!active.length || onlyStars) && (
+          <button type="button" className={styles.reset} onClick={reset}>
+            {t("market.clearFilters")}
+          </button>
+        )}
+      </div>
+      <div className={styles.results} id="recent-sales">
+        <div aria-live="polite">
+          <strong data-testid="market-result-count">{filtered.length}</strong>
+          <span data-testid="photo-coverage">
+            {en
+              ? " cards · " + playerCount + " players"
+              : " 张卡 · " + playerCount + " 位球员"}
+            <span>
+              {en
+                ? " · " + photoCount + " photos"
+                : " · " + photoCount + " 张实物图"}
+            </span>
+          </span>
+        </div>
+        <div className={styles.sort}>
+          <select
+            aria-label={en ? "Sort cards" : "卡片排序"}
+            value={f.sort}
+            onChange={(e) => set({ sort: e.target.value as Filters["sort"] })}
+          >
+            {sortOptions.map((s, i) => (
+              <option value={s} key={s}>
+                {orderNames[i]}
+              </option>
+            ))}
+          </select>
+          <div
+            className={styles.switch}
+            role="group"
+            aria-label={t("market.displayMode")}
+          >
+            {(["gallery", "table"] as View[]).map((mode) => (
+              <button
+                type="button"
+                key={mode}
+                aria-pressed={view === mode}
+                onClick={() => writeState({ view: mode })}
+                aria-label={
+                  mode === "gallery"
+                    ? t("market.galleryView")
+                    : t("market.tableView")
+                }
+              >
+                {mode === "gallery" ? (
+                  <Grid2X2 size={16} />
+                ) : (
+                  <List size={18} />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      {onlyStars && (
+        <small>
+          {en
+            ? "Local stars stay in this browser. Shared links only include filters and compared cards."
+            : "本机星标仅保存在此浏览器。分享链接只包含公开筛选条件和对比卡片。"}
+        </small>
+      )}
+      {f.scope !== "photos" && (
+        <p className={styles.demo}>
+          {en
+            ? "All displayed amounts and price changes are demo examples."
+            : "页面金额和涨跌幅均为演示样本。"}
+        </p>
+      )}
+      {!filtered.length ? (
+        <div className={styles.empty}>
+          <Search aria-hidden size={24} />
+          <b>{t("market.noMatch")}</b>
+          <span>
+            {onlyStars && !watched.size
+              ? en
+                ? "Use the star on a card to save it here."
+                : "点击卡片下方的星标即可在这里查看。"
+              : f.price !== "all"
+                ? en
+                  ? "Cards without a recorded price are excluded from price filters."
+                  : "没有可用价格的卡片不会计入价格筛选。"
+                : f.onlySales || f.highLiquidity || f.risk !== "all"
+                  ? en
+                    ? "Photos do not establish sales, risk or liquidity. Try the demo tab for examples."
+                    : "实物图不能证明成交、风险或流动性，可在演示样本中体验。"
+                  : t("market.tryAgain")}
+          </span>
+          <button type="button" onClick={reset}>
+            {t("market.clearFilters")}
+          </button>
+        </div>
+      ) : view === "gallery" ? (
+        <div className={styles.gallery} data-testid="market-gallery">
+          {products}
+        </div>
+      ) : (
+        <div
+          className={styles.tableWrap}
+          role="region"
+          aria-label={t("market.tableView")}
+          tabIndex={0}
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>{t("market.card")}</th>
+                <th>{en ? "Grade" : "评级"}</th>
+                <th>{t("market.dataSource")}</th>
+                <th>{t("market.latestSale")}</th>
+                <th>{t("market.thirtyDay")}</th>
+                <th>{t("market.samples")}</th>
+                <th>{t("market.liquidity")}</th>
+                <th>{en ? "Actions" : "操作"}</th>
+              </tr>
+            </thead>
+            <tbody>{products}</tbody>
+          </table>
+        </div>
+      )}
+      <MarketComparison
+        cards={chosen}
+        toggle={select}
+        href={href}
+        clear={() => writeState({ selected: [] })}
+      />
+      <div className={styles.end}>
+        <Link href="/methodology#metrics">{t("market.readMethodology")}</Link>
+        <a href="#market-search">
+          {en ? "Back to filters" : "返回筛选"}
+          <ArrowUp size={14} />
+        </a>
+      </div>
+    </section>
+  );
 }

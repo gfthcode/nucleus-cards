@@ -1,2 +1,310 @@
-.page{color:#e3ecf5}.masthead{border-bottom:2px solid #3478c4;display:grid;gap:42px;grid-template-columns:minmax(0,1fr) minmax(220px,.35fr);padding:36px 0}.masthead>div>span{color:#79baff;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.15em}.masthead h1{color:#f4f8fc;font-size:clamp(3rem,6vw,6.2rem);letter-spacing:-.08em;line-height:.83;margin:20px 0}.masthead p{color:#9fb1c4;font-size:.88rem;line-height:1.7;max-width:570px}.masthead aside{align-self:end;border-left:1px solid #344a60;display:grid;gap:7px;padding-left:24px}.masthead aside span,.masthead aside small{color:#8fa5ba;font-family:var(--font-mono);font-size:.63rem;letter-spacing:.1em}.masthead aside b{color:#4ad597;font-size:2.15rem}.masthead aside a{color:#8cc6ff;font-size:.74rem;margin-top:8px;text-decoration:none}.note{align-items:center;border-bottom:1px solid #2f4459;color:#9cb0c3;display:flex;font-size:.73rem;gap:14px;line-height:1.5;padding:14px 4px}.note b{color:#e7f0f9}.manager{margin-top:28px}.supporting{margin-top:26px}.supporting :global(.data-panel){background:#101a24;border-color:#2e4154;border-radius:0;box-shadow:none}@media(max-width:650px){.masthead{grid-template-columns:1fr;padding:28px 0}.masthead h1{font-size:3.35rem}.masthead aside{border-left:0;border-top:1px solid #344a60;padding:17px 0 0}.note{align-items:flex-start;flex-direction:column;gap:4px}}
-.page{color:var(--nucleus-text)}.masthead{border-bottom-color:var(--nucleus-border)}.masthead>div>span{color:#f07468}.masthead h1{color:var(--nucleus-text)}.masthead p{color:var(--nucleus-text-muted)}.masthead aside{border-color:var(--nucleus-border)}.masthead aside span,.masthead aside small{color:#a996a7}.masthead aside b{color:var(--nucleus-positive)}.masthead aside a{color:#f08a7e}.note{border-color:var(--nucleus-border);color:var(--nucleus-text-muted)}.note b{color:var(--nucleus-text)}.supporting :global(.data-panel){background:rgba(23,16,23,.78);border-color:var(--nucleus-border);border-radius:var(--nucleus-radius-lg);box-shadow:var(--nucleus-shadow-soft)}
+.page {
+  color: var(--ink);
+}
+.masthead {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 0.36fr);
+  padding: 12px 0 24px;
+  border-bottom: 1px solid var(--edge);
+}
+.masthead > div > span,
+.masthead aside span {
+  font: 600 12px var(--font-mono);
+  color: var(--focus);
+  letter-spacing: 0.13em;
+}
+.masthead h1 {
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -0.04em;
+  font-weight: 720;
+  line-height: 1.16;
+  margin: 12px 0;
+}
+.masthead h1 br {
+  display: none;
+}
+.masthead p {
+  color: var(--copy);
+  font-size: 14px;
+  line-height: 1.75;
+  max-width: 640px;
+}
+.masthead aside {
+  display: grid;
+  align-self: center;
+  gap: 5px;
+  padding-left: 22px;
+  border-left: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.masthead aside small {
+  font-size: 13px;
+  color: var(--copy);
+}
+.masthead aside b {
+  color: var(--ink);
+  font: 600 21px var(--font-mono);
+}
+.masthead aside a,
+.supporting a {
+  color: var(--focus);
+  text-decoration: none;
+  font-size: 14px;
+}
+.masthead aside a:hover,
+.supporting a:hover {
+  text-decoration: underline;
+}
+.note {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--copy);
+  padding: 15px 0;
+  line-height: 1.65;
+}
+.note b {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.manager,
+.supporting {
+  margin-top: 16px;
+  min-width: 0;
+}
+.manager :global(.portfolio-metrics) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.manager :global(.portfolio-metrics) > div,
+.page :global(.data-panel),
+.manager :global(.cohort-allocation-grid) > div {
+  box-shadow: none;
+  color: var(--ink);
+  border-radius: 12px;
+  background: var(--panel-base);
+  border: 1px solid var(--edge);
+  min-width: 0;
+}
+.manager :global(.portfolio-metrics) > div {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  min-height: auto;
+}
+.manager :global(.portfolio-metrics) b {
+  font-size: clamp(17px, 1.65vw, 24px);
+}
+.manager :global(.portfolio-metrics) :is(span, small),
+.page :global(.source-note) {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--copy);
+}
+.manager :global(.values-toggle) {
+  color: var(--focus);
+  border: 1px solid var(--edge);
+  background: var(--panel-base);
+  position: static;
+  grid-column: 1/-1;
+  justify-self: start;
+  min-height: 38px;
+  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.page :global(.section-heading) {
+  border-color: var(--edge);
+}
+.page :global(.section-heading) h2,
+.page :global(.data-panel) h2 {
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.45;
+}
+.page :global(.section-kicker) {
+  color: var(--focus);
+  font-size: 12px;
+}
+.manager :global(.portfolio-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 30%);
+  align-items: start;
+  gap: 16px;
+}
+.manager :global(.holding-list) {
+  padding: 0 16px;
+}
+.manager :global(.holding-row) {
+  display: grid;
+  grid-template-columns: minmax(122px, 1.7fr) repeat(
+      3,
+      minmax(68px, 1fr)
+    ) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 0;
+  border-color: var(--edge);
+}
+.manager :global(.holding-row) > div {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.manager :global(.holding-row) :global(.mini-card) {
+  display: none;
+}
+.manager :global(.holding-row) > div > span,
+.manager :global(.holding-row) > div > small,
+.manager :global(.holding-form) label > span {
+  font-size: 12px;
+  color: var(--copy);
+  line-height: 1.5;
+}
+.manager :global(.holding-row) > div > b {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.manager :global(.holding-row) > div:first-of-type > b {
+  font-size: 15px;
+}
+.manager :global(.holding-row) :global(.visibility-badge) {
+  display: inline-flex;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--copy);
+  background: var(--panel-alt);
+  border: 1px solid var(--edge);
+}
+.manager :global(.holding-row) :global(.row-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.manager :global(.row-actions) > button {
+  padding: 8px;
+  color: var(--focus);
+  font-size: 13px;
+  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  min-height: 36px;
+}
+.manager :global(.row-actions) > button:hover {
+  background: var(--panel-alt);
+}
+.manager :global(.row-actions) > button:global(.danger) {
+  color: var(--nucleus-negative);
+}
+.manager :global(.holding-form) {
+  position: static;
+  scroll-margin-top: calc(var(--bar) + 14px);
+}
+.manager :global(.holding-form) :is(label, select, input, div) {
+  min-width: 0;
+}
+.manager :global(.holding-form) :is(select, input:not([type="checkbox"])),
+.manager :global(.workspace-form) :is(input:not([type="checkbox"]), select) {
+  max-width: 100%;
+  width: 100%;
+  font-size: 14px;
+  border: 1px solid var(--edge);
+  background: var(--canvas);
+  border-radius: 8px;
+  min-height: 42px;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+.manager :global(.holding-form) :global(.button-primary) {
+  color: #fff;
+  background: var(--blue-action);
+  border: 0;
+  min-height: 44px;
+}
+.manager :global(.concentration-grid) {
+  gap: 16px;
+}
+.manager :global(.concentration-grid) p {
+  color: var(--copy);
+  line-height: 1.6;
+}
+@media (max-width: 1360px) {
+  .manager :global(.portfolio-layout) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .manager :global(.holding-form) :global(.form-body) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .manager :global(.holding-form) :global(.form-body) > label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 820px) {
+  .manager :global(.portfolio-metrics) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .manager :global(.holding-row) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .manager :global(.holding-row) > div:first-of-type {
+    grid-column: 1/-1;
+  }
+  .manager :global(.holding-row) :global(.row-actions) {
+    grid-column: 2/-1;
+    justify-content: flex-end;
+  }
+  .manager :global(.holding-row) :global(.row-actions) > button {
+    min-width: 60px;
+    min-height: 40px;
+  }
+}
+@media (max-width: 650px) {
+  .masthead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 6px 0 16px;
+  }
+  .masthead aside {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 0;
+    border: 0;
+  }
+  .masthead aside b {
+    font-size: 16px;
+  }
+  .masthead h1 {
+    font-size: 28px;
+  }
+  .note {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .manager :global(.portfolio-metrics) > div {
+    padding: 12px;
+  }
+  .manager :global(.holding-form) :global(.form-body),
+  .manager :global(.concentration-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .manager :global(.holding-form) :is(input, select) {
+    font-size: 16px;
+  }
+}

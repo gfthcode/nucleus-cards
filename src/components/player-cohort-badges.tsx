@@ -8,6 +8,7 @@ export function PlayerCohortBadges({
   player: Player;
   compact?: boolean;
 }) {
+  if (!player.draftYear) return null;
   return (
     <span
       className={`cohort-badges ${compact ? "compact" : ""}`}

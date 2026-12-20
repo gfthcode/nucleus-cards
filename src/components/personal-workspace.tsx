@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
-import { cards, getPlayer } from "@/lib/demo-data";
+import { cards, publicPhotoCards, getPlayer } from "@/lib/demo-data";
 
 type WorkspaceMode = "portfolio" | "collection" | "watchlist" | "alerts";
 type Row = Record<string, unknown>;
 
-const cardOptions = cards.map((card) => ({
+const cardOptions = [...publicPhotoCards,...cards].map((card) => ({
   id: card.id,
-  label: `${getPlayer(card.playerId)?.name ?? "未知球员"} · ${card.releaseYear} ${card.productLine} #${card.cardNumber}`,
+  label: `${getPlayer(card.playerId)?.name ?? "未知球员"} · ${card.releaseYear} ${card.productLine} #${card.cardNumber.replace(/^#+/,"")}${card.demo?" · 演示":""}`,
 }));
 
 const copy = {
@@ -24,14 +24,14 @@ function cardLabel(cardId: string) {
   return cardOptions.find((card) => card.id === cardId)?.label ?? cardId;
 }
 
-export function PersonalWorkspace({ mode }: { mode: WorkspaceMode }) {
+export function PersonalWorkspace({ mode, initialCardId }: { mode: WorkspaceMode; initialCardId?:string }) {
   const client = useMemo(() => createSupabaseBrowserClient(), []);
   const [rows, setRows] = useState<Row[]>([]);
   const [collectionId, setCollectionId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({ cardId: cardOptions[0]?.id ?? "", quantity: "1", purchasePrice: "", targetPrice: "" });
+  const [form, setForm] = useState({ cardId: cardOptions.find(c=>c.id===initialCardId)?.id ?? cardOptions[0]?.id ?? "", quantity: "1", purchasePrice: "", targetPrice: "" });
 
   const load = useCallback(async () => {
     if (!client) return;
@@ -90,7 +90,7 @@ export function PersonalWorkspace({ mode }: { mode: WorkspaceMode }) {
   return <section className="data-panel personal-workspace" aria-busy={loading}>
     <div className="section-heading"><div><span className="section-kicker">{labels.kicker}</span><h2>{labels.title}</h2></div><span className="risk-pill low">仅本人可见</span></div>
     <p className="workspace-note">数据通过 Supabase 行级权限隔离，不使用浏览器信任的 user_id，也不会读取演示持仓。</p>
-    <form className="workspace-form" onSubmit={addItem}>
+    <form id="add-holding" className="workspace-form" onSubmit={addItem}>
       <label>卡片<select value={form.cardId} onChange={(event) => setForm((current) => ({ ...current, cardId: event.target.value }))}>{cardOptions.map((card) => <option key={card.id} value={card.id}>{card.label}</option>)}</select></label>
       {(mode === "portfolio" || mode === "collection") && <label>数量<input type="number" min="1" value={form.quantity} onChange={(event) => setForm((current) => ({ ...current, quantity: event.target.value }))} /></label>}
       {(mode === "portfolio" || mode === "collection") && <label>买入价（CNY）<input type="number" min="0" step="0.01" value={form.purchasePrice} required={mode === "portfolio"} onChange={(event) => setForm((current) => ({ ...current, purchasePrice: event.target.value }))} /></label>}

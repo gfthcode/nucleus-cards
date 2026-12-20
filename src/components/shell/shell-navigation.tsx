@@ -2,35 +2,229 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, BellRing, BookOpenCheck, ChartNoAxesCombined, FolderHeart, Gauge, Gavel, LayoutDashboard, Settings2, ShieldCheck, Sparkles, UserRoundSearch, UsersRound, WalletCards, WandSparkles } from "lucide-react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import {
+  Activity,
+  BellRing,
+  BookOpenCheck,
+  ChartNoAxesCombined,
+  FolderHeart,
+  House,
+  Gavel,
+  LayoutGrid,
+  Menu,
+  Settings2,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  UserRoundSearch,
+  UsersRound,
+  WalletCards,
+  WandSparkles,
+  X,
+} from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import type { TranslationKey } from "@/i18n/messages";
 import styles from "./app-shell.module.css";
 
-const groups: Array<{ labelKey: TranslationKey; items: Array<[string, string, typeof Gauge]> }> = [
-  { labelKey: "navigation.discover", items: [["navigation.players", "/teams#players", UserRoundSearch], ["navigation.teams", "/teams", UsersRound], ["navigation.cards", "/market", LayoutDashboard], ["navigation.rookies", "/rookies/2025", Sparkles]] },
-  { labelKey: "navigation.market", items: [["navigation.market", "/market", ChartNoAxesCombined], ["navigation.auctions", "/auction-radar", Gavel], ["navigation.sales", "/market#sales", BookOpenCheck]] },
-  { labelKey: "navigation.collect", items: [["navigation.portfolio", "/portfolio", WalletCards], ["navigation.collection", "/collections", FolderHeart], ["navigation.alerts", "/alerts", BellRing]] },
-  { labelKey: "navigation.intelligence", items: [["navigation.momentum", "/momentum", Activity], ["navigation.ai", "/analysis", WandSparkles]] },
+type Item = [TranslationKey, string, typeof House];
+const groups: { label: TranslationKey; items: Item[] }[] = [
+  {
+    label: "navigation.discover",
+    items: [
+      ["navigation.cards", "/market#market-search", LayoutGrid],
+      ["navigation.players", "/teams#players", UserRoundSearch],
+      ["navigation.teams", "/teams", UsersRound],
+      ["navigation.rookies", "/rookies/2025", Sparkles],
+    ],
+  },
+  {
+    label: "navigation.market",
+    items: [
+      ["navigation.market", "/market", ChartNoAxesCombined],
+      ["navigation.auctions", "/auction-radar", Gavel],
+      [
+        "navigation.sales",
+        "/market?scope=all&onlySales=1#recent-sales",
+        BookOpenCheck,
+      ],
+    ],
+  },
+  {
+    label: "navigation.collect",
+    items: [
+      ["navigation.portfolio", "/portfolio", WalletCards],
+      ["navigation.collection", "/collections", FolderHeart],
+      ["navigation.watchlist", "/watchlist", Star],
+      ["navigation.alerts", "/alerts", BellRing],
+    ],
+  },
+  {
+    label: "navigation.intelligence",
+    items: [
+      ["navigation.momentum", "/momentum", Activity],
+      ["navigation.ai", "/analysis", WandSparkles],
+    ],
+  },
+];
+const home: Item = ["navigation.home", "/", House];
+const foot: Item[] = [
+  ["common.dataMethodology", "/methodology", ShieldCheck],
+  ["navigation.settings", "/settings", Settings2],
+];
+const mobile: Item[] = [
+  home,
+  groups[1].items[0],
+  groups[2].items[1],
+  groups[3].items[1],
 ];
 
-function active(pathname: string, href: string) { const base = href.split("#")[0]; return base === "/" ? pathname === "/" : pathname.startsWith(base); }
+function subscribe(callback: () => void) {
+  window.addEventListener("hashchange", callback);
+  window.addEventListener("popstate", callback);
+  window.addEventListener("nucleus-page-anchor", callback);
+  return () => {
+    window.removeEventListener("hashchange", callback);
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener("nucleus-page-anchor", callback);
+  };
+}
+function useActive() {
+  const path = usePathname();
+  const hash = useSyncExternalStore(
+    subscribe,
+    () => location.hash,
+    () => "",
+  );
+  if (path === "/market" && hash === "#recent-sales") return "navigation.sales";
+  if (
+    (path === "/market" && hash === "#market-search") ||
+    path.startsWith("/cards/")
+  )
+    return "navigation.cards";
+  if (
+    (path === "/teams" && hash === "#players") ||
+    path.startsWith("/players/")
+  )
+    return "navigation.players";
+  if (path.startsWith("/rookies/")) return "navigation.rookies";
+  return [...groups.flatMap((group) => group.items), home, ...foot].find(
+    ([, href]) => path === href || path.startsWith(href + "/"),
+  )?.[0];
+}
 
-export function ShellNavigation() {
-  const pathname = usePathname(); const { t } = useI18n();
-  return <nav className={styles.navigation} aria-label={t("shell.mainNavigation")}>
-    <Link className={`${styles.navItem} ${active(pathname, "/") ? styles.active : ""}`} href="/"><Gauge size={16} aria-hidden /> <span>{t("navigation.home")}</span></Link>
-    {groups.map((group) => <section className={styles.navGroup} key={group.labelKey} aria-label={t(group.labelKey)}><p>{t(group.labelKey)}</p>{group.items.map(([labelKey, href, Icon]) => <Link className={`${styles.navItem} ${active(pathname, href) ? styles.active : ""}`} href={href} key={href}><Icon size={16} aria-hidden /> <span>{labelKey.startsWith("navigation.") ? t(labelKey as TranslationKey) : labelKey}</span></Link>)}</section>)}
-  </nav>;
+function NavItems({
+  items,
+  active,
+  close,
+}: {
+  items: Item[];
+  active?: string;
+  close?: () => void;
+}) {
+  const { t } = useI18n();
+  return items.map(([key, href, Icon]) => (
+    <Link
+      className={styles.navItem}
+      aria-current={active === key ? "page" : undefined}
+      href={href}
+      prefetch={false}
+      key={key}
+      onClick={() => {
+        close?.();
+        requestAnimationFrame(() =>
+          window.dispatchEvent(new Event("nucleus-page-anchor")),
+        );
+      }}
+    >
+      <Icon size={17} strokeWidth={1.8} aria-hidden />
+      <span>{t(key)}</span>
+    </Link>
+  ));
+}
+export function ShellNavigation({ close }: { close?: () => void }) {
+  const { t } = useI18n();
+  const active = useActive();
+  return (
+    <nav className={styles.navigation} aria-label={t("shell.mainNavigation")}>
+      <NavItems items={[home]} active={active} close={close} />
+      {groups.map((group) => (
+        <section
+          className={styles.navGroup}
+          key={group.label}
+          aria-label={t(group.label)}
+        >
+          <p>{t(group.label)}</p>
+          <NavItems items={group.items} active={active} close={close} />
+        </section>
+      ))}
+      {close && <NavItems items={foot} active={active} close={close} />}
+    </nav>
+  );
 }
 
 export function ShellMobileNavigation() {
-  const pathname = usePathname(); const { t } = useI18n();
-  const items: Array<[string, string, typeof Gauge]> = [["navigation.home", "/", Gauge], ["navigation.market", "/market", ChartNoAxesCombined], ["navigation.auctions", "/auction-radar", Gavel], ["navigation.portfolio", "/portfolio", WalletCards], ["navigation.momentum", "/momentum", Activity], ["navigation.ai", "/analysis", WandSparkles]];
-  return <nav className={styles.mobileNavigation} aria-label={t("shell.mobileNavigation")}>{items.map(([labelKey, href, Icon]) => <Link className={active(pathname, href) ? styles.active : ""} href={href} key={href}><Icon size={18} aria-hidden /><span>{labelKey.startsWith("navigation.") ? t(labelKey as TranslationKey) : labelKey}</span></Link>)}</nav>;
+  const active = useActive();
+  const { t, locale } = useI18n();
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const desktop = matchMedia("(min-width: 961px)");
+    const check = () => {
+      if (desktop.matches) dialog.current?.close();
+    };
+    desktop.addEventListener("change", check);
+    return () => desktop.removeEventListener("change", check);
+  }, []);
+  return (
+    <>
+      <nav
+        className={styles.mobileNavigation}
+        aria-label={t("shell.mobileNavigation")}
+      >
+        <NavItems
+          items={mobile}
+          active={
+            active === "navigation.cards" || active === "navigation.sales"
+              ? "navigation.market"
+              : active
+          }
+        />
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => dialog.current?.showModal()}
+        >
+          <Menu size={18} aria-hidden />
+          {locale === "en" ? "More" : "更多"}
+        </button>
+      </nav>
+      <dialog
+        ref={dialog}
+        className={styles.menu}
+        aria-label={t("shell.mainNavigation")}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div>
+          <header>
+            <b>NUCLEUS</b>
+            <button
+              type="button"
+              aria-label={locale === "en" ? "Close menu" : "关闭菜单"}
+              onClick={() => dialog.current?.close()}
+            >
+              <X size={20} />
+            </button>
+          </header>
+          <ShellNavigation close={() => dialog.current?.close()} />
+        </div>
+      </dialog>
+    </>
+  );
 }
 
 export function ShellFooterNavigation() {
-  const pathname = usePathname(); const { t } = useI18n();
-  return <div className={styles.sideUtility}><Link className={active(pathname, "/methodology") ? styles.active : ""} href="/methodology"><ShieldCheck size={15} />{t("common.dataMethodology")}</Link><Link className={active(pathname, "/settings") ? styles.active : ""} href="/settings"><Settings2 size={15} />{t("navigation.settings")}</Link></div>;
+  const active = useActive();
+  return <NavItems items={foot} active={active} />;
 }

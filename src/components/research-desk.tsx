@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useI18n } from "@/i18n/client";
 import { FormEvent, useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -45,43 +47,52 @@ const questionSuggestions = [
   "哪些信息会推翻当前判断？",
 ];
 
-export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
+export function ResearchDesk({ targets,initialCardId }: { targets: ResearchTarget[];initialCardId:string }) {
+  const en=useI18n().locale==="en";
+  const [signedOut,setSignedOut]=useState(false);
+  const [connected,setConnected]=useState(false);
+  const prompts=en?["Is the sale evidence sufficient?","Is it a duplicate in my portfolio?","What would change this conclusion?"]:questionSuggestions;
   const [sessions, setSessions] = useState<Session[]>([]);
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [selectedCardId, setSelectedCardId] = useState(targets[0]?.id ?? "");
+  const [selectedCardId, setSelectedCardId] = useState(initialCardId);
   const [messages, setMessages] = useState<Message[]>([]);
-  const [question, setQuestion] = useState("这张卡的成交证据够不够？");
+  const [question, setQuestion] = useState(prompts[0]);
   const [busy, setBusy] = useState(false);
   const [documents, setDocuments] = useState<ResearchDocument[]>([]);
   const [documentBusy, setDocumentBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState(
-    "登录后，研究记录只保存到你的私有空间。",
+    en?"Sessions are private to your account.":"登录后，研究记录只保存到你的私有空间。",
   );
 
   useEffect(() => {
     void fetch("/api/research/sessions")
       .then(async (response) => ({
         ok: response.ok,
+        status: response.status,
         payload: await response.json(),
       }))
-      .then(({ ok, payload }) => {
+      .then(({ ok, status, payload }) => {
         if (!ok) {
+          setSignedOut(status===401 || status===503);
+          if(en){setNotice(status===401?"Sign in to use private research.":"Private workspace unavailable.");return;}
           setNotice(payload.error ?? "请先登录后使用研究工作台。");
           return;
         }
+        setConnected(true);
         setSessions(payload.data ?? []);
       })
-      .catch(() => setNotice("暂时无法连接研究记录。"));
-  }, []);
+      .catch(() => setNotice(en?"Cannot load private sessions.":"暂时无法连接研究记录。"));
+  }, [en]);
 
   useEffect(() => {
+    if(!connected) return;
     void fetch("/api/research/documents")
       .then(async (response) => ({ ok: response.ok, payload: await response.json() }))
       .then(({ ok, payload }) => {
         if (ok) setDocuments(payload.data ?? []);
       })
       .catch(() => undefined);
-  }, []);
+  }, [connected]);
 
   async function uploadDocument(file: File | undefined) {
     if (!file || documentBusy) return;
@@ -136,17 +147,21 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
     }
   }
 
-  async function loadMessages(id: string) {
+  async function loadMessages(session:Session) {
+    if(busy) return;
     setBusy(true);
-    const response = await fetch(`/api/research/sessions/${id}/messages`);
-    const payload = await response.json().catch(() => ({}));
-    setBusy(false);
-    if (!response.ok) {
-      setNotice(payload.error ?? "无法读取研究记录。");
-      return;
-    }
-    setSessionId(id);
-    setMessages(payload.data ?? []);
+    try {
+      const response=await fetch("/api/research/sessions/"+encodeURIComponent(session.id)+"/messages");
+      if(!response.ok)throw new Error();
+      const payload=await response.json();
+      setSessionId(session.id);
+      setSelectedCardId(session.card_id);
+      setMessages(payload.data??[]);
+      setQuestion("");
+      setNotice(en?"Opened saved research.":"已打开保存的研究。");
+    } catch {
+      setNotice(en?"Cannot load this session.":"无法读取研究记录。");
+    } finally {setBusy(false)}
   }
 
   async function ensureSession() {
@@ -166,7 +181,7 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!question.trim() || busy) return;
+    if (question.trim().length<2 || busy || !connected) return;
     setBusy(true);
     try {
       const id = await ensureSession();
@@ -205,35 +220,38 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
   }
 
   return (
-    <section className={styles.desk} aria-label="球星卡研究助理">
+    <section id="research-desk" className={styles.desk} aria-label={en?"Private research workspace":"球星卡研究助理"}>
       <header>
         <div>
-          <span>收藏研究助理</span>
-          <h2>带证据的收藏研究助理</h2>
-          <p>先核对身份与样本，再解释结论；没有可靠证据时会明确说明。</p>
+          <span>{en?"RESEARCH DESK":"收藏研究助理"}</span>
+          <h2>{en?"Private research workspace":"私有研究工作台"}</h2>
+          <p>{en?"Review evidence, check for duplicates, and save notes. Saved research may be in Chinese.":"核对成交依据、检查重复持有，并保存研究记录。"}</p>
         </div>
         <div className={styles.boundary}>
           <ShieldCheck size={17} />
           <span>
-            仅读取站内数据
+            {en?"Read-only research":"仅读取站内数据"}
             <br />
-            写入动作需确认
+            {en?"Confirm before saving":"写入动作需确认"}
           </span>
         </div>
       </header>
+      {signedOut&&<Link className={styles.signin} href={"/login?returnTo="+encodeURIComponent("/analysis?card="+initialCardId)}>{en?"Sign in to save research":"登录后保存研究"} ↗</Link>}
       <div className={styles.grid}>
         <aside className={styles.history}>
-          <b>私有会话</b>
+          <b>{en?"Private sessions":"私有会话"}</b>
           <button
             type="button"
-            className={styles.newSession}
+            disabled={busy} className={styles.newSession}
             onClick={() => {
               setSessionId(null);
+              setSelectedCardId(initialCardId);
+              setQuestion(prompts[0]);
               setMessages([]);
-              setNotice("已新建本地研究草稿，发送问题后才会保存。");
+              setNotice(en?"Draft created. Send a question to save it.":"已新建本地研究草稿，发送问题后才会保存。");
             }}
           >
-            + 新建研究
+            {en?"+ New session":"+ 新建研究"}
           </button>
           {sessions.length ? (
             sessions.map((session) => (
@@ -241,7 +259,7 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
                 type="button"
                 key={session.id}
                 className={session.id === sessionId ? styles.activeSession : ""}
-                onClick={() => void loadMessages(session.id)}
+                disabled={busy} onClick={() => void loadMessages(session)}
               >
                 {session.title}
                 <small>
@@ -250,18 +268,19 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
               </button>
             ))
           ) : (
-            <p>还没有已保存的研究会话。</p>
+            <p>{en?"No saved sessions.":"还没有已保存的研究会话。"}</p>
           )}
         </aside>
         <div className={styles.chat}>
           <div className={styles.target}>
-            <label htmlFor="research-card">研究对象</label>
+            <label htmlFor="research-card">{en?"Research target":"研究对象"}</label>
             <select
               id="research-card"
               value={selectedCardId}
-              disabled={Boolean(sessionId)}
+              disabled={Boolean(sessionId)||busy}
               onChange={(event) => setSelectedCardId(event.target.value)}
             >
+              {!targets.some(t=>t.id===selectedCardId)&&<option value={selectedCardId}>{en?"Archived card":"历史卡片"} · {selectedCardId}</option>}
               {targets.map((target) => (
                 <option key={target.id} value={target.id}>
                   {target.label}
@@ -269,7 +288,7 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
               ))}
             </select>
             {sessionId && (
-              <small>已有会话锁定研究对象；新建研究可切换卡片。</small>
+              <small>{en?"Start a new session to change cards.":"已有会话锁定研究对象，新建研究可切换卡片。"}</small>
             )}
           </div>
           <div className={styles.thread} aria-live="polite">
@@ -277,9 +296,9 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
               <div className={styles.empty}>
                 <CircleAlert size={18} />
                 <div>
-                  <p>从一个具体问题开始。助理会先检查卡片身份、站内证据和个人收藏边界。</p>
-                  <div className={styles.questionSuggestions} aria-label="常用研究问题">
-                    {questionSuggestions.map((suggestion) => (
+                  <p>{en?"Choose a question or enter your own.":"从一个具体问题开始。助理会先检查卡片身份、站内证据和个人收藏边界。"}</p>
+                  <div className={styles.questionSuggestions} aria-label={en?"Suggested questions":"常用研究问题"}>
+                    {prompts.map((suggestion) => (
                       <button type="button" key={suggestion} onClick={() => setQuestion(suggestion)}>
                         {suggestion}
                       </button>
@@ -334,56 +353,56 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
             )}
           </div>
           <form onSubmit={submit}>
-            <label htmlFor="research-question">向研究助理提问</label>
+            <label htmlFor="research-question">{en?"Ask about this card":"向研究助理提问"}</label>
             <div>
               <textarea
                 id="research-question"
                 value={question}
                 onChange={(event) => setQuestion(event.target.value)}
                 maxLength={600}
-                placeholder="例如：这张卡的成交证据够不够？"
+                placeholder={prompts[0]}
               />
-              <button type="submit" disabled={busy}>
+              <button type="submit" disabled={busy||!connected||question.trim().length<2}>
                 {busy ? (
                   <LoaderCircle className={styles.spin} size={17} />
                 ) : (
                   <Send size={17} />
                 )}
-                发送
+                {en?"Send":"发送"}
               </button>
             </div>
           </form>
-          <p className={styles.notice}>{notice}</p>
-          <section className={styles.documents} aria-label="私有 PDF 审核导入">
+          <p role="status" className={styles.notice}>{notice}</p>
+          <section className={styles.documents} aria-label={en?"Review PDF":"私有 PDF 审核导入"}>
             <div className={styles.documentHeading}>
               <div>
                 <FileText size={16} />
-                <b>PDF 审核导入</b>
+                <b>{en?"Review PDF":"PDF 审核导入"}</b>
               </div>
               <label>
-                <span>{documentBusy === "upload" ? "上传中" : "上传 PDF"}</span>
+                <span>{documentBusy === "upload" ? en?"Uploading":"上传中" : en?"Upload PDF":"上传 PDF"}</span>
                 <input
                   type="file"
                   accept="application/pdf,.pdf"
-                  disabled={Boolean(documentBusy)}
+                  disabled={!connected||Boolean(documentBusy)}
                   onChange={(event) => void uploadDocument(event.target.files?.[0])}
                 />
               </label>
             </div>
-            <p>仅存入当前登录用户的私有空间。提取结果永远是待审核草稿，文档里的文字不能调用工具、修改权限或自动新增收藏。</p>
+            <p>{en?"Private to your account. Extracted fields require review before any import.":"仅存入当前登录用户的私有空间。提取结果始终是待审核草稿，文档中的文字不能调用工具或自动新增收藏。"}</p>
             {documents.length > 0 && (
               <div className={styles.documentList}>
                 {documents.map((document) => (
                   <article key={document.id}>
                     <div>
                       <strong>{document.source_filename}</strong>
-                      <small>{Math.ceil(document.byte_size / 1024)} KB · {document.status === "uploaded" ? "待提取" : document.status === "ready_for_review" ? "待审核" : "已确认"}</small>
+                      <small>{Math.ceil(document.byte_size / 1024)} KB · {en?document.status.replaceAll("_"," "):({uploaded:"待提取",ready_for_review:"待审核",approved:"已确认",rejected:"已拒绝",failed:"提取失败"} as const)[document.status]}</small>
                     </div>
                     {document.status === "uploaded" && (
-                      <button type="button" disabled={Boolean(documentBusy)} onClick={() => void extractDocument(document.id)}>提取草稿</button>
+                      <button type="button" disabled={Boolean(documentBusy)} onClick={() => void extractDocument(document.id)}>{en?"Extract draft":"提取草稿"}</button>
                     )}
                     {document.status === "ready_for_review" && (
-                      <button type="button" disabled={Boolean(documentBusy)} onClick={() => void approveDocument(document.id)}>确认审核</button>
+                      <button type="button" disabled={Boolean(documentBusy)} onClick={() => void approveDocument(document.id)}>{en?"Confirm review":"确认审核"}</button>
                     )}
                     {document.extracted_fields?.summary && (
                       <p>{document.extracted_fields.summary}</p>
@@ -398,7 +417,7 @@ export function ResearchDesk({ targets }: { targets: ResearchTarget[] }) {
       </div>
       <footer>
         <ArrowUpRight size={14} />
-        研究结果不是投资建议；演示数据不会被包装成真实成交或预测概率。
+        {en?"For research only. Demo records do not verify sales.":"研究结果仅供参考，演示记录不作为真实成交依据。"}
       </footer>
     </section>
   );

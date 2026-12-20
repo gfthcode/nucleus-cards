@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, RotateCcw, Check } from "lucide-react";
+import { useInteractive } from "@/components/use-interactive";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { CopyPublicLink, RepositoryLink } from "@/components/public-links";
@@ -19,6 +20,7 @@ type Props = {
 const yuan = (price: number) => "¥" + price.toLocaleString("en-US");
 
 export function PriceExample({ card, sales, asking, range, url }: Props) {
+  const interactive = useInteractive();
   const [filtered, setFiltered] = useState(false);
   const { locale, setLocale } = useI18n();
   const en = locale === "en";
@@ -30,7 +32,7 @@ export function PriceExample({ card, sales, asking, range, url }: Props) {
         <header className={styles.head}>
           <Link href="/" className={styles.brand}>Nucleus Cards</Link>
           <div>
-            <button type="button" onClick={() => setLocale(en ? "zh-CN" : "en")}>{en ? "中文" : "EN"}</button>
+            <button disabled={!interactive} type="button" onClick={() => setLocale(en ? "zh-CN" : "en")}>{en ? "中文" : "EN"}</button>
             <RepositoryLink placement="example" />
           </div>
         </header>
@@ -76,7 +78,7 @@ export function PriceExample({ card, sales, asking, range, url }: Props) {
                   : "挂牌比两笔成交中的高价多 " + yuan(difference) + "。样本只有两笔，先看区间，无法据此确定市价。"}</p>
               </> : <p>{en ? "Prices are converted to CNY for comparison. All three records are illustrative." : "为方便比较，外币已折算成人民币。三条记录均为演示样本。"}</p>}
             </div>
-            <button type="button" className={styles.filter} onClick={() => setFiltered(!filtered)}>
+            <button disabled={!interactive} type="button" className={styles.filter} onClick={() => setFiltered(!filtered)}>
               {filtered ? (en ? "Show the listing again" : "重新显示挂牌价") : (en ? "See the sold range" : "排除挂牌，看成交区间")}
               {filtered ? <RotateCcw size={16} aria-hidden /> : <ArrowRight size={18} aria-hidden />}
             </button>

@@ -10,6 +10,7 @@ export const cohortLabels: Record<PlayerCohort, string> = {
 };
 
 export function getPlayerCohortLabel(player: Player) {
+  if (!player.demo) return player.draftYear ? `${player.draftYear} 届` : "选秀年份待核实";
   if (player.cohort === "core_rookie" && player.draftYear >= 2025)
     return `${player.draftYear} 核心新秀`;
   return cohortLabels[player.cohort];

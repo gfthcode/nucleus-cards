@@ -1,11 +1,21 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/page-header";
-import { PlayerCohortBadges } from "@/components/player-cohort-badges";
-import { CardIdentity } from "@/components/card-image";
+import { ArrowRight } from "lucide-react";
+import { CardVisual } from "@/components/card-visual";
+import { DisplayedAmount } from "@/components/currency-switcher";
+import { getLocale } from "@/i18n/server";
+import { displayPlayerName, displayTeamName } from "@/i18n/display-names";
 import { activeAuctions } from "@/lib/auction-data";
-import { cards, getPlayer, getTeam, sales, teams } from "@/lib/demo-data";
+import {
+  cards,
+  publicPhotoCards,
+  getPlayer,
+  getTeam,
+  sales,
+  teams,
+  rosterUpdatedAt,
+} from "@/lib/demo-data";
 import { getTeamRosterSnapshot } from "@/lib/roster-sync";
 import {
   getTeamCardCoverage,
@@ -13,470 +23,286 @@ import {
   getTeamRecentSales,
   getTeamTopCards,
 } from "@/lib/team-market";
+import styles from "../teams.module.css";
 
 export const dynamic = "force-dynamic";
-
 export function generateStaticParams() {
-  return teams.map((team) => ({ slug: team.slug }));
+  return teams.map((t) => ({ slug: t.slug }));
 }
-
 export async function generateMetadata({
   params,
 }: PageProps<"/teams/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const team = getTeam(slug);
-  if (!team) return { title: "球队不存在" };
+  const team = getTeam((await params).slug);
+  const locale = await getLocale();
+  if (!team)
+    return { title: locale === "en" ? "Team not found" : "球队不存在" };
   return {
-    title: `${team.name} 球星卡行情与当前阵容`,
-    description: `查看 ${team.name} 当前阵容对应的球星卡、Rookie Cards、成交样本和拍卖活动。卡片发行球队与球员当前球队分开记录。`,
-    alternates: { canonical: `/teams/${team.slug}` },
+    title:
+      displayTeamName(team, locale) +
+      (locale === "en" ? " roster & cards" : " 球员与球星卡"),
+    alternates: { canonical: "/teams/" + team.slug },
   };
 }
 
 export default async function TeamPage({ params }: PageProps<"/teams/[slug]">) {
-  const { slug } = await params;
-  const team = getTeam(slug);
+  const team = getTeam((await params).slug);
   if (!team) notFound();
-  const rosterSnapshot = await getTeamRosterSnapshot(team);
-  const roster = rosterSnapshot.players;
-  const rosterIds = new Set(roster.map((player) => player.id));
-  const teamCards = cards.filter((card) => rosterIds.has(card.playerId));
-  const printedCards = cards.filter((card) => card.printedTeamId === team.id);
-  const teamAuctions = activeAuctions.filter((auction) =>
-    rosterIds.has(auction.playerId),
+  const locale = await getLocale();
+  const en = locale === "en";
+  const snapshot = await getTeamRosterSnapshot(team);
+  const roster = snapshot.players;
+  const ids = new Set(roster.map((p) => p.id));
+  const teamCards = publicPhotoCards.filter((c) => ids.has(c.playerId));
+  const photos = new Map(teamCards.map((c) => [c.playerId, c]));
+  const printed = cards.filter((c) => c.printedTeamId === team.id);
+  const rosterNames = new Set(roster.map((p) => p.name));
+  const auctions = activeAuctions.filter((a) => rosterNames.has(a.playerName));
+  const rows = getPlayerCardMarketRows(roster, teamCards, sales, []).sort(
+    (a, b) =>
+      b.totalCards - a.totalCards ||
+      a.player.name.localeCompare(b.player.name, "en"),
   );
-  const playerMarketRows = getPlayerCardMarketRows(
-    roster,
-    cards,
-    sales,
-    teamAuctions,
-  );
-  const coverage = getTeamCardCoverage(roster, cards, teamAuctions);
-  const topCards = getTeamTopCards(roster, cards);
-  const recentSales = getTeamRecentSales(roster, cards, sales);
+  const coverage = getTeamCardCoverage(roster, teamCards, []);
+  const top = getTeamTopCards(roster, teamCards, teamCards.length)
+    .sort(
+      (a, b) =>
+        Number(b.condition === "graded") - Number(a.condition === "graded") ||
+        Number(b.rookie) - Number(a.rookie) ||
+        b.releaseYear - a.releaseYear,
+    )
+    .slice(0, 4);
+  const recent = getTeamRecentSales(roster, teamCards, sales);
+  const date = (snapshot.roster?.fetchedAt ?? rosterUpdatedAt).slice(0, 10);
+  const sourceName =
+    snapshot.source.provider === "nba_official"
+      ? "NBA.com"
+      : snapshot.source.provider === "demo" || snapshot.error
+        ? en
+          ? "Fallback roster"
+          : "回退名单"
+        : "Sportradar";
+  const stats = [
+    [en ? "Players" : "名单球员", roster.length],
+    [en ? "With photo" : "已收录实物图", coverage.playersWithCards],
+    [
+      en ? "Awaiting photo" : "待补图",
+      roster.length - coverage.playersWithCards,
+    ],
+    [en ? "Rookie cards" : "新秀卡", teamCards.filter((c) => c.rookie).length],
+  ];
+  const market = "/market?team=" + team.abbreviation;
   return (
-    <main className="page-shell inner-page">
-      <PageHeader
-        eyebrow={`${team.conference.toUpperCase()} · ${team.division.toUpperCase()}`}
-        title={team.name}
-        description={`${team.city} · 当前阵容对应的球员、球星卡、成交与拍卖活动。`}
-        actions={
-          <span className="team-hero-mark" style={{ background: team.color }}>
-            {team.abbreviation}
-          </span>
-        }
-      />
-      <div
-        className={`roster-source-note ${rosterSnapshot.source.configured ? "is-live" : "is-demo"}`}
-      >
-        <span className="status-dot" aria-hidden />
-        <span>
-          阵容来源：{rosterSnapshot.source.label} ·{" "}
-          {rosterSnapshot.source.message}
-          {rosterSnapshot.roster?.fetchedAt
-            ? ` · 更新于 ${new Date(rosterSnapshot.roster.fetchedAt).toLocaleString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`
-            : ""}
-        </span>
-        <Link href={`/api/teams/${team.slug}/roster`} target="_blank">
-          查看同步状态 ↗
-        </Link>
-      </div>
-      <section className="team-summary-grid">
+    <main className={"page-shell inner-page " + styles.page}>
+      <header className={styles.heroTitle}>
         <div>
-          <span>当前球员</span>
-          <b>{roster.length || "—"}</b>
+          <div className={styles.label}>
+            <Link href="/teams">{en ? "Teams" : "全部球队"}</Link> /{" "}
+            {team.abbreviation} · {team.division}
+          </div>
+          <h1>{displayTeamName(team, locale)}</h1>
+          <p>
+            {sourceName} · {date} ·{" "}
+            {en
+              ? "Roster snapshot, independent of the team printed on a card."
+              : "名单快照，卡面印刷球队以发行时为准。"}
+          </p>
+          <Link
+            href={"/api/teams/" + team.slug + "/roster"}
+            target="_blank"
+            rel="noreferrer"
+            prefetch={false}
+          >
+            {en ? "Roster source" : "查看名单来源"} ↗
+          </Link>
+        </div>
+        <Link className={styles.cta} href={market}>
+          {en ? "Open in market" : "查看全队球星卡"} <ArrowRight size={16} />
+        </Link>
+      </header>
+      <div className={styles.stats}>
+        {stats.map(([label, value]) => (
+          <div key={label}>
+            <small>{label}</small>
+            <b>{value}</b>
+          </div>
+        ))}
+      </div>
+      {!!top.length && (
+        <section>
+          <header className={styles.row}>
+            <h2>{en ? "Card highlights" : "球队精选卡图"}</h2>
+            <Link href={market + "&kind=rookie"}>
+              {en ? "Rookie cards" : "新秀卡"} ↗
+            </Link>
+          </header>
+          <div className={styles.gallery}>
+            {top.map((card) => (
+              <Link href={"/cards/" + card.id} key={card.id} prefetch={false}>
+                <CardVisual
+                  card={card}
+                  player={getPlayer(card.playerId)!}
+                  density="compact"
+                />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      <section className={styles.panel}>
+        <div className={styles.row}>
+          <h2>{en ? "Roster & coverage" : "球员与卡图覆盖"}</h2>
           <small>
-            当前阵容 ·{" "}
-            {rosterSnapshot.source.configured ? "授权同步" : "演示回退"}
+            {en ? "With sales data" : "有成交记录的卡片"} ·{" "}
+            {coverage.marketDataCoverage == null
+              ? "—"
+              : coverage.marketDataCoverage + "%"}
           </small>
         </div>
-        <div>
-          <span>新秀与年轻核心</span>
-          <b>
-            {
-              roster.filter((p) =>
-                ["core_rookie", "recent_rookie", "young_core"].includes(
-                  p.cohort,
-                ),
-              ).length
-            }
-          </b>
-          <small>覆盖 2020—2026 届</small>
-        </div>
-        <div>
-          <span>热门卡片</span>
-          <b>{teamCards.length}</b>
-          <small>当前球员关联卡片</small>
-        </div>
-        <div>
-          <span>风险信号</span>
-          <b>{teamAuctions.length}</b>
-          <small>活跃拍卖 · Auction Heat</small>
-        </div>
-      </section>
-      <section className="data-panel team-intelligence-panel">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">PLAYER CARD MARKET</span>
-            <h2>球员卡牌市场</h2>
-          </div>
-          <small>默认按市场活跃度 · Heat 仅表示关注与成交活跃度</small>
-        </div>
-        <div className="team-market-table-wrap">
-          <table className="team-market-table">
+        <div
+          className={styles.table}
+          role="region"
+          tabIndex={0}
+          aria-label={en ? "Roster" : "球员名单"}
+        >
+          <table>
             <thead>
               <tr>
-                <th>球员</th>
-                <th>卡牌</th>
-                <th>30D 成交</th>
-                <th>拍卖</th>
-                <th>RC</th>
-                <th>Card Heat</th>
-                <th />
+                {(en
+                  ? [
+                      "Player",
+                      "Draft",
+                      "Cards",
+                      "Card number",
+                      "Grade",
+                      "30D sales",
+                      "Heat",
+                      "Photo",
+                    ]
+                  : [
+                      "球员",
+                      "选秀",
+                      "卡片",
+                      "卡号",
+                      "评级",
+                      "30 天成交",
+                      "热度",
+                      "卡图",
+                    ]
+                ).map((l) => (
+                  <th scope="col" key={l}>
+                    {l}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {playerMarketRows.map((row) => (
-                <tr key={row.player.id}>
-                  <td>
-                    <Link
-                      href={`/players/${row.player.id}`}
-                      className="team-player-link"
-                    >
-                      <b>{row.player.displayNameZh}</b>
+              {rows.map(({ player, totalCards, sales30d, cardHeat }) => {
+                const card = photos.get(player.id);
+                return (
+                  <tr key={player.id}>
+                    <td>
+                      <Link href={"/players/" + player.id} prefetch={false}>
+                        {displayPlayerName(player, locale)}
+                      </Link>
                       <small>
-                        {row.player.position} · 当前球队 · 卡片发行球队另计
+                        {player.position}
+                        {card?.rookie ? " · RC" : ""}
                       </small>
-                    </Link>
-                  </td>
-                  <td className="mono">
-                    {row.totalCards || "—"}
-                    <small>{row.verifiedCards} 已验证</small>
-                  </td>
-                  <td className="mono">
-                    {row.sales30d || "—"}
-                    <small>
-                      {row.hasEnoughPriceData
-                        ? row.change30d == null
-                          ? "—"
-                          : `${row.change30d >= 0 ? "+" : ""}${row.change30d.toFixed(1)}%`
-                        : "样本不足"}
-                    </small>
-                  </td>
-                  <td className="mono">
-                    {row.activeAuctions || "—"}
-                    <small>
-                      {row.auctionHeat == null
-                        ? "暂无热度"
-                        : `Heat ${row.auctionHeat}`}
-                    </small>
-                  </td>
-                  <td className="mono">{row.rookieCards || "—"}</td>
-                  <td>
-                    <span
-                      className={`heat-pill ${row.cardHeat == null ? "muted" : ""}`}
-                    >
-                      {row.cardHeat ?? "—"}
-                    </span>
-                  </td>
-                  <td>
-                    <Link
-                      className="text-action"
-                      href={`/players/${row.player.id}`}
-                    >
-                      查看球星卡 →
-                    </Link>
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                    <td>{player.draftYear || "—"}</td>
+                    <td>{totalCards}</td>
+                    <td>{card ? "#" + card.cardNumber : "—"}</td>
+                    <td>
+                      {card?.gradingCompany
+                        ? [card.gradingCompany, card.grade].join(" ")
+                        : "—"}
+                    </td>
+                    <td>{sales30d || "—"}</td>
+                    <td>{cardHeat ?? "—"}</td>
+                    <td>
+                      {card ? (
+                        <Link href={"/cards/" + card.id} prefetch={false}>
+                          {en ? "Open" : "看卡图"} ↗
+                        </Link>
+                      ) : (
+                        <small>{en ? "Pending" : "待补图"}</small>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
+        <p>
+          {en
+            ? "Only linked photographs count. A dash means no verified observation."
+            : "只统计已匹配球员的实物图。横线表示没有相应记录。"}
+        </p>
       </section>
-      <section className="coverage-grid">
-        <div className="data-panel coverage-panel">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">TEAM CARD COVERAGE</span>
-              <h2>球队卡牌覆盖</h2>
-            </div>
-            <small>当前阵容 → 统一 Card Database</small>
-          </div>
-          <div className="coverage-metrics">
-            <div>
-              <span>当前球员</span>
-              <b>{coverage.currentPlayers}</b>
-            </div>
-            <div>
-              <span>球员匹配</span>
-              <b>
-                {coverage.playerMatch} / {coverage.currentPlayers}
-              </b>
-            </div>
-            <div>
-              <span>有卡球员</span>
-              <b>
-                {coverage.playersWithCards} / {coverage.currentPlayers}
-              </b>
-            </div>
-            <div>
-              <span>卡牌总数</span>
-              <b>{coverage.totalCards || "—"}</b>
-            </div>
-            <div>
-              <span>已验证覆盖</span>
-              <b>
-                {coverage.verifiedCardCoverage == null
-                  ? "—"
-                  : `${coverage.verifiedCardCoverage}%`}
-              </b>
-            </div>
-            <div>
-              <span>市场数据覆盖</span>
-              <b>
-                {coverage.marketDataCoverage == null
-                  ? "—"
-                  : `${coverage.marketDataCoverage}%`}
-              </b>
-            </div>
-          </div>
-          {coverage.currentPlayers > coverage.playersWithCards && (
-            <p className="coverage-warning">
-              仍有 {coverage.currentPlayers - coverage.playersWithCards}{" "}
-              名当前球员暂无已匹配卡牌，已保留在阵容中。卡牌缺失不代表球员没有发行卡，等待
-              Card Import Queue。
+      <div className={styles.grid}>
+        <section className={styles.panel}>
+          <h2>{en ? "Recent sales" : "近期球队卡牌成交"}</h2>
+          {recent.length ? (
+            recent.map((s) => (
+              <p key={s.id}>
+                <Link href={"/cards/" + s.cardId}>
+                  {s.soldAt.slice(0, 10)} ·{" "}
+                  <DisplayedAmount cny={s.convertedCny} />
+                </Link>
+              </p>
+            ))
+          ) : (
+            <p>
+              {en
+                ? "No verified sales for these photographs. Listing prices are excluded."
+                : "已收录卡图暂无对应的已核验成交，挂牌价不参与统计。"}
             </p>
           )}
-        </div>
-        <div className="data-panel">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">ROOKIE MARKET</span>
-              <h2>球队新秀市场</h2>
-            </div>
-          </div>
-          <div className="rookie-market-summary">
-            <b>
-              {
-                playerMarketRows.filter(
-                  (row) => row.player.draftYear >= new Date().getFullYear() - 1,
-                ).length
-              }
-            </b>
-            <span>Current Rookies</span>
-            <small>
-              与当前球员历史 Rookie Cards 分开计算 · 全部{" "}
-              {playerMarketRows.reduce((sum, row) => sum + row.rookieCards, 0)}{" "}
-              张 RC
-            </small>
-          </div>
-        </div>
-      </section>
-      <div className="team-detail-grid">
-        <section className="data-panel">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">CURRENT ROSTER</span>
-              <h2>当前球员</h2>
-            </div>
-          </div>
-          <div className="person-list">
-            {roster.length ? (
-              roster.map((player) => (
-                <Link href={`/players/${player.id}`} key={player.id}>
-                  <span className="avatar-mono">
-                    {player.name
-                      .split(" ")
-                      .map((part) => part[0])
-                      .join("")}
-                  </span>
-                  <div>
-                    <b>{player.displayNameZh}</b>
-                    <small>
-                      {player.name} · {player.position} · Rookie Class{" "}
-                      {player.draftYear}
-                    </small>
-                    <PlayerCohortBadges player={player} compact />
-                  </div>
-                  <em>
-                    卡牌热度 {player.marketHeat} ·{" "}
-                    {
-                      teamCards.filter((card) => card.playerId === player.id)
-                        .length
-                    }{" "}
-                    卡
-                  </em>
-                </Link>
-              ))
-            ) : (
-              <div className="empty-state">
-                <b>
-                  {rosterSnapshot.error ? "授权阵容暂时不可用" : "暂无当前阵容"}
-                </b>
-                <span>
-                  {rosterSnapshot.error ?? "数据库结构已支持完整阵容导入。"}
-                </span>
-              </div>
-            )}
-          </div>
         </section>
-        <section className="data-panel">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">PRINTED TEAM CARDS</span>
-              <h2>印刷球队卡片</h2>
-            </div>
+        <section className={styles.panel}>
+          <div className={styles.row}>
+            <h2>{en ? "Auction activity" : "球队拍卖"}</h2>
+            <Link href="/auction-radar">
+              {en ? "Auction radar" : "拍卖雷达"} ↗
+            </Link>
           </div>
-          <div className="simple-card-list">
-            {printedCards.length ? (
-              printedCards.map((card) => {
-                const player = getPlayer(card.playerId)!;
-                return (
-                  <Link href={`/cards/${card.id}`} key={card.id}>
-                    <span className="mini-card">
-                      {player.name
-                        .split(" ")
-                        .map((part) => part[0])
-                        .join("")}
-                    </span>
-                    <div>
-                      <b>{player.name}</b>
-                      <small>
-                        {card.releaseYear} {card.productLine}
-                      </small>
-                    </div>
-                    <em>
-                      {card.latestSaleCny
-                        ? `¥${card.latestSaleCny.toLocaleString()}`
-                        : "暂无成交"}
-                    </em>
-                  </Link>
-                );
-              })
-            ) : (
-              <div className="empty-state">
-                <b>暂无演示卡片</b>
-                <span>可通过后台或 CSV 导入。</span>
-              </div>
-            )}
-          </div>
+          {auctions.length ? (
+            <>
+              <p>{en ? "Demo bids" : "演示竞价"}</p>
+              {auctions.slice(0, 5).map((a) => (
+                <p key={a.id}>
+                  {a.playerName} · {a.setName} · {a.currency}{" "}
+                  {a.currentBid.toLocaleString()} · {a.bidCount} bids
+                </p>
+              ))}
+            </>
+          ) : (
+            <p>{en ? "No matching auction" : "暂无匹配拍卖"}</p>
+          )}
         </section>
       </div>
-      <section className="data-panel team-intelligence-panel">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">TOP CARDS · ROOKIE CARDS</span>
-            <h2>该球队热门球星卡</h2>
-          </div>
-          <small>按市场活动排序 · Heat 不等于价格回报</small>
-        </div>
-        <div className="team-card-grid">
-          {topCards.map((card) => {
-            const player = getPlayer(card.playerId)!;
-            return (
-              <Link href={`/cards/${card.id}`} key={card.id}>
-                <CardIdentity card={card} player={player} />
-                <span className="team-card-metrics">
-                  {card.rookie ? "ROOKIE · " : ""}成交 {card.sales30d} · 流动性{" "}
-                  {card.liquidity}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-      <section className="data-panel team-intelligence-panel">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">AUCTION ACTIVITY</span>
-            <h2>球队热门拍卖</h2>
-          </div>
-          <Link href="/auction-radar">进入拍卖雷达 →</Link>
-        </div>
-        <div className="simple-card-list">
-          {teamAuctions.slice(0, 5).map((auction) => (
-            <Link href="/auction-radar" key={auction.id}>
-              <span className="mini-card">{auction.heatScore}</span>
-              <div>
-                <b>{auction.playerName}</b>
-                <small>
-                  {auction.setName} · {auction.parallel} · {auction.bidCount}{" "}
-                  bids
-                </small>
-              </div>
-              <em>
-                {auction.currency === "CNY" ? "¥" : "$"}
-                {auction.currentBid.toLocaleString()} · Heat {auction.heatScore}
-              </em>
+      <details className={styles.panel}>
+        <summary>
+          {en ? "Printed team & history" : "印刷球队与历史归属"} ·{" "}
+          {en ? "Demo" : "演示样本"} ({printed.length})
+        </summary>
+        <p>
+          {en
+            ? "Historical cards retain the team at issue, even after a trade. No injury history has been verified."
+            : "球员转会后，旧卡仍保留发行时的球队归属。暂无已核验的伤病历史。"}
+        </p>
+        <hr />
+        {printed.map((c) => (
+          <div className={styles.row} key={c.id}>
+            <Link href={"/cards/" + c.id}>
+              {displayPlayerName(getPlayer(c.playerId)!, locale)} ·{" "}
+              {c.releaseYear} {c.productLine} {c.cardNumber}
             </Link>
-          ))}
-          {!teamAuctions.length && (
-            <div className="empty-state">
-              <b>暂无球队拍卖数据</b>
-              <span>接入授权拍卖源后将在此聚合。</span>
-            </div>
-          )}
-        </div>
-      </section>
-      <section className="data-panel team-intelligence-panel">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">RECENT TEAM CARD SALES</span>
-            <h2>近期球队卡牌成交</h2>
+            <DisplayedAmount cny={c.latestSaleCny} />
           </div>
-          <small>仅显示已验证成交 · 不包含挂牌价</small>
-        </div>
-        <div className="simple-card-list">
-          {recentSales.map((sale) => {
-            const card = cards.find((item) => item.id === sale.cardId);
-            const player = card ? getPlayer(card.playerId) : undefined;
-            if (!card || !player) return null;
-            return (
-              <Link href={`/cards/${card.id}`} key={sale.id}>
-                <CardIdentity card={card} player={player} />
-                <div className="sale-meta">
-                  <b>¥{sale.convertedCny.toLocaleString()}</b>
-                  <small>
-                    {new Date(sale.soldAt).toLocaleDateString("zh-CN")} ·{" "}
-                    {sale.communitySubmitted ? "社区提交" : "已验证来源"}
-                  </small>
-                </div>
-                <em className="sale-badge">REAL SALE</em>
-              </Link>
-            );
-          })}
-          {!recentSales.length && (
-            <div className="empty-state">
-              <b>暂无已验证成交</b>
-              <span>接入成交源或导入销售记录后显示。</span>
-            </div>
-          )}
-        </div>
-      </section>
-      <section className="data-panel timeline-panel">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">EVENTS & HISTORY</span>
-            <h2>伤病事件与历史关系</h2>
-          </div>
-        </div>
-        <div className="timeline">
-          <article>
-            <span>2026-08-31</span>
-            <div>
-              <b>演示数据更新</b>
-              <p>球队资料与卡片印刷归属完成演示同步。</p>
-            </div>
-          </article>
-          <article>
-            <span>历史关系</span>
-            <div>
-              <b>当前球队 ≠ 卡片印刷球队</b>
-              <p>球员转会后，旧卡仍保留发行时的球队归属，筛选时可分别选择。</p>
-            </div>
-          </article>
-        </div>
-      </section>
+        ))}
+      </details>
     </main>
   );
 }

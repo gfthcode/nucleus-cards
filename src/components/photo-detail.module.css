@@ -1,0 +1,278 @@
+.detail {
+  color: var(--ink);
+  min-width: 0;
+}
+.detail a,
+.detail button,
+.detail nav,
+.viewerTools,
+.eyebrow,
+.actions,
+.actions :global(.card-actions),
+.zoomHeader,
+.open span,
+.related header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.detail a,
+.detail button {
+  color: var(--focus);
+  font-size: 14px;
+  text-decoration: none;
+  justify-content: center;
+}
+.detail a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.detail nav,
+.detail nav a {
+  color: var(--copy);
+  font-size: 13px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.96fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 84px);
+  max-width: 1160px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 10px 0 24px;
+}
+.viewer {
+  background: radial-gradient(ellipse at center, #203753, #0a111e 92%);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: clamp(12px, 1.6vw, 28px);
+  min-width: 0;
+}
+.detail button,
+.detail .research,
+.actions :global(.card-actions) a {
+  background: var(--panel-base);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 570;
+}
+.detail button:hover,
+.detail button[aria-pressed="true"] {
+  border-color: var(--focus);
+  color: var(--focus);
+}
+.detail .open {
+  display: block;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  position: relative;
+  cursor: zoom-in;
+  padding: 0;
+}
+.open > div {
+  max-width: min(400px, 48vh);
+  margin: auto;
+}
+.open span {
+  color: white;
+  margin: 14px auto 0;
+  justify-content: center;
+  font-size: 12px;
+}
+.viewerTools {
+  justify-content: center;
+}
+.viewer > .viewerTools:not(:empty) {
+  margin-top: 12px;
+}
+.viewerTools button,
+.zoomHeader button {
+  font-size: 12px;
+  min-height: 34px;
+  padding: 6px 12px;
+}
+.zoom {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid #374c68;
+  border-radius: 13px;
+  color: #f4f8ff;
+  background: #0b111d;
+}
+.zoom::backdrop {
+  background: #030713dc;
+}
+.zoomHeader {
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #111e31;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.zoomHeader b {
+  font-size: 13px;
+}
+.enlarged {
+  margin: 8px auto;
+  width: min(calc(100vw - 46px), calc((100dvh - 116px) * 0.714), 840px);
+}
+.copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.eyebrow {
+  color: var(--focus);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+}
+.copy h1 {
+  font-size: clamp(31px, 3.6vw, 62px);
+  letter-spacing: -0.045em;
+  margin: 14px 0 8px;
+  line-height: 1.08;
+}
+.set {
+  font-size: clamp(17px, 1.5vw, 24px);
+  line-height: 1.34;
+  color: var(--copy);
+  margin: 0;
+}
+.copy dl {
+  margin: 24px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding-block: 20px;
+  border-block: 1px solid var(--edge);
+}
+.copy dt,
+.proof small,
+.proof summary {
+  color: var(--subtle);
+  font-size: 12px;
+}
+.copy dd {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 3px 0 0;
+}
+.proof h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.proof p {
+  font-size: 14px;
+  color: var(--copy);
+  line-height: 1.65;
+  margin: 7px 0 12px;
+}
+.proof a,
+.proof small,
+.compare {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 16px 7px 0;
+}
+.proof summary {
+  cursor: pointer;
+  display: list-item;
+  width: fit-content;
+}
+.actions {
+  margin-block: 24px 14px;
+}
+.actions :global(.card-actions) {
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+.detail .research {
+  background: var(--blue-action);
+  color: #fff;
+  border-color: transparent;
+}
+.detail .compare {
+  justify-content: flex-start;
+  font-size: 13px;
+}
+.related {
+  border-top: 1px solid var(--edge);
+  padding-top: 20px;
+}
+.related header {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.related h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.related > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.related > div a {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+}
+.related > div a:hover {
+  border-color: var(--focus);
+  text-decoration: none;
+}
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 580px;
+    padding-top: 0;
+  }
+  .open > div {
+    max-width: min(74vw, 36vh);
+  }
+  .related > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .copy dl {
+    margin: 17px 0;
+    padding-block: 15px;
+    gap: 12px;
+  }
+  .actions {
+    margin-top: 18px;
+  }
+  .detail .research {
+    flex-basis: 100%;
+  }
+  .actions :global(.card-actions) {
+    flex: 1;
+  }
+  .actions button,
+  .actions :global(.card-actions) a {
+    flex: 1;
+  }
+  .proof a,
+  .proof small {
+    margin-right: 10px;
+  }
+  .enlarged {
+    width: calc(100vw - 46px);
+  }
+}

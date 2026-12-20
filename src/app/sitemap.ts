@@ -1,45 +1,45 @@
 import { examplePath } from "@/lib/public-links";
 import type { MetadataRoute } from "next";
-import { cards, players, teams } from "@/lib/demo-data";
+import {
+  cards,
+  officialRosterRecords,
+  players,
+  publicPhotoCards,
+  teams,
+  rosterUpdatedAt,
+} from "@/lib/demo-data";
 import { productConfig } from "@/config/product";
-
-const snapshotDate = new Date("2026-09-09T00:00:00+08:00");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = productConfig.siteUrl;
-  const coreRoutes = [
-    ["/", 1, "daily"],
-    ["/market", 0.95, "daily"],
-    ["/teams", 0.9, "daily"],
-    ["/auction-radar", 0.85, "daily"],
-    ["/rookies/2025", 0.8, "weekly"],
-    ["/methodology", 0.7, "monthly"],
-  ] as const;
+  const paths = [
+    "/",
+    "/market",
+    examplePath,
+    "/teams",
+    "/momentum",
+    "/auction-radar",
+    "/analysis",
+    "/methodology",
+    ...[2020, 2021, 2022, 2023, 2024, 2025, 2026].map(
+      (year) => "/rookies/" + year,
+    ),
+  ];
+  const playerIds = new Set([
+    ...players.map((p) => p.id),
+    ...officialRosterRecords.map((p) => "nba-" + p.personId),
+  ]);
   return [
-    { url: `${base}${examplePath}`, changeFrequency: "monthly", priority: 0.85 },
-    ...coreRoutes.map(([path, priority, changeFrequency]) => ({
-      url: `${base}${path}`,
-      lastModified: snapshotDate,
-      changeFrequency,
-      priority,
-    })),
+    ...paths.map((path) => ({ url: base + path })),
     ...teams.map((team) => ({
-      url: `${base}/teams/${team.slug}`,
-      lastModified: snapshotDate,
-      changeFrequency: "daily" as const,
-      priority: 0.75,
+      url: base + "/teams/" + team.slug,
+      lastModified: rosterUpdatedAt,
     })),
-    ...players.map((player) => ({
-      url: `${base}/players/${player.id}`,
-      lastModified: snapshotDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.55,
-    })),
-    ...cards.map((card) => ({
-      url: `${base}/cards/${card.id}`,
-      lastModified: snapshotDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.5,
+    ...Array.from(playerIds, (id) => ({ url: base + "/players/" + id })),
+    ...[...publicPhotoCards, ...cards].map((card) => ({
+      url: base + "/cards/" + card.id,
+      lastModified:
+        card.photoEvidence?.retrievedAt ?? productConfig.demoUpdatedAt,
     })),
   ];
 }

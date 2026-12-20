@@ -10,7 +10,7 @@ function untranslated(value: string) { return CJK.test(value); }
 export function EnglishModeGuard() {
   const { locale } = useI18n();
   useEffect(() => {
-    if (locale !== "en") return undefined;
+    if (locale !== "en" || process.env.NODE_ENV === "production") return undefined;
     const audit = (root: Node) => {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       const nodes: Text[] = [];

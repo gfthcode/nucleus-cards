@@ -1,43 +1,34 @@
-const CACHE_NAME = "nucleus-cards-v1";
-const APP_SHELL = [
-  "/",
-  "/market",
-  "/teams",
-  "/rookies/2025",
-  "/methodology",
-  "/manifest.webmanifest",
-];
-self.addEventListener("install", (event) =>
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)),
-  ),
-);
-self.addEventListener("activate", (event) =>
+// Keep private pages, locale-specific HTML, Next navigation and APIs network-only.
+const CACHE_NAME = "nucleus-cards-static-v2";
+const ASSETS = ["/icon.svg", "/manifest.webmanifest"];
+self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key)),
-        ),
-      ),
-  ),
-);
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS))
+      .then(() => self.skipWaiting()),
+  );
+});
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.delete("nucleus-cards-v1").then(() => self.clients.claim()),
+  );
+});
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  const { request } = event;
+  if (request.method !== "GET" || request.headers.has("authorization")) return;
+  const url = new URL(request.url);
+  if (
+    url.origin !== self.location.origin ||
+    url.search ||
+    !ASSETS.includes(url.pathname)
+  )
+    return;
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        return response;
-      })
-      .catch(() =>
-        caches
-          .match(event.request)
-          .then((cached) => cached ?? caches.match("/")),
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        cache.match(request).then((hit) => hit ?? fetch(request)),
       ),
   );
 });

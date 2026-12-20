@@ -7,11 +7,22 @@ import { getPlayerCohortLabel } from "@/lib/player-cohorts";
 import { PlayerCohortBadges } from "@/components/player-cohort-badges";
 import { Eye, EyeOff } from "lucide-react";
 
-type JoinedCard = Card & { player: Player };
+type JoinedCard = Pick<
+  Card,
+  | "id"
+  | "releaseYear"
+  | "productLine"
+  | "cardNumber"
+  | "latestSaleCny"
+  | "demo"
+  | "riskLevel"
+  | "brand"
+> & { player: Player };
 const portfolioStorageKey = "nucleus-portfolio";
 const portfolioChangedEvent = "nucleus-portfolio-change";
 
 function useLocalPortfolio(seed: PortfolioItem[]) {
+  const [temporary, setTemporary] = useState<PortfolioItem[] | null>(null);
   const seedSnapshot = useMemo(() => JSON.stringify(seed), [seed]);
   const subscribe = useCallback((onStoreChange: () => void) => {
     window.addEventListener("storage", onStoreChange);
@@ -35,7 +46,19 @@ function useLocalPortfolio(seed: PortfolioItem[]) {
   );
   const items = useMemo(() => {
     try {
-      return JSON.parse(snapshot) as PortfolioItem[];
+      const value: unknown = JSON.parse(snapshot);
+      if (
+        !Array.isArray(value) ||
+        value.some(
+          (item) =>
+            !item ||
+            typeof item.cardId !== "string" ||
+            !Number.isFinite(item.quantity) ||
+            !Number.isFinite(item.purchasePrice),
+        )
+      )
+        return seed;
+      return value as PortfolioItem[];
     } catch {
       return seed;
     }
@@ -44,60 +67,90 @@ function useLocalPortfolio(seed: PortfolioItem[]) {
     (
       next: PortfolioItem[] | ((current: PortfolioItem[]) => PortfolioItem[]),
     ) => {
-      const value = typeof next === "function" ? next(items) : next;
+      const value =
+        typeof next === "function" ? next(temporary ?? items) : next;
       try {
         window.localStorage.setItem(portfolioStorageKey, JSON.stringify(value));
-      } finally {
+        setTemporary(null);
         window.dispatchEvent(new Event(portfolioChangedEvent));
+      } catch {
+        setTemporary(value);
       }
     },
-    [items],
+    [items, temporary],
   );
-  return [items, setItems] as const;
+  return [temporary ?? items, setItems, temporary !== null] as const;
 }
 
 export function PortfolioManager({
   seed,
   cards,
+  initialCardId,
 }: {
+  initialCardId?: string;
   seed: PortfolioItem[];
   cards: JoinedCard[];
 }) {
-  const [items, setItems] = useLocalPortfolio(seed);
+  const [items, setItems, temporary] = useLocalPortfolio(seed);
   const [editing, setEditing] = useState<string | null>(null);
   const [valuesVisible, setValuesVisible] = useState(false);
   const [form, setForm] = useState({
-    cardId: cards[0]?.id ?? "",
+    cardId: initialCardId ?? cards[0]?.id ?? "",
     quantity: "1",
     purchasePrice: "",
-    purchaseDate: "2026-08-31",
+    purchaseDate: new Date().toISOString().slice(0, 10),
     platform: "卡展线下",
     isPublic: false,
   });
 
+  const byId = useMemo(
+    () => new Map(cards.map((card) => [card.id, card])),
+    [cards],
+  );
   const totals = useMemo(
     () =>
       items.reduce(
         (sum, item) => {
-          const card = cards.find((row) => row.id === item.cardId);
+          const card = byId.get(item.cardId);
           const value = portfolioItemValue(item, card?.latestSaleCny);
           return {
             cost: sum.cost + value.cost,
-            current: sum.current + value.current,
+            current: sum.current + (value.current ?? 0),
+            pricedCost:
+              sum.pricedCost + (value.current === null ? 0 : value.cost),
+            priced: sum.priced + Number(value.current !== null),
           };
         },
-        { cost: 0, current: 0 },
+        { cost: 0, current: 0, pricedCost: 0, priced: 0 },
       ),
-    [items, cards],
+    [items, byId],
   );
-  const profit = totals.current - totals.cost;
+  const profit = totals.current - totals.pricedCost;
+  const riskItems = items.filter((item) => byId.get(item.cardId)?.demo);
+  const highRisk = riskItems.filter(
+    (item) => byId.get(item.cardId)?.riskLevel === "high",
+  ).length;
+  const brands = new Map<string, number>();
+  const playerCounts = new Map<string, number>();
+  for (const item of items) {
+    const card = byId.get(item.cardId);
+    if (!card) continue;
+    brands.set(card.brand, (brands.get(card.brand) ?? 0) + item.quantity);
+    playerCounts.set(
+      card.player.name,
+      (playerCounts.get(card.player.name) ?? 0) + item.quantity,
+    );
+  }
+  const quantity = [...brands.values()].reduce((sum, v) => sum + v, 0);
+  const topPlayer = [...playerCounts].sort((a, b) => b[1] - a[1])[0];
   const portfolioCurrentValue = totals.current;
   const cohortDistribution = useMemo(() => {
     const values = new Map<string, { label: string; value: number }>();
     items.forEach((item) => {
-      const card = cards.find((row) => row.id === item.cardId);
+      const card = byId.get(item.cardId);
       if (!card) return;
       const value = portfolioItemValue(item, card.latestSaleCny).current;
+      if (value === null) return;
       const existing = values.get(card.player.cohort);
       values.set(card.player.cohort, {
         label: getPlayerCohortLabel(card.player),
@@ -113,7 +166,7 @@ export function PortfolioManager({
           : 0,
       }))
       .sort((a, b) => b.value - a.value);
-  }, [cards, items, portfolioCurrentValue]);
+  }, [byId, items, portfolioCurrentValue]);
   const coreShare = cohortDistribution
     .filter((item) => item.key === "core_rookie")
     .reduce((sum, item) => sum + item.share, 0);
@@ -165,8 +218,21 @@ export function PortfolioManager({
 
   return (
     <>
+      {temporary && (
+        <p role="status" className="source-note">
+          浏览器未能保存持仓，当前改动只在本页有效。
+        </p>
+      )}
       <section className="portfolio-metrics terminal-portfolio-metrics">
-        <button className="values-toggle" type="button" onClick={() => setValuesVisible((value) => !value)} aria-label={valuesVisible ? "隐藏资产数字" : "显示资产数字"}>{valuesVisible ? <EyeOff size={14} /> : <Eye size={14} />} {valuesVisible ? "隐藏数字" : "显示数字"}</button>
+        <button
+          className="values-toggle"
+          type="button"
+          onClick={() => setValuesVisible((value) => !value)}
+          aria-label={valuesVisible ? "隐藏资产数字" : "显示资产数字"}
+        >
+          {valuesVisible ? <EyeOff size={14} /> : <Eye size={14} />}{" "}
+          {valuesVisible ? "隐藏数字" : "显示数字"}
+        </button>
         <div>
           <span>总投入</span>
           <b>{valuesVisible ? "¥" + totals.cost.toLocaleString() : "***"}</b>
@@ -174,37 +240,50 @@ export function PortfolioManager({
         </div>
         <div>
           <span>当前估值</span>
-          <b>{valuesVisible ? "¥" + totals.current.toLocaleString() : "***"}</b>
-          <small>基于演示成交中位价</small>
+          <b>
+            {valuesVisible
+              ? totals.priced
+                ? "¥" + totals.current.toLocaleString()
+                : "—"
+              : "***"}
+          </b>
+          <small>
+            仅含有参考价的 {totals.priced}/{items.length} 项
+          </small>
         </div>
         <div>
           <span>未实现盈亏</span>
-          <b className={profit >= 0 ? "up" : "down"}>
-            {valuesVisible ? (profit >= 0 ? "+" : "−") + "¥" + Math.abs(profit).toLocaleString() : "***"}
+          <b
+            className={
+              valuesVisible && totals.priced
+                ? profit >= 0
+                  ? "up"
+                  : "down"
+                : ""
+            }
+          >
+            {valuesVisible
+              ? totals.priced
+                ? (profit >= 0 ? "+" : "−") +
+                  "¥" +
+                  Math.abs(profit).toLocaleString()
+                : "—"
+              : "***"}
           </b>
           <small>
-            {valuesVisible && totals.cost
-              ? `${((profit / totals.cost) * 100).toFixed(1)}%`
-              : "0%"}
+            {valuesVisible && totals.pricedCost
+              ? `${((profit / totals.pricedCost) * 100).toFixed(1)}%`
+              : "未估值部分不计入"}
           </small>
         </div>
         <div>
           <span>高风险占比</span>
           <b>
-            {items.length
-              ? Math.round(
-                  (items.filter(
-                    (item) =>
-                      cards.find((card) => card.id === item.cardId)
-                        ?.riskLevel === "high",
-                  ).length /
-                    items.length) *
-                    100,
-                )
-              : 0}
-            %
+            {riskItems.length
+              ? Math.round((highRisk / riskItems.length) * 100) + "%"
+              : "—"}
           </b>
-          <small>按持仓条目计</small>
+          <small>仅按有演示风险指标的条目计</small>
         </div>
       </section>
       <section
@@ -230,7 +309,9 @@ export function PortfolioManager({
               <i>
                 <span style={{ width: `${item.share}%` }} />
               </i>
-              <small>估值 ¥{item.value.toLocaleString()}</small>
+              <small>
+                估值 {valuesVisible ? "¥" + item.value.toLocaleString() : "***"}
+              </small>
             </article>
           ))}
           {!cohortDistribution.length && (
@@ -249,7 +330,7 @@ export function PortfolioManager({
           </div>
           <div className="holding-list">
             {items.map((item) => {
-              const card = cards.find((row) => row.id === item.cardId);
+              const card = byId.get(item.cardId);
               if (!card) return null;
               const value = portfolioItemValue(item, card.latestSaleCny);
               return (
@@ -265,21 +346,46 @@ export function PortfolioManager({
                     <small>
                       {card.releaseYear} {card.productLine} · {item.quantity} 张
                     </small>
-                    <PlayerCohortBadges player={card.player} compact />
+                    {card.player.draftYear > 0 && (
+                      <PlayerCohortBadges player={card.player} compact />
+                    )}
                   </div>
                   <div>
                     <span>投入</span>
-                    <b>¥{value.cost.toLocaleString()}</b>
+                    <b>
+                      {valuesVisible
+                        ? "¥" + value.cost.toLocaleString()
+                        : "***"}
+                    </b>
                   </div>
                   <div>
                     <span>估值</span>
-                    <b>¥{value.current.toLocaleString()}</b>
+                    <b>
+                      {value.current === null
+                        ? "待核价"
+                        : valuesVisible
+                          ? "¥" + value.current.toLocaleString()
+                          : "***"}
+                    </b>
                   </div>
                   <div>
                     <span>盈亏</span>
-                    <b className={value.profit >= 0 ? "up" : "down"}>
-                      {value.profit >= 0 ? "+" : ""}¥
-                      {value.profit.toLocaleString()}
+                    <b
+                      className={
+                        valuesVisible && value.profit !== null
+                          ? value.profit >= 0
+                            ? "up"
+                            : "down"
+                          : ""
+                      }
+                    >
+                      {value.profit === null
+                        ? "—"
+                        : valuesVisible
+                          ? (value.profit >= 0 ? "+" : "−") +
+                            "¥" +
+                            Math.abs(value.profit).toLocaleString()
+                          : "***"}
                     </b>
                   </div>
                   <span
@@ -311,7 +417,11 @@ export function PortfolioManager({
             )}
           </div>
         </div>
-        <form className="data-panel holding-form" onSubmit={submit}>
+        <form
+          id="add-holding"
+          className="data-panel holding-form"
+          onSubmit={submit}
+        >
           <div className="section-heading">
             <div>
               <span className="section-kicker">{editing ? "EDIT" : "ADD"}</span>
@@ -330,7 +440,9 @@ export function PortfolioManager({
               >
                 {cards.map((card) => (
                   <option value={card.id} key={card.id}>
-                    {card.player.name} · {card.productLine}
+                    {card.player.name} · {card.releaseYear} {card.productLine} #
+                    {card.cardNumber.replace(/^#+/, "")}
+                    {card.demo ? " · 演示" : ""}
                   </option>
                 ))}
               </select>
@@ -406,6 +518,35 @@ export function PortfolioManager({
             )}
           </div>
         </form>
+      </section>
+      <section className="concentration-grid">
+        <article className="data-panel">
+          <h2>品牌集中度</h2>
+          <p className="source-note">按持卡张数计算 · 共 {quantity} 张</p>
+          {[...brands]
+            .sort((a, b) => b[1] - a[1])
+            .map(([brand, count]) => (
+              <div key={brand}>
+                <span>
+                  {brand} · {count} 张
+                </span>{" "}
+                <b>{quantity ? Math.round((count / quantity) * 100) : 0}%</b>
+              </div>
+            ))}
+        </article>
+        <article className="data-panel">
+          <h2>组合风险</h2>
+          {topPlayer && (
+            <p>
+              单人持卡最多的是 {topPlayer[0]}，共 {topPlayer[1]} 张。
+            </p>
+          )}
+          <p>
+            {items.length - totals.priced}{" "}
+            项没有参考价，已从估值和盈亏计算中排除。
+          </p>
+          <small>参考价来自演示数据，代际分布按有价格记录的部分计算。</small>
+        </article>
       </section>
     </>
   );

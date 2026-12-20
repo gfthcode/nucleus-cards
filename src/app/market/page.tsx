@@ -1,87 +1,121 @@
 import { shareMetadata } from "@/lib/public-links";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, BookOpenCheck } from "lucide-react";
 import { getLocale, getServerTranslator } from "@/i18n/server";
 import { MarketExplorer } from "@/components/market-explorer";
-import { cards, getPlayer, getTeam, officialRosterRecords } from "@/lib/demo-data";
-import type { Card } from "@/types/domain";
-import { DemoDataBadge } from "@/components/data-provenance";
+import {
+  cards,
+  getPlayer,
+  getTeam,
+  officialRosterRecords,
+  publicPhotoCards,
+} from "@/lib/demo-data";
+import { toMarketRow } from "@/lib/market-browser";
+import { photoCatalogSnapshot } from "@/lib/public-card-catalog";
 import styles from "./market.module.css";
-import { FreshnessBadge, MetricCard } from "@/components/hud/hud";
-import { getDataHealth } from "@/lib/data-health";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = getServerTranslator(locale);
   const title = t("market.title");
-  const description = t("market.description");
-  return { title, description, ...shareMetadata("/market", title, description, locale === "en") };
+  const description =
+    locale === "en"
+      ? "Search and compare NBA card photographs by player, team, year, card number or grading company."
+      : "按球员、球队、年份、卡号和评级查找 NBA 实物卡图，并排比对版本与来源。";
+  return {
+    title,
+    description,
+    ...shareMetadata("/market", title, description, locale === "en"),
+  };
 }
 
+const photographed = new Set(publicPhotoCards.map((card) => card.playerId));
+const missing = officialRosterRecords.filter(
+  (player) => !photographed.has("nba-" + player.personId),
+);
+const rows = [...publicPhotoCards, ...cards].flatMap((card) => {
+  const player = getPlayer(card.playerId);
+  if (!player) return [];
+  return [
+    toMarketRow(
+      card,
+      player,
+      player.currentTeamId ? getTeam(player.currentTeamId) : undefined,
+    ),
+  ];
+});
+
 export default async function MarketPage() {
-  const t = getServerTranslator(await getLocale());
-  const health = await getDataHealth();
-  const rosterCatalogCards: Card[] = officialRosterRecords
-    .filter((record) => Boolean(record.jerseyNumber))
-    .slice(0, 450)
-    .map((record, index) => {
-      const playerId = `nba-${record.personId}`;
-      const seed = [...record.personId].reduce((sum, character) => sum + character.charCodeAt(0), 0);
-      const referenceListingCny = 280 + (seed % 24) * 35;
-      return {
-        id: `catalog-${record.personId}`,
-        identityKey: `catalog-${record.personId}-topps-basketball-base`,
-        playerId,
-        releaseYear: record.draftYear || 2025,
-        draftYear: record.draftYear || 2025,
-        brand: "Topps",
-        productLine: "Topps Basketball Base",
-        cardNumber: `NBA-${String(index + 1).padStart(3, "0")}`,
-        rookie: Boolean(record.draftYear && record.draftYear >= 2025),
-        type: "Base",
-        parallel: "Base",
-        autograph: false,
-        memorabilia: false,
-        condition: "raw",
-        printedTeamId: getTeam(record.teamAbbreviation)?.id,
-        latestListingCny: referenceListingCny,
-        sales30d: 0,
-        listingsCount: 0,
-        liquidity: 0,
-        riskLevel: "high",
-        matchConfidence: 78,
-        dataCompleteness: 35,
-        demo: true,
-      } satisfies Card;
-    });
-  const marketCards = [...cards, ...rosterCatalogCards];
-  const rows = marketCards.map((card) => ({
-    ...card,
-    player: getPlayer(card.playerId)!,
-    team: card.printedTeamId ? getTeam(card.printedTeamId) : undefined,
-  }));
+  const locale = await getLocale();
+  const en = locale === "en";
+  const t = getServerTranslator(locale);
   return (
     <main className="page-shell inner-page">
       <header className={styles.masthead}>
         <div>
-          <span>{t("market.eyebrow")}</span>
           <h1>{t("market.title")}</h1>
-          <p className={styles.headline}>{t("market.headline")}</p>
-          <p>{t("market.description")}</p>
+          <p>
+            {en
+              ? "Search by name, team or #172. Compare up to 3 cards."
+              : "输入人名、球队或 #172，最多可并排对比 3 张卡。"}
+          </p>
         </div>
-        <aside>
-          <DemoDataBadge />
-          <strong>{marketCards.length}<small> {t("market.standardizedCards")}</small></strong>
-          <p>{t("market.coverage")} 78.4% · 4 {t("market.pendingAnomalies")}<br />{t("market.separation")}</p>
-        </aside>
+        <details className={styles.coverage} id="coverage">
+          <summary>
+            <BookOpenCheck size={16} aria-hidden />
+            {en ? "Coverage & sources" : "覆盖与来源"} · {photographed.size}/
+            {officialRosterRecords.length}
+          </summary>
+          <div>
+            <strong>
+              {en ? "Photo catalogue" : "实物卡目录"} ·{" "}
+              {photoCatalogSnapshot.fetchedAt.slice(0, 10)}
+            </strong>
+            <p>
+              {en
+                ? "The NBA directory includes offseason entries. Team filters use the roster snapshot and can differ from the team printed on a card."
+                : "NBA 目录含休赛期登记球员。球队筛选以名单快照为准，可能与卡面球队不同。"}
+            </p>
+            <p>
+              {en
+                ? "Catalogue photos are source-reported. They do not verify sales or prices. Missing cards never use portraits or generated substitutes."
+                : "卡图和评级来自来源目录，成交需要单独核验。未匹配的球员保留在下方名单中。"}
+            </p>
+            <a
+              href="/api/cards/photo-coverage"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {en ? "Coverage report" : "查看覆盖明细"}{" "}
+              <ArrowUpRight size={14} />
+            </a>
+            <a href="#missing">
+              {en ? "Missing players" : "待补图名单"} · {missing.length}
+            </a>
+          </div>
+        </details>
       </header>
-      <section className="hud-grid" aria-label="Market data status">
-        <MetricCard label="STANDARDIZED CARDS" value={marketCards.length} detail="Catalog identity records" state="PASS" />
-        <MetricCard label="ACTIVE LISTINGS" value={health.counts?.market_listings ?? "—"} detail={health.counts?.market_listings ? "Official eBay active listings" : "Real market database not yet populated"} state={health.counts?.market_listings ? "PASS" : "EMPTY"} />
-        <MetricCard label="MARKET SNAPSHOTS" value={health.counts?.market_price_snapshots ?? "—"} detail="Fixed-price median only" state={health.counts?.market_price_snapshots ? "PASS" : "COLLECTING"} />
-        <MetricCard label="VERIFIED SOLD PRICE" value={health.counts?.verified_sales ?? "—"} detail={health.counts?.verified_sales ? "Authorized sale evidence" : "Verified sold-price data unavailable"} state={health.counts?.verified_sales ? "PASS" : "UNAVAILABLE"} />
-      </section>
-      <p className={styles.marketHonesty}><FreshnessBadge value={health.ebay.lastSuccessfulFetch ? `eBay checked ${new Date(health.ebay.lastSuccessfulFetch).toLocaleString()}` : health.ebay.configured ? "eBay collecting data" : "eBay provider not configured"} /> Active listing, live auction, active snapshot and verified sale remain separate evidence classes.</p>
       <MarketExplorer rows={rows} />
+      <details id="missing" className={styles.missing}>
+        <summary>
+          {en
+            ? "Players awaiting a verified card photograph"
+            : "待补实物卡图的球员"}{" "}
+          · {missing.length}
+        </summary>
+        <div>
+          {missing.map((player) => (
+            <Link
+              prefetch={false}
+              key={player.personId}
+              href={"/players/nba-" + player.personId}
+            >
+              {player.name} <small>{player.teamAbbreviation}</small>
+            </Link>
+          ))}
+        </div>
+      </details>
     </main>
   );
 }

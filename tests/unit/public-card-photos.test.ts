@@ -14,7 +14,7 @@ import {
 import { getFeaturedCards } from "@/lib/featured-cards";
 import { buildPublicPhotoCards, photoCatalogSnapshot } from "@/lib/public-card-catalog";
 
-const PHOTO_HOSTS = new Set(["d1xpxki1g4htqu.cloudfront.net", "collectorcrypt-prod.s3.us-west-2.amazonaws.com", "static.courtyard.io", "arweave.net", "i2c.seadn.io", "img.phygitals.com", "hobbyscan-images-prod.s3.us-east-2.amazonaws.com"]);
+const PHOTO_HOSTS = new Set(["d1xpxki1g4htqu.cloudfront.net", "collectorcrypt-prod.s3.us-west-2.amazonaws.com", "voscmualbmrysptjnbhd.supabase.co", "arweave.net", "i2c.seadn.io", "img.phygitals.com", "hobbyscan-images-prod.s3.us-east-2.amazonaws.com"]);
 const ARCHIVE_HOSTS = new Set([...PHOTO_HOSTS]);
 const SOURCE_NAME_ALIASES: Record<string, string> = { "Alex Sarr": "Alexandre Sarr" };
 
@@ -23,9 +23,9 @@ function normalizeName(value: string) {
 }
 
 describe("public card photograph catalogue", () => {
-  it("retains at least 190 independently decoded photos and unique source, card and player identities", () => {
+  it("retains at least 441 independently decoded photos and unique source, card and player identities", () => {
     const records = photoCatalogSnapshot.records;
-    expect(records.length).toBeGreaterThanOrEqual(190);
+    expect(records.length).toBeGreaterThanOrEqual(441);
     const currentRosterIds = new Set(officialRosterRecords.map((player) => player.personId));
     const currentRecords = records.filter((record) => currentRosterIds.has(record.personId));
     expect(publicPhotoCards).toHaveLength(currentRecords.length);
@@ -59,7 +59,9 @@ describe("public card photograph catalogue", () => {
       expect(source.protocol).toBe("https:");
       if (record.sourceName === "CardPricer") {
         expect(source.hostname).toBe("cardpricer.co");
-        expect(source.pathname).toMatch(/^\/cards\/[0-9a-f-]+$/);
+        expect(source.pathname).toBe("/api/v1/cards/" + record.sourceId);
+        expect(new URL(record.imageUrl).pathname).toMatch(/^\/storage\/v1\/object\/public\/vault-card-images\//);
+        expect(record.imageUrl.endsWith("/" + record.sourceId + ".webp")).toBe(true);
       } else if (record.sourceName === "Phygitals") {
         expect(source.hostname).toBe("api.phygitals.com");
         expect(source.pathname).toMatch(/^\/api\/vm\/chase\/[a-z0-9-]+$/);
@@ -95,7 +97,7 @@ describe("public card photograph catalogue", () => {
       expect(card.cardNumber).toBe(record.cardNumber);
       expect(card.parallel).toBe(record.parallel || "Unspecified");
       expect(card.printedTeamId).toBeUndefined();
-      for (const key of ["latestSaleCny", "latestListingCny", "insuredValue", "insured_value", "price", "purchasePrice", "change30d", "change90d", "change1y"]) {
+      for (const key of ["latestSaleCny", "latestListingCny", "insuredValue", "insured_value", "sourcePrice", "price", "purchasePrice", "change30d", "change90d", "change1y"]) {
         expect(card).not.toHaveProperty(key);
         expect(record).not.toHaveProperty(key);
       }
@@ -173,6 +175,10 @@ describe("public card photograph catalogue", () => {
     expect(coverage.roster.teams).toBe(new Set(officialRosterRecords.map((player) => player.teamAbbreviation).filter(Boolean)).size);
     expect(coverage.playersWithPhotos + coverage.missingPlayers.length).toBe(officialRosterRecords.length);
     expect(coverage.generatedImagesCountedAsPhotos).toBe(0);
+    expect(coverage.photosBySource.CardPricer).toBeGreaterThanOrEqual(10);
+    expect(coverage.sourceDocs).toHaveLength(4);
+    expect(Object.values<number>(coverage.photosBySource).reduce((a,b)=>a+b,0)).toBe(coverage.photos);
+    expect(coverage.backPhotos).toBe(publicPhotoCards.filter(card=>card.image?.backUrl).length);
     expect(coverage.missingPlayers.map((player: { personId: string }) => player.personId).sort()).toEqual(
       officialRosterRecords.filter((player) => !found.has(`nba-${player.personId}`)).map((player) => player.personId).sort(),
     );

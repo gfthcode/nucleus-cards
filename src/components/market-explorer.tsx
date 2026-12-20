@@ -206,7 +206,11 @@ const Product = memo(function Product({
         name
       }
       title={source.retrievedAt.slice(0, 10)}
-      href={source.sourceUrl}
+      href={
+        source.sourceName === "CardPricer" && row.image?.frontUrl
+          ? row.image.frontUrl
+          : source.sourceUrl
+      }
       target="_blank"
       rel="noreferrer"
     >

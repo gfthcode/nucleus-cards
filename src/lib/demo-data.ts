@@ -10,6 +10,7 @@ import type {
   PlayerTeamMembership,
 } from "@/types/domain";
 import officialRosterSnapshot from "@/data/nba-official-roster.json";
+import { playerNamesZh } from "@/i18n/player-names-zh";
 import { buildPublicPhotoCards } from "@/lib/public-card-catalog";
 
 export const rosterUpdatedAt = officialRosterSnapshot.fetchedAt;
@@ -310,7 +311,7 @@ function createOfficialPlayer(record: OfficialRosterRecord, currentTeamId?: stri
   return {
     id: `nba-${record.personId}`,
     name: record.name,
-    displayNameZh: record.name,
+    displayNameZh: playerNamesZh[record.personId] ?? record.name,
     position: record.position || "—",
     draftYear,
     draftPick: record.draftPick ?? undefined,
@@ -888,11 +889,9 @@ export const players: Player[] = [
   },
 ];
 
-const translatedNames = new Map(players.map((player) => [player.name, player.displayNameZh]));
-const officialPlayers = officialRosterRecords.map((record) => ({
-  ...createOfficialPlayer(record, teamId(record.teamAbbreviation)),
-  displayNameZh: translatedNames.get(record.name) ?? record.name,
-}));
+const officialPlayers = officialRosterRecords.map((record) =>
+  createOfficialPlayer(record, teamId(record.teamAbbreviation)),
+);
 const playerIndex = new Map([...officialPlayers, ...players].map((player) => [player.id, player]));
 
 const makeIdentity = (card: Omit<Card, "identityKey">) =>

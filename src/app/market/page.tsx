@@ -9,6 +9,7 @@ import {
   getPlayer,
   getTeam,
   officialRosterRecords,
+  rosterUpdatedAt,
   publicPhotoCards,
 } from "@/lib/demo-data";
 import { toMarketRow } from "@/lib/market-browser";
@@ -31,6 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const photographed = new Set(publicPhotoCards.map((card) => card.playerId));
+const sources = new Map<string, number>();
+for (const card of publicPhotoCards) {
+  const name = card.photoEvidence?.sourceName;
+  if (name) sources.set(name, (sources.get(name) ?? 0) + 1);
+}
 const missing = officialRosterRecords.filter(
   (player) => !photographed.has("nba-" + player.personId),
 );
@@ -69,8 +75,9 @@ export default async function MarketPage() {
           </summary>
           <div>
             <strong>
-              {en ? "Photo catalogue" : "实物卡目录"} ·{" "}
-              {photoCatalogSnapshot.fetchedAt.slice(0, 10)}
+              {en ? "Catalogue updated" : "卡图目录更新"} ·{" "}
+              {photoCatalogSnapshot.fetchedAt.slice(0, 10)} ·{" "}
+              {en ? "Roster" : "名单快照"} {rosterUpdatedAt.slice(0, 10)}
             </strong>
             <p>
               {en
@@ -82,6 +89,21 @@ export default async function MarketPage() {
                 ? "Catalogue photos are source-reported. They do not verify sales or prices. Missing cards never use portraits or generated substitutes."
                 : "卡图和评级来自来源目录，成交需要单独核验。未匹配的球员保留在下方名单中。"}
             </p>
+            <nav
+              aria-label={en ? "Browse photos by source" : "按来源浏览实物卡图"}
+            >
+              {Array.from(sources)
+                .sort((a, b) => b[1] - a[1])
+                .map(([name, count]) => (
+                  <Link
+                    key={name}
+                    prefetch={false}
+                    href={"/market?source=" + encodeURIComponent(name)}
+                  >
+                    {name} · {count}
+                  </Link>
+                ))}
+            </nav>
             <a
               href="/api/cards/photo-coverage"
               target="_blank"
@@ -111,7 +133,11 @@ export default async function MarketPage() {
               key={player.personId}
               href={"/players/nba-" + player.personId}
             >
-              {player.name} <small>{player.teamAbbreviation}</small>
+              {en
+                ? player.name
+                : (getPlayer("nba-" + player.personId)?.displayNameZh ??
+                  player.name)}{" "}
+              <small>{player.teamAbbreviation}</small>
             </Link>
           ))}
         </div>

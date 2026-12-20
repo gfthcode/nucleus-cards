@@ -205,6 +205,8 @@
 .thumb {
   width: 34px;
   flex: none;
+  border-radius: 3px;
+  background: var(--panel-alt);
 }
 .choiceCopy {
   min-width: 0;

@@ -26,6 +26,8 @@ import { researchCard } from "@/lib/card-research-agent";
 import { matchesPlayerHeadline } from "@/lib/providers/nba-news";
 import sitemap from "@/app/sitemap";
 import { publicUrl } from "@/lib/public-links";
+import { displayPlayerName } from "@/i18n/display-names";
+import { playerNamesZh } from "@/i18n/player-names-zh";
 
 const rows = [...cards, ...publicPhotoCards].map((card) => {
   const player = getPlayer(card.playerId)!;
@@ -64,11 +66,27 @@ describe("collector catalogue", () => {
       }),
     ).toBe(false);
   });
+  it("keys Chinese labels by NBA id and preserves the original English identity", () => {
+    for (const record of officialRosterRecords) {
+      const person = getPlayer("nba-" + record.personId)!;
+      expect(playerNamesZh[record.personId], record.name).toMatch(
+        /\p{Script=Han}/u,
+      );
+      expect(displayPlayerName(person, "zh-CN")).toBe(
+        playerNamesZh[record.personId],
+      );
+      expect(displayPlayerName(person, "en")).toBe(record.name);
+    }
+    expect(getPlayer("nba-1629029")?.displayNameZh).toBe("卢卡·东契奇");
+    expect(getPlayer("nba-1630568")?.displayNameZh).toBe("卢卡·加尔扎");
+  });
   it("searches bilingual names, aliases, accents, and exact card numbers", () => {
     for (const [q, name] of [
       ["文班亚马 #172", "Victor Wembanyama"],
       ["SGA #184", "Shai Gilgeous-Alexander"],
       ["luka doncic", "Luka Dončić"],
+      ["卢卡·东契奇", "Luka Dončić"],
+      ["唐西奇", "Luka Dončić"],
       ["#INS-15", "Ace Bailey"],
     ]) {
       expect(
@@ -104,7 +122,10 @@ describe("collector catalogue", () => {
     ).toBe(publicUrl(path + "#compare"));
     const mirror = "https://nucleus-cards-gfthcode.netlify.app";
     expect(
-      marketShareUrl("https://example.org/account?compare=2,../#compare", mirror),
+      marketShareUrl(
+        "https://example.org/account?compare=2,../#compare",
+        mirror,
+      ),
     ).toBe(mirror + "/market?compare=2");
     for (const { id } of publicPhotoCards) {
       const href = "/market?compare=" + encodeURIComponent(id);

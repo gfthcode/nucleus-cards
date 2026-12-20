@@ -146,6 +146,11 @@
   margin: 14px 0 8px;
   line-height: 1.08;
 }
+.original {
+  color: var(--copy);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
 .set {
   font-size: clamp(17px, 1.5vw, 24px);
   line-height: 1.34;

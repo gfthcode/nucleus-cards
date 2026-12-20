@@ -478,6 +478,12 @@
 }
 .compareBody table {
   table-layout: fixed;
+  min-width: 0;
+}
+.compareBody th {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 12px;
 }
 .compareBody th:first-child {
   width: 104px;
@@ -592,8 +598,8 @@
   .compareBody th a > div {
     max-width: 110px;
   }
-  .compareBody table:has(th:nth-child(4)) {
-    min-width: 400px;
+  .compareBody table:has(th:nth-child(4)) th:first-child {
+    width: 54px;
   }
   .share input {
     width: 116px;
@@ -605,6 +611,43 @@
   }
 }
 @media (max-width: 620px) {
+  .compare header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .compare header:has(input) .share {
+    display: contents;
+  }
+  .compare header .share input {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .compare:has(.share input) .compareBody {
+    max-height: calc(92dvh - 108px);
+  }
+  .compare .compareBody :is(th, td) {
+    line-height: 1.38;
+    overflow-wrap: anywhere;
+    padding: 9px 4px;
+  }
+  .compareBody th:not(:first-child) a {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 12px;
+  }
+  .compareBody td a {
+    display: inline-block;
+    padding-block: 4px;
+  }
+  .compareBody th a > div {
+    max-width: 95px;
+  }
+  .compareBody thead th {
+    vertical-align: top;
+  }
+  .compareBody thead th:first-child {
+    vertical-align: middle;
+  }
   .explorer {
     gap: 12px;
     font-size: 12px;

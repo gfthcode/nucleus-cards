@@ -74,8 +74,19 @@ describe("reviewed photo intake identity and provenance", () => {
   });
 
   it("accepts the documented CardPricer provenance and an approved archive image", () => {
-    const record = candidate({ id: "cardpricer-abc123", sourceId: "cardpricer-abc123", sourceName: "CardPricer", sourceUrl: "https://cardpricer.co/cards/abc123", imageUrl: "https://arweave.net/approved-card-photo", sourceDocs: "https://cardpricer.co/docs/api" });
+    const record = candidate({ id: "cardpricer-abc123", sourceId: "cardpricer-abc123", sourceName: "CardPricer", sourceUrl: "https://cardpricer.co/api/v1/cards/abc123", imageUrl: "https://arweave.net/approved-card-photo", sourceDocs: "https://cardpricer.co/docs/api" });
     expect(validateCandidate(record, roster, NOW).sourceDocs).toBe("https://cardpricer.co/docs/api");
+  });
+
+  it("binds CardPricer images to the public directory and the same card identifier", () => {
+    const id = "a11aea1d-9482-4095-8725-cd69a977f342";
+    const imageUrl = "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/" + id + ".webp";
+    const sourceUrl = "https://cardpricer.co/api/v1/cards/" + id;
+    const row = candidate({ id, sourceId: id, sourceName: "CardPricer", sourceUrl, imageUrl });
+    expect(validateCandidate(row, roster, NOW).imageUrl).toBe(imageUrl);
+    expect(() => validateCandidate({ ...row, sourceUrl: sourceUrl.replace("/api/v1/cards/", "/card/") }, roster, NOW)).toThrow();
+    expect(() => validateCandidate({ ...row, imageUrl: imageUrl.replace("a11a", "bbbb") }, roster, NOW)).toThrow();
+    expect(() => validateImageUrl(imageUrl.replace("/courtyard/", "/avatars/"), "CardPricer")).toThrow();
   });
 
   it.each([

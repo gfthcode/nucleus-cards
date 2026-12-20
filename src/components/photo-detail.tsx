@@ -28,6 +28,7 @@ export async function PhotoDetail({
   const en = locale === "en";
   const source = card.photoEvidence;
   if (!source) return null;
+  const cardPricer = source.sourceName === "CardPricer";
   const team = player.currentTeamId ? getTeam(player.currentTeamId) : undefined;
   const name = displayPlayerName(player, locale);
   const unknown = en ? "Not listed" : "未披露";
@@ -81,6 +82,11 @@ export async function PhotoDetail({
             {en ? "CARD PHOTOGRAPH" : "实物卡图"} · {source.sourceName}
           </div>
           <h1>{name}</h1>
+          {name !== player.name && (
+            <p className={styles.original} lang="en">
+              {player.name}
+            </p>
+          )}
           <p className={styles.set}>
             {card.releaseYear} {card.productLine}
           </p>
@@ -99,14 +105,24 @@ export async function PhotoDetail({
                 ? "Match the number, parallel and grade before comparing prices. This catalogue provides a photograph, without a verified transaction."
                 : "比价前请核对卡号、平行版本和评级。此来源提供实物图，尚无对应的成交凭证。"}
             </p>
+            {cardPricer && card.image?.frontUrl && (
+              <a href={card.image.frontUrl} target="_blank" rel="noreferrer">
+                {en ? "Open original photograph" : "打开卡片原图"}
+                <ArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
             <a
               href={source.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {en
-                ? "View original card and photograph"
-                : "查看原始卡片与图片来源"}{" "}
+              {cardPricer
+                ? en
+                  ? "CardPricer record (JSON)"
+                  : "核对 CardPricer 记录（JSON）"
+                : en
+                  ? "View original card and photograph"
+                  : "查看原始卡片与图片来源"}{" "}
               <ArrowUpRight size={15} aria-hidden />
             </a>
             <small>
@@ -114,7 +130,13 @@ export async function PhotoDetail({
             </small>
             <details>
               <summary>
-                {en ? "Original catalogue title" : "来源原始标题"}
+                {cardPricer
+                  ? en
+                    ? "Catalogue description"
+                    : "卡图信息"
+                  : en
+                    ? "Original catalogue title"
+                    : "来源原始标题"}
               </summary>
               <p>{source.title}</p>
             </details>

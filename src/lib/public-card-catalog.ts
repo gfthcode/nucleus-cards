@@ -7,7 +7,7 @@ export type PublicPhotoRecord = {
   gradingCompany: string | null; autographed: boolean; imageUrl: string;
   fullImageUrl: string; backImageUrl: string | null; width: number; height: number;
   sourceUrl: string; sourceId: string; checkedAt: string;
-  sourceName?: string; sourceDocs?: string; sourcePrice?: number | null;
+  sourceName?: string; sourceDocs?: string;
 };
 
 export const photoCatalogSnapshot = snapshot as Omit<typeof snapshot, "records"> & { records: PublicPhotoRecord[] };

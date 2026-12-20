@@ -15,6 +15,28 @@ async function open(page: Page, path: string) {
   }
 }
 
+test("offers six bilingual featured cards with manual and keyboard controls", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "/");
+  const shelf = page.getByRole("region", { name: "精选实物卡" });
+  await expect(shelf.getByRole("button", { name: /^显示 / })).toHaveCount(6);
+  await expect(shelf.getByRole("button", { name: "开始轮播" })).toBeVisible();
+  await shelf.getByRole("button", { name: "下一张卡" }).click();
+  await expect(shelf.locator("h1")).toHaveText("卢卡·东契奇");
+  await expect(shelf.getByText("Luka Dončić", { exact: true })).toBeVisible();
+  await shelf.getByRole("button", { name: "上一张卡" }).press("Enter");
+  await expect(shelf.locator("h1")).toHaveText("维克托·文班亚马");
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  const english = page.getByRole("region", { name: "Featured cards" });
+  await english.getByRole("button", { name: "Show Luka Dončić" }).click();
+  await expect(english.locator("h1")).toHaveText("Luka Dončić");
+  await expect(
+    english.getByRole("link", { name: "Open Luka Dončić" }),
+  ).toHaveAttribute("href", /^\/cards\/photo-/);
+});
+
 test("keeps a comparison across filters and restores it from a shared URL", async ({
   page,
 }) => {
@@ -38,6 +60,9 @@ test("keeps a comparison across filters and restores it from a shared URL", asyn
   const dialog = page.getByRole("dialog", { name: "球星卡对比" });
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('a[href^="/analysis?card="]')).toHaveCount(2);
+  await expect(dialog.locator("thead th").last()).toBeInViewport({
+    ratio: 0.95,
+  });
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   const compare = new URL(page.url()).searchParams.get("compare")!;
@@ -49,6 +74,35 @@ test("keeps a comparison across filters and restores it from a shared URL", asyn
   await expect(dialog).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page).not.toHaveURL(/#compare/);
+});
+
+test("keeps all three card columns in view down to a 320px phone", async ({
+  page,
+}) => {
+  await open(page, "/market");
+  const rows = page.getByTestId("market-gallery").locator("article");
+  for (const i of [0, 1, 2]) {
+    await rows
+      .nth(i)
+      .getByRole("button", { name: /加入对比/ })
+      .click();
+  }
+  await page.getByRole("button", { name: "并排对比", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "球星卡对比" });
+  const region = dialog.getByRole("region");
+  await expect(dialog.locator("thead th")).toHaveCount(4);
+  for (const width of [768, 390, 320]) {
+    await page.setViewportSize({ width, height: 784 });
+    await expect(dialog.locator("thead th").last()).toBeInViewport({
+      ratio: 0.95,
+    });
+    await expect
+      .poll(() => region.evaluate((el) => el.scrollWidth - el.clientWidth))
+      .toBeLessThanOrEqual(1);
+    await expect(dialog.locator("th a").last()).toBeVisible();
+  }
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
 });
 
 test("local stars and named views survive reload without entering share links", async ({
@@ -136,6 +190,9 @@ test("searches the roster and keeps coverage gaps distinct from photos", async (
 }) => {
   await open(page, "/teams#players");
   const field = page.getByRole("searchbox", { name: "查找球员" });
+  await field.fill("杨瀚森");
+  await expect(page.locator("#players ul li")).toHaveCount(1);
+  await expect(page.locator("#players ul li")).toContainText("Yang Hansen");
   await field.fill("SGA");
   const results = page.locator("#players ul li");
   await expect(results).toHaveCount(1);
@@ -166,4 +223,38 @@ test("keyboard global search updates an already open catalogue", async ({
     page.getByRole("searchbox", { name: "在目录中搜索" }),
   ).toHaveValue("文班亚马 #172");
   await expect(page.getByTestId("market-result-count")).toHaveText("1");
+});
+
+test("opens the reviewed source collection and retains the exact card record", async ({
+  page,
+}) => {
+  await open(page, "/market#coverage");
+  const source = page.locator('#coverage a[href="/market?source=CardPricer"]');
+  await expect(source).toBeVisible();
+  await source.click();
+  const products = page.getByTestId("market-gallery").locator("article");
+  await expect(products).toHaveCount(10);
+  await page
+    .getByRole("searchbox", { name: "在目录中搜索" })
+    .fill("霍福德 #103");
+  await expect(products).toHaveCount(1);
+  const original = products.locator("footer a");
+  await expect(original).toHaveAttribute(
+    "href",
+    /vault-card-images\/courtyard\/a11aea1d-9482-4095-8725-cd69a977f342\.webp$/,
+  );
+  await products.locator('a[href^="/cards/photo-"]').first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "艾尔·霍福德",
+  );
+  await expect(
+    page.getByRole("link", { name: "打开卡片原图" }),
+  ).toHaveAttribute("href", /a11aea1d-9482-4095-8725-cd69a977f342\.webp$/);
+  await expect(
+    page.getByRole("link", { name: /核对 CardPricer/ }),
+  ).toHaveAttribute(
+    "href",
+    "https://cardpricer.co/api/v1/cards/a11aea1d-9482-4095-8725-cd69a977f342",
+  );
+  await expect(page.locator("main")).toContainText("暂无已核验成交价格");
 });

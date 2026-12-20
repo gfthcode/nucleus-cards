@@ -18,6 +18,9 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { matchPlayer, normalizeName } from "./match-card-player.mjs";
 
+const cardPricerVault = "voscmualbmrysptjnbhd.supabase.co";
+const cardPricerVaultFile = /^\/storage\/v1\/object\/public\/vault-card-images\/(?:courtyard|collector-crypt)\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.webp$/i;
+
 export const SOURCE_POLICIES = Object.freeze({
   "Collector Crypt": Object.freeze({
     docs: "https://docs.collectorcrypt.com/marketplace/api",
@@ -30,8 +33,8 @@ export const SOURCE_POLICIES = Object.freeze({
   CardPricer: Object.freeze({
     docs: "https://cardpricer.co/docs/api",
     sourceHost: "cardpricer.co",
-    sourcePath: /^\/cards\/[a-f0-9-]+$/i,
-    imageHosts: Object.freeze(["static.courtyard.io", "i2c.seadn.io", "arweave.net"]),
+    sourcePath: /^\/api\/v1\/cards\/[a-f0-9-]+$/i,
+    imageHosts: Object.freeze([cardPricerVault, "static.courtyard.io", "i2c.seadn.io", "arweave.net"]),
     imagePath: /^\/[^\s]+$/,
     id: /^(?:cardpricer-)?[a-f0-9-]+$/i,
   }),
@@ -91,6 +94,7 @@ export function validateImageUrl(value, sourceName) {
   if (!policy) reject("unknown-source", "Unknown image source");
   const url = safeUrl(value, "image URL");
   if (!policy.imageHosts.includes(url.hostname) || !policy.imagePath.test(url.pathname)) reject("image-source-mismatch", "Image host/path does not belong to this source policy");
+  if (url.hostname === cardPricerVault && !cardPricerVaultFile.test(url.pathname)) reject("image-source-mismatch", "Expected a public CardPricer card image");
   if (/placeholder|no[-_]?image|missing[-_]?image|default[-_]?image|avatar|headshot|\.svg$/i.test(decodeURIComponent(url.pathname))) reject("placeholder-image", "Placeholder or portrait image is not a card photo");
   return url.href;
 }
@@ -123,6 +127,14 @@ export function validateCandidate(row, roster, now = new Date().toISOString()) {
   if (sourceUrl.hostname !== policy.sourceHost || !policy.sourcePath.test(sourceUrl.pathname)) reject("source-url-mismatch", "Source URL is outside the reviewed catalogue");
   const sourceId = text(row.sourceId, "sourceId", 120);
   if (!policy.id.test(sourceId)) reject("invalid-source-id", "Source ID is invalid");
+  if (sourceName === "CardPricer") {
+    const uuid = sourceId.replace(/^cardpricer-/, "");
+    if (uuid !== sourceUrl.pathname.split("/").at(-1)) reject("source-id-mismatch", "Wrong CardPricer detail link");
+    for (const value of [row.imageUrl, row.fullImageUrl, row.backImageUrl].filter(Boolean)) {
+      const image = safeUrl(value, "image URL");
+      if (image.hostname === cardPricerVault && cardPricerVaultFile.exec(image.pathname)?.[1] !== uuid) reject("source-id-mismatch", "Wrong CardPricer image");
+    }
+  }
   if (sourceName === "HobbyScan" && sourceId !== `hobbyscan-${sourceUrl.pathname.split("/").at(-1)}`) reject("source-id-mismatch", "HobbyScan ID does not match the source page");
   if (row.id != null && row.id !== sourceId) reject("source-id-mismatch", "Record and source IDs disagree");
   if (row.sourceDocs != null && row.sourceDocs !== policy.docs) reject("source-docs-mismatch", "Unrecognized source documentation");

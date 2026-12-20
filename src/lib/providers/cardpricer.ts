@@ -1,93 +1,80 @@
-type CardPricerCard = {
-  id?: string;
-  player?: string;
-  year?: number | string;
-  set?: string;
-  cardNumber?: string;
-  manufacturer?: string;
-  imageUrl?: string;
-  price?: number;
-  lastSold?: string;
-  grade?: string;
-};
-
-export type CardPricerImageMatch = {
-  imageUrl: string;
-  sourceUrl: string;
-  title: string;
-  matchType: "exact" | "year-player";
-  metadata: { year?: number; set?: string; cardNumber?: string; grade?: string; price?: number };
-};
+import { z } from "zod";
+import { matchesCardFields, type CardQuery } from "@/lib/catalog-image";
+import { normalizeSearch } from "@/lib/market-browser";
 
 const API_URL = "https://cardpricer.co/api/v1/cards";
+const publicCardImage =
+  /^https:\/\/voscmualbmrysptjnbhd\.supabase\.co\/storage\/v1\/object\/public\/vault-card-images\/(?:courtyard|collector-crypt)\/([0-9a-f-]+)\.webp$/i;
+const row = z.object({
+  id: z.uuid(),
+  sport: z.literal("basketball"),
+  player: z.string().min(2).max(100),
+  set: z.string().trim().min(2).max(200),
+  year: z.coerce.number().int().min(1900),
+  cardNumber: z
+    .union([z.string(), z.number()])
+    .transform(String)
+    .pipe(z.string().regex(/^#?[a-zA-Z0-9-]{1,40}$/)),
+  manufacturer: z.string().max(70).nullish(),
+  grade: z.string().max(80).nullish(),
+  imageUrl: z.string().max(350),
+});
 
-function normalize(value: string | undefined | null) {
-  return (value ?? "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\b(basketball|card|cards)\b/g, " ")
-    .replace(/\bvw\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function tokens(value: string) {
-  return new Set(normalize(value).split(" ").filter((token) => token.length > 2));
-}
-
-function playerMatches(target: string, candidate: string | undefined) {
-  const wanted = normalize(target);
-  const found = normalize(candidate);
-  return Boolean(wanted && found && (found.includes(wanted) || wanted.includes(found)));
-}
-
-function setScore(requested: string, candidate: string) {
-  const wanted = tokens(requested);
-  const found = tokens(candidate);
-  let score = 0;
-  for (const token of wanted) if (found.has(token)) score += 1;
-  return score;
-}
-
-export async function searchCardPricerImage(input: {
-  playerName: string;
-  year?: number;
-  brand?: string;
-  setName?: string;
-  cardNumber?: string;
-}): Promise<CardPricerImageMatch | null> {
-  const params = new URLSearchParams({ sport: "basketball", q: input.playerName, limit: "25" });
-  if (input.year) params.set("year", String(input.year));
-  const response = await fetch(`${API_URL}?${params.toString()}`, {
+// Only return source-bound candidates. A public search never changes the reviewed photo list.
+export async function searchCardPricerImage(query: CardQuery) {
+  const params = new URLSearchParams({
+    sport: "basketball",
+    player: query.playerName.normalize("NFD").replace(/\p{M}/gu, ""),
+    limit: "25",
+  });
+  if (query.year) params.set("year", String(query.year));
+  const response = await fetch(API_URL + "?" + params, {
     headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(8000),
+    redirect: "error",
+    credentials: "omit",
     next: { revalidate: 900 },
   });
-  if (!response.ok) return null;
-  const payload = await response.json() as { cards?: CardPricerCard[]; data?: CardPricerCard[] } | CardPricerCard[];
-  const cards = Array.isArray(payload) ? payload : payload.data ?? payload.cards ?? [];
-  const targetYear = input.year;
-  const candidates = cards.filter((card) => {
-    const year = Number(card.year);
-    return Boolean(card.imageUrl && playerMatches(input.playerName, card.player) && (!targetYear || year === targetYear));
-  });
-  if (!candidates.length) return null;
-  const requestedSet = `${input.brand ?? ""} ${input.setName ?? ""}`;
-  const requestedNumber = normalize(input.cardNumber);
-  const ranked = candidates
-    .map((card) => {
-      const numberMatch = requestedNumber && normalize(card.cardNumber) === requestedNumber ? 4 : 0;
-      const overlap = setScore(requestedSet, `${card.manufacturer ?? ""} ${card.set ?? ""}`);
-      return { card, score: numberMatch + overlap * 2 };
-    })
-    .sort((a, b) => b.score - a.score)[0]?.card;
-  if (!ranked?.imageUrl) return null;
-  const exact = Boolean((requestedNumber && normalize(ranked.cardNumber) === requestedNumber) || setScore(requestedSet, ranked.set ?? "") > 0);
-  return {
-    imageUrl: ranked.imageUrl,
-    sourceUrl: "https://cardpricer.co",
-    title: `${ranked.year ?? ""} ${ranked.set ?? ""} ${ranked.player ?? input.playerName}`.trim(),
-    matchType: exact ? "exact" : "year-player",
-    metadata: { year: Number(ranked.year) || undefined, set: ranked.set, cardNumber: ranked.cardNumber, grade: ranked.grade, price: ranked.price },
-  };
+  if (!response.ok) throw new Error("catalogue_unavailable");
+  const payload = z
+    .object({ ok: z.literal(true), data: z.array(z.unknown()) })
+    .parse(await response.json());
+  for (const value of payload.data) {
+    const item = row.safeParse(value);
+    if (!item.success) continue;
+    const card = item.data;
+    const grade = card.grade?.match(/^([A-Z]{2,8})\s+(10|[1-9](?:\.5)?)$/i);
+    if (
+      card.year > new Date().getUTCFullYear() ||
+      normalizeSearch(card.player) !== normalizeSearch(query.playerName) ||
+      publicCardImage.exec(card.imageUrl)?.[1] !== card.id ||
+      !matchesCardFields(query, {
+        year: card.year,
+        brand: card.manufacturer,
+        setName: card.set,
+        cardNumber: card.cardNumber,
+        gradingCompany: grade?.[1],
+        grade: grade ? Number(grade[2]) : null,
+      })
+    )
+      continue;
+
+    const number = card.cardNumber.replace(/^#/, "");
+    return {
+      url: card.imageUrl,
+      sourceUrl: API_URL + "/" + card.id,
+      sourceName: "CardPricer",
+      title: [card.year, card.set, card.player, "#" + number, card.grade]
+        .filter(Boolean)
+        .join(" "),
+      matchType: "catalogue-candidate",
+      metadata: {
+        year: card.year,
+        set: card.set,
+        cardNumber: number,
+        grade: card.grade,
+      },
+    };
+  }
+  return null;
 }

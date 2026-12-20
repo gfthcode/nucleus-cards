@@ -163,6 +163,10 @@
   font-size: 12px;
   white-space: nowrap;
 }
+.list li > a:first-child small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

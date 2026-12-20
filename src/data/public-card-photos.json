@@ -8,8 +8,7 @@
     "https://www.hobbyscan.com/cards"
   ],
   "imageDocs": "https://docs.collectorcrypt.com/metadata",
-  "fetchedAt": "2026-10-01T08:34:46.774Z",
-  "candidateCount": 2485,
+  "fetchedAt": "2026-12-20T06:17:55.605Z",
   "records": [
     {
       "id": "2026092327C265753",
@@ -4296,28 +4295,27 @@
       "checkedAt": "2026-09-24T10:47:11.921Z"
     },
     {
-      "id": "cardpricer-a11aea1d-9482-4095-8725-cd69a977f342",
+      "id": "a11aea1d-9482-4095-8725-cd69a977f342",
       "sourceId": "a11aea1d-9482-4095-8725-cd69a977f342",
       "personId": "201143",
       "playerName": "Al Horford",
-      "title": "2006 Al Horford Finest",
+      "title": "2006 Finest Al Horford #103 Refractor PSA 10",
       "year": 2006,
       "set": "Finest",
       "cardNumber": "103",
-      "parallel": null,
+      "parallel": "Refractor",
       "grade": "PSA 10",
-      "gradingCompany": null,
+      "gradingCompany": "PSA",
       "autographed": false,
-      "imageUrl": "https://static.courtyard.io/graded-cards-renders/PSA%2093677046/nft_image.jpg",
-      "fullImageUrl": "https://static.courtyard.io/graded-cards-renders/PSA%2093677046/nft_image.jpg",
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/a11aea1d-9482-4095-8725-cd69a977f342.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/a11aea1d-9482-4095-8725-cd69a977f342.webp",
       "backImageUrl": null,
-      "width": 1200,
-      "height": 1200,
-      "sourceUrl": "https://cardpricer.co/cards/a11aea1d-9482-4095-8725-cd69a977f342",
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/a11aea1d-9482-4095-8725-cd69a977f342",
       "sourceName": "CardPricer",
       "sourceDocs": "https://cardpricer.co/docs/api",
-      "checkedAt": "2026-09-25T02:29:57.927Z",
-      "sourcePrice": 71.99
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
     },
     {
       "id": "2026092913C271495",
@@ -9539,1484 +9537,284 @@
       "width": 424,
       "height": 555,
       "checkedAt": "2026-10-01T08:34:46.774Z"
-    }
-  ],
-  "failures": [],
-  "sourceDocs": [
-    "https://docs.collectorcrypt.com/marketplace/api",
-    "https://cardpricer.co/docs/api"
-  ],
-  "cardPricerCandidateCount": 1069,
-  "cardPricerRecordsAdded": 1,
-  "cardPricerFailures": [
-    {
-      "sourceId": "74164c27-9cfc-4d55-9145-5c1079c9ce38",
-      "playerName": "Ayo Dosunmu",
-      "error": "image response was not a decodable card image"
     },
     {
-      "sourceId": "ecdda888-0465-46f8-acb3-2453ac58c6e1",
+      "id": "0a0d9cec-c4d6-4fcf-ba0a-7963b25d5114",
+      "sourceId": "0a0d9cec-c4d6-4fcf-ba0a-7963b25d5114",
+      "personId": "203994",
+      "playerName": "Jusuf Nurkić",
+      "title": "2014 Panini Prizm Jusuf Nurkić #280 RC PSA 10",
+      "year": 2014,
+      "set": "Panini Prizm",
+      "cardNumber": "280",
+      "parallel": null,
+      "grade": "PSA 10",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/0a0d9cec-c4d6-4fcf-ba0a-7963b25d5114.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/0a0d9cec-c4d6-4fcf-ba0a-7963b25d5114.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/0a0d9cec-c4d6-4fcf-ba0a-7963b25d5114",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
+    },
+    {
+      "id": "0991cb22-4b94-4dda-b7d2-9d1e773a03c5",
+      "sourceId": "0991cb22-4b94-4dda-b7d2-9d1e773a03c5",
+      "personId": "1627742",
+      "playerName": "Brandon Ingram",
+      "title": "2016 Panini Select Brandon Ingram #91 PSA 9",
+      "year": 2016,
+      "set": "Panini Select",
+      "cardNumber": "91",
+      "parallel": null,
+      "grade": "PSA 9",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/0991cb22-4b94-4dda-b7d2-9d1e773a03c5.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/0991cb22-4b94-4dda-b7d2-9d1e773a03c5.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/0991cb22-4b94-4dda-b7d2-9d1e773a03c5",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
+    },
+    {
+      "id": "3b11e7c3-9cfe-452f-9f90-f44ebbe5555a",
+      "sourceId": "3b11e7c3-9cfe-452f-9f90-f44ebbe5555a",
+      "personId": "1628374",
+      "playerName": "Lauri Markkanen",
+      "title": "2017 Panini Donruss Optic Lauri Markkanen #159 Blue Velocity RC PSA 10",
+      "year": 2017,
+      "set": "Panini Donruss Optic",
+      "cardNumber": "159",
+      "parallel": "Blue Velocity",
+      "grade": "PSA 10",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/3b11e7c3-9cfe-452f-9f90-f44ebbe5555a.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/3b11e7c3-9cfe-452f-9f90-f44ebbe5555a.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/3b11e7c3-9cfe-452f-9f90-f44ebbe5555a",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
+    },
+    {
+      "id": "790b1313-d50f-4de2-9e73-277adc25c9d7",
+      "sourceId": "790b1313-d50f-4de2-9e73-277adc25c9d7",
+      "personId": "1629605",
+      "playerName": "Tacko Fall",
+      "title": "2019 Panini Mosaic Tacko Fall #276 NBA Debut RC PSA 10",
+      "year": 2019,
+      "set": "Panini Mosaic",
+      "cardNumber": "276",
+      "parallel": null,
+      "grade": "PSA 10",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/790b1313-d50f-4de2-9e73-277adc25c9d7.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/790b1313-d50f-4de2-9e73-277adc25c9d7.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/790b1313-d50f-4de2-9e73-277adc25c9d7",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
+    },
+    {
+      "id": "06672538-ee99-4f5c-a942-bea403695a19",
+      "sourceId": "06672538-ee99-4f5c-a942-bea403695a19",
+      "personId": "1630171",
+      "playerName": "Isaac Okoro",
+      "title": "2020 Panini Donruss Optic Isaac Okoro #155 Choice RC Autograph PSA 10",
+      "year": 2020,
+      "set": "Panini Donruss Optic",
+      "cardNumber": "155",
+      "parallel": "Choice",
+      "grade": "PSA 10",
+      "gradingCompany": "PSA",
+      "autographed": true,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/06672538-ee99-4f5c-a942-bea403695a19.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/06672538-ee99-4f5c-a942-bea403695a19.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/06672538-ee99-4f5c-a942-bea403695a19",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
+    },
+    {
+      "id": "35c77b0d-a195-4df9-81c1-bf15be4e418a",
+      "sourceId": "35c77b0d-a195-4df9-81c1-bf15be4e418a",
+      "personId": "1631117",
+      "playerName": "Walker Kessler",
+      "title": "2022 Panini Prizm Walker Kessler #234 Ice RC PSA 9",
+      "year": 2022,
+      "set": "Panini Prizm",
+      "cardNumber": "234",
+      "parallel": "Ice",
+      "grade": "PSA 9",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/35c77b0d-a195-4df9-81c1-bf15be4e418a.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/35c77b0d-a195-4df9-81c1-bf15be4e418a.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/35c77b0d-a195-4df9-81c1-bf15be4e418a",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
+    },
+    {
+      "id": "20572092-15b7-4fa7-a526-1fae317e0c25",
+      "sourceId": "20572092-15b7-4fa7-a526-1fae317e0c25",
+      "personId": "1631121",
       "playerName": "Bryce McGowens",
-      "error": "image response was not a decodable card image"
+      "title": "2021 Bowman University Chrome Prospect Autographs Bryce McGowens #BM Green Refractor PSA 9",
+      "year": 2021,
+      "set": "Bowman University Chrome Prospect Autographs",
+      "cardNumber": "BM",
+      "parallel": "Green Refractor",
+      "grade": "PSA 9",
+      "gradingCompany": "PSA",
+      "autographed": true,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/20572092-15b7-4fa7-a526-1fae317e0c25.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/20572092-15b7-4fa7-a526-1fae317e0c25.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/20572092-15b7-4fa7-a526-1fae317e0c25",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
     },
     {
-      "sourceId": "5eef25ec-56dd-470c-aa50-201dc80cd427",
-      "playerName": "James Wiseman",
-      "error": "image response was not a decodable card image"
+      "id": "e7610339-bba4-4092-a795-35c123637e88",
+      "sourceId": "e7610339-bba4-4092-a795-35c123637e88",
+      "personId": "1641716",
+      "playerName": "Jarace Walker",
+      "title": "2023 Panini Select Jarace Walker #273 Green Prizm RC PSA 10",
+      "year": 2023,
+      "set": "Panini Select",
+      "cardNumber": "273",
+      "parallel": "Green Prizm",
+      "grade": "PSA 10",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/collector-crypt/e7610339-bba4-4092-a795-35c123637e88.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/collector-crypt/e7610339-bba4-4092-a795-35c123637e88.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/e7610339-bba4-4092-a795-35c123637e88",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 1008,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
     },
     {
-      "sourceId": "480d5557-6637-4b5f-bcab-9949c21dd96e",
-      "playerName": "Obi Toppin",
-      "error": "image response was not a decodable card image"
-    },
-    {
-      "sourceId": "98abf7aa-a7d8-44d3-b23b-c3442d06eee5",
-      "playerName": "Daniel Gafford",
-      "error": "image response was not a decodable card image"
+      "id": "68ed4cce-ae07-4f9d-993e-7949030b085c",
+      "sourceId": "68ed4cce-ae07-4f9d-993e-7949030b085c",
+      "personId": "1642284",
+      "playerName": "Alex Karaban",
+      "title": "2024 Bowman Chrome University Alex Karaban #100 PSA 9",
+      "year": 2024,
+      "set": "Bowman Chrome University",
+      "cardNumber": "100",
+      "parallel": null,
+      "grade": "PSA 9",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/68ed4cce-ae07-4f9d-993e-7949030b085c.webp",
+      "fullImageUrl": "https://voscmualbmrysptjnbhd.supabase.co/storage/v1/object/public/vault-card-images/courtyard/68ed4cce-ae07-4f9d-993e-7949030b085c.webp",
+      "backImageUrl": null,
+      "sourceUrl": "https://cardpricer.co/api/v1/cards/68ed4cce-ae07-4f9d-993e-7949030b085c",
+      "sourceName": "CardPricer",
+      "sourceDocs": "https://cardpricer.co/docs/api",
+      "width": 600,
+      "height": 600,
+      "checkedAt": "2026-12-20T06:17:55.605Z"
     }
   ],
   "intakeReport": {
-    "checkedAt": "2026-10-01T08:34:46.774Z",
-    "previous": 205,
-    "candidateCount": 235,
-    "added": 227,
-    "rejected": 8,
+    "checkedAt": "2026-12-20T06:17:55.605Z",
+    "previous": 432,
+    "candidateCount": 9,
+    "added": 9,
+    "rejected": 0,
     "skipped": 0,
-    "total": 432,
+    "total": 441,
     "rosterPlayers": 594,
-    "coveredPlayers": 432,
-    "missing": 162,
+    "coveredPlayers": 441,
+    "missing": 153,
     "stoppedSources": [],
     "additions": [
       {
-        "personId": "1630540",
-        "sourceId": "2026092913C271495",
-        "playerName": "Miles McBride",
-        "sourceName": "Collector Crypt"
+        "personId": "203994",
+        "sourceId": "0a0d9cec-c4d6-4fcf-ba0a-7963b25d5114",
+        "playerName": "Jusuf Nurkić",
+        "sourceName": "CardPricer"
       },
       {
-        "personId": "1630241",
-        "sourceId": "2026092949C271422",
-        "playerName": "Sam Merrill",
-        "sourceName": "Collector Crypt"
+        "personId": "1627742",
+        "sourceId": "0991cb22-4b94-4dda-b7d2-9d1e773a03c5",
+        "playerName": "Brandon Ingram",
+        "sourceName": "CardPricer"
       },
       {
-        "personId": "1629028",
-        "sourceId": "phygitals-4zYrMbTwsDppmqvZ3tz62kDjK814jPVhzf9pWWUZi3SR",
-        "playerName": "Deandre Ayton",
-        "sourceName": "Phygitals"
+        "personId": "1628374",
+        "sourceId": "3b11e7c3-9cfe-452f-9f90-f44ebbe5555a",
+        "playerName": "Lauri Markkanen",
+        "sourceName": "CardPricer"
       },
       {
-        "personId": "1630598",
-        "sourceId": "phygitals-VsCmhYZx3k3iaSuymQ9r3iFpsHdkmaD9Hp9csnSET97",
-        "playerName": "Aaron Wiggins",
-        "sourceName": "Phygitals"
+        "personId": "1629605",
+        "sourceId": "790b1313-d50f-4de2-9e73-277adc25c9d7",
+        "playerName": "Tacko Fall",
+        "sourceName": "CardPricer"
       },
       {
-        "personId": "203084",
-        "sourceId": "phygitals-EKwYLSJbAb3Gxam4L5Gi6hQo6fFNfntRnzaQctFU7kC",
-        "playerName": "Harrison Barnes",
-        "sourceName": "Phygitals"
+        "personId": "1630171",
+        "sourceId": "06672538-ee99-4f5c-a942-bea403695a19",
+        "playerName": "Isaac Okoro",
+        "sourceName": "CardPricer"
       },
       {
-        "personId": "1642854",
-        "sourceId": "phygitals-ArRvYWFKDNqbFfz8a4JNi49eS3oP1peMU4hwT2wLqHC8",
-        "playerName": "Asa Newell",
-        "sourceName": "Phygitals"
-      },
-      {
-        "personId": "1628970",
-        "sourceId": "phygitals-GBxTzXUozVnGTmFHRrC83yJHi63mq7Ba3PjtWwHZvGvY",
-        "playerName": "Miles Bridges",
-        "sourceName": "Phygitals"
-      },
-      {
-        "personId": "1630173",
-        "sourceId": "hobbyscan-930539",
-        "playerName": "Precious Achiuwa",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643411",
-        "sourceId": "hobbyscan-940855",
-        "playerName": "Darius Acuff Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203500",
-        "sourceId": "hobbyscan-895844",
-        "playerName": "Steven Adams",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630583",
-        "sourceId": "hobbyscan-863132",
-        "playerName": "Santi Aldama",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641725",
-        "sourceId": "hobbyscan-477533",
-        "playerName": "Trey Alexander",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628960",
-        "sourceId": "hobbyscan-804439",
-        "playerName": "Grayson Allen",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628386",
-        "sourceId": "hobbyscan-895124",
-        "playerName": "Jarrett Allen",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630631",
-        "sourceId": "hobbyscan-947731",
-        "playerName": "Jose Alvarado",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643515",
-        "sourceId": "hobbyscan-952323",
-        "playerName": "Christian Anderson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203937",
-        "sourceId": "hobbyscan-795641",
-        "playerName": "Kyle Anderson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628963",
-        "sourceId": "hobbyscan-786790",
-        "playerName": "Marvin Bagley III",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628964",
-        "sourceId": "hobbyscan-874191",
-        "playerName": "Mo Bamba",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629646",
-        "sourceId": "hobbyscan-766122",
-        "playerName": "Charles Bassey",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642419",
-        "sourceId": "hobbyscan-324757",
-        "playerName": "Jamison Battle",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203078",
-        "sourceId": "hobbyscan-968687",
-        "playerName": "Bradley Beal",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642866",
-        "sourceId": "hobbyscan-980421",
-        "playerName": "Joan Beringer",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630180",
-        "sourceId": "hobbyscan-864593",
-        "playerName": "Saddiq Bey",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641844",
-        "sourceId": "hobbyscan-591610",
-        "playerName": "Tarik Biberovic",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203992",
-        "sourceId": "hobbyscan-929861",
-        "playerName": "Bogdan Bogdanović",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641737",
-        "sourceId": "hobbyscan-829229",
-        "playerName": "Adem Bona",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643409",
-        "sourceId": "hobbyscan-960122",
-        "playerName": "Cameron Boozer",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643573",
-        "sourceId": "hobbyscan-637654",
-        "playerName": "Kylan Boswell",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643592",
-        "sourceId": "hobbyscan-400088",
-        "playerName": "Nick Boyd",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643558",
-        "sourceId": "hobbyscan-948228",
-        "playerName": "Jaden Bradley",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642886",
-        "sourceId": "hobbyscan-844169",
-        "playerName": "Koby Brea",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628415",
-        "sourceId": "hobbyscan-879396",
-        "playerName": "Dillon Brooks",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628971",
-        "sourceId": "hobbyscan-874822",
-        "playerName": "Bruce Brown",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641780",
-        "sourceId": "hobbyscan-981883",
-        "playerName": "Johni Broome",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641738",
-        "sourceId": "hobbyscan-242793",
-        "playerName": "Kobe Brown",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641723",
-        "sourceId": "hobbyscan-915136",
-        "playerName": "Kobe Bufkin",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628418",
-        "sourceId": "hobbyscan-955521",
-        "playerName": "Thomas Bryant",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643414",
-        "sourceId": "hobbyscan-963228",
-        "playerName": "Mikel Brown Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643415",
-        "sourceId": "hobbyscan-963227",
-        "playerName": "Brayden Burries",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631288",
-        "sourceId": "hobbyscan-291813",
-        "playerName": "Jamal Cain",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203484",
-        "sourceId": "hobbyscan-874974",
-        "playerName": "Kentavious Caldwell-Pope",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642382",
-        "sourceId": "hobbyscan-478914",
-        "playerName": "Branden Carlson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203991",
-        "sourceId": "hobbyscan-965689",
-        "playerName": "Clint Capela",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642267",
-        "sourceId": "hobbyscan-963231",
-        "playerName": "Bub Carrington",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630658",
-        "sourceId": "hobbyscan-757172",
-        "playerName": "Colin Castleton",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628975",
-        "sourceId": "hobbyscan-257747",
-        "playerName": "Jevon Carter",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643416",
-        "sourceId": "hobbyscan-980380",
-        "playerName": "Chris Cenac Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630551",
-        "sourceId": "hobbyscan-822306",
-        "playerName": "Justin Champagnie",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642353",
-        "sourceId": "hobbyscan-977264",
-        "playerName": "Cam Christie",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630577",
-        "sourceId": "hobbyscan-333450",
-        "playerName": "Julian Champagnie",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629651",
-        "sourceId": "hobbyscan-446432",
-        "playerName": "Nic Claxton",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641740",
-        "sourceId": "hobbyscan-817644",
-        "playerName": "Jaylen Clark",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642268",
-        "sourceId": "hobbyscan-954022",
-        "playerName": "Isaiah Collier",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628381",
-        "sourceId": "hobbyscan-882052",
-        "playerName": "John Collins",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "201144",
-        "sourceId": "hobbyscan-968660",
-        "playerName": "Mike Conley",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628380",
-        "sourceId": "hobbyscan-871953",
-        "playerName": "Zach Collins",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1626192",
-        "sourceId": "hobbyscan-746542",
-        "playerName": "Pat Connaughton",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643553",
-        "sourceId": "hobbyscan-838158",
-        "playerName": "Ryan Conwell",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "201942",
-        "sourceId": "hobbyscan-841789",
-        "playerName": "DeMar DeRozan",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628978",
-        "sourceId": "hobbyscan-739110",
-        "playerName": "Donte DiVincenzo",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643621",
-        "sourceId": "hobbyscan-907056",
-        "playerName": "Tre Donaldson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629652",
-        "sourceId": "hobbyscan-968615",
-        "playerName": "Luguentz Dort",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643717",
-        "sourceId": "hobbyscan-915787",
-        "playerName": "Josh Dix",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630245",
-        "sourceId": "hobbyscan-877745",
-        "playerName": "Ayo Dosunmu",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203083",
-        "sourceId": "hobbyscan-841215",
-        "playerName": "Andre Drummond",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627739",
-        "sourceId": "hobbyscan-949943",
-        "playerName": "Kris Dunn",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631106",
-        "sourceId": "hobbyscan-839595",
-        "playerName": "Tari Eason",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643544",
-        "sourceId": "hobbyscan-788754",
-        "playerName": "Zuby Ejiofor",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631165",
-        "sourceId": "hobbyscan-877732",
-        "playerName": "Keon Ellis",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642855",
-        "sourceId": "hobbyscan-913459",
-        "playerName": "Noa Essengue",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641745",
-        "sourceId": "hobbyscan-972378",
-        "playerName": "Adam Flagler",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627827",
-        "sourceId": "hobbyscan-944736",
-        "playerName": "Dorian Finney-Smith",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642853",
-        "sourceId": "hobbyscan-981846",
-        "playerName": "Rasheer Fleming",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643412",
-        "sourceId": "hobbyscan-980373",
-        "playerName": "Kingston Flemings",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642402",
-        "sourceId": "hobbyscan-324755",
-        "playerName": "Enrique Freeman",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631323",
-        "sourceId": "hobbyscan-656422",
-        "playerName": "Simone Fontecchio",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642277",
-        "sourceId": "hobbyscan-936837",
-        "playerName": "Johnny Furphy",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629655",
-        "sourceId": "hobbyscan-431010",
-        "playerName": "Daniel Gafford",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630568",
-        "sourceId": "hobbyscan-606597",
-        "playerName": "Luka Garza",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642933",
-        "sourceId": "hobbyscan-817473",
-        "playerName": "Keshon Gilbert",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631221",
-        "sourceId": "hobbyscan-798892",
-        "playerName": "Collin Gillespie",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203497",
-        "sourceId": "hobbyscan-973884",
-        "playerName": "Rudy Gobert",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643551",
-        "sourceId": "hobbyscan-955926",
-        "playerName": "Ja'Kobi Gillespie",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203932",
-        "sourceId": "hobbyscan-952584",
-        "playerName": "Aaron Gordon",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203924",
-        "sourceId": "hobbyscan-977260",
-        "playerName": "Jerami Grant",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631260",
-        "sourceId": "hobbyscan-921474",
-        "playerName": "AJ Green",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630182",
-        "sourceId": "hobbyscan-849772",
-        "playerName": "Josh Green",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631243",
-        "sourceId": "hobbyscan-608624",
-        "playerName": "Mouhamed Gueye",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641790",
-        "sourceId": "hobbyscan-348085",
-        "playerName": "PJ Hall",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203501",
-        "sourceId": "hobbyscan-561008",
-        "playerName": "Tim Hardaway Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631199",
-        "sourceId": "hobbyscan-98882",
-        "playerName": "Ron Harper Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203914",
-        "sourceId": "hobbyscan-381019",
-        "playerName": "Gary Harris",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630573",
-        "sourceId": "hobbyscan-841066",
-        "playerName": "Sam Hauser",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641707",
-        "sourceId": "hobbyscan-602703",
-        "playerName": "Taylor Hendricks",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "201950",
-        "sourceId": "hobbyscan-866672",
-        "playerName": "Jrue Holiday",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641842",
-        "sourceId": "hobbyscan-816363",
-        "playerName": "Ronald Holland II",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631216",
-        "sourceId": "hobbyscan-272767",
-        "playerName": "Caleb Houstan",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628989",
-        "sourceId": "hobbyscan-963245",
-        "playerName": "Kevin Huerter",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641724",
-        "sourceId": "hobbyscan-472576",
-        "playerName": "Jett Howard",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630643",
-        "sourceId": "hobbyscan-682461",
-        "playerName": "Jay Huff",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642883",
-        "sourceId": "hobbyscan-963182",
-        "playerName": "Sion James",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629660",
-        "sourceId": "hobbyscan-765338",
-        "playerName": "Ty Jerome",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629661",
-        "sourceId": "hobbyscan-963263",
-        "playerName": "Cameron Johnson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "201949",
-        "sourceId": "hobbyscan-770558",
-        "playerName": "James Johnson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643516",
-        "sourceId": "hobbyscan-622762",
-        "playerName": "Morez Johnson Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642352",
-        "sourceId": "hobbyscan-492814",
-        "playerName": "Keshad Johnson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641794",
-        "sourceId": "hobbyscan-964680",
-        "playerName": "Dillon Jones",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630200",
-        "sourceId": "hobbyscan-922364",
-        "playerName": "Tre Jones",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1626145",
-        "sourceId": "hobbyscan-378024",
-        "playerName": "Tyus Jones",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627884",
-        "sourceId": "hobbyscan-952779",
-        "playerName": "Derrick Jones Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631107",
-        "sourceId": "hobbyscan-960258",
-        "playerName": "Nikola Jović",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642530",
-        "sourceId": "hobbyscan-972641",
-        "playerName": "Yuki Kawamura",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628379",
-        "sourceId": "hobbyscan-745276",
-        "playerName": "Luke Kennard",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630557",
-        "sourceId": "hobbyscan-878763",
-        "playerName": "Corey Kispert",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631132",
-        "sourceId": "hobbyscan-267504",
-        "playerName": "Christian Koloko",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628436",
-        "sourceId": "hobbyscan-649954",
-        "playerName": "Luke Kornet",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628398",
-        "sourceId": "hobbyscan-955905",
-        "playerName": "Kyle Kuzma",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641796",
-        "sourceId": "hobbyscan-806712",
-        "playerName": "Pelle Larsson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642865",
-        "sourceId": "hobbyscan-980370",
-        "playerName": "Yaxel Lendeborg",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627747",
-        "sourceId": "hobbyscan-819751",
-        "playerName": "Caris LeVert",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1626172",
-        "sourceId": "hobbyscan-731149",
-        "playerName": "Kevon Looney",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "201572",
-        "sourceId": "hobbyscan-906925",
-        "playerName": "Brook Lopez",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631126",
-        "sourceId": "hobbyscan-942070",
-        "playerName": "Caleb Love",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630544",
-        "sourceId": "hobbyscan-823455",
-        "playerName": "Tre Mann",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642881",
-        "sourceId": "hobbyscan-940746",
-        "playerName": "Bogoljub Marković",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630230",
-        "sourceId": "hobbyscan-972419",
-        "playerName": "Naji Marshall",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1628997",
-        "sourceId": "hobbyscan-758711",
-        "playerName": "Caleb Martin",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642942",
-        "sourceId": "hobbyscan-980375",
-        "playerName": "Jahmai Mashack",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643724",
-        "sourceId": "hobbyscan-321462",
-        "playerName": "Isaac McKneely",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629001",
-        "sourceId": "hobbyscan-807104",
-        "playerName": "De'Anthony Melton",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203114",
-        "sourceId": "hobbyscan-973454",
-        "playerName": "Khris Middleton",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631159",
-        "sourceId": "hobbyscan-923691",
-        "playerName": "Leonard Miller",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642274",
-        "sourceId": "hobbyscan-955525",
-        "playerName": "Yves Missi",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630530",
-        "sourceId": "hobbyscan-895126",
-        "playerName": "Trey Murphy III",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631250",
-        "sourceId": "hobbyscan-974628",
-        "playerName": "Pete Nance",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642392",
-        "sourceId": "hobbyscan-302853",
-        "playerName": "Jameer Nelson Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642948",
-        "sourceId": "hobbyscan-980427",
-        "playerName": "Ryan Nembhard",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627777",
-        "sourceId": "hobbyscan-660705",
-        "playerName": "Georges Niang",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642949",
-        "sourceId": "hobbyscan-884752",
-        "playerName": "Yanic Konan Niederhäuser",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630192",
-        "sourceId": "hobbyscan-707747",
-        "playerName": "Zeke Nnaji",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1626162",
-        "sourceId": "hobbyscan-944719",
-        "playerName": "Kelly Oubre Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642923",
-        "sourceId": "hobbyscan-963328",
-        "playerName": "Otega Oweh",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203901",
-        "sourceId": "hobbyscan-171750",
-        "playerName": "Elfrid Payton",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627780",
-        "sourceId": "hobbyscan-816294",
-        "playerName": "Gary Payton II",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642877",
-        "sourceId": "hobbyscan-961382",
-        "playerName": "Micah Peavy",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643007",
-        "sourceId": "hobbyscan-955337",
-        "playerName": "Taelon Peter",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642889",
-        "sourceId": "hobbyscan-400084",
-        "playerName": "Labaron Philon",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630590",
-        "sourceId": "hobbyscan-780244",
-        "playerName": "Scotty Pippen Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641854",
-        "sourceId": "hobbyscan-973448",
-        "playerName": "Craig Porter Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627751",
-        "sourceId": "hobbyscan-855468",
-        "playerName": "Jakob Poeltl",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642366",
-        "sourceId": "hobbyscan-530123",
-        "playerName": "Quinten Post",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630695",
-        "sourceId": "hobbyscan-743142",
-        "playerName": "Micah Potter",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1626181",
-        "sourceId": "hobbyscan-980294",
-        "playerName": "Norman Powell",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627752",
-        "sourceId": "hobbyscan-955495",
-        "playerName": "Taurean Prince",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642878",
-        "sourceId": "hobbyscan-964340",
-        "playerName": "Tyrese Proctor",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641765",
-        "sourceId": "hobbyscan-940035",
-        "playerName": "Olivier-Maxence Prosper",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642389",
-        "sourceId": "hobbyscan-302863",
-        "playerName": "Zyon Pullin",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630193",
-        "sourceId": "hobbyscan-964200",
-        "playerName": "Immanuel Quickley",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643519",
-        "sourceId": "hobbyscan-975040",
-        "playerName": "Jayden Quaintance",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642875",
-        "sourceId": "hobbyscan-980402",
-        "playerName": "Maxime Raynaud",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643542",
-        "sourceId": "hobbyscan-973773",
-        "playerName": "Tarris Reed Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630208",
-        "sourceId": "hobbyscan-544058",
-        "playerName": "Nick Richards",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642954",
-        "sourceId": "hobbyscan-959029",
-        "playerName": "Will Richard",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643732",
-        "sourceId": "hobbyscan-761306",
-        "playerName": "Chase Ross",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629130",
-        "sourceId": "hobbyscan-959837",
-        "playerName": "Duncan Robinson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629011",
-        "sourceId": "hobbyscan-816325",
-        "playerName": "Mitchell Robinson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641712",
-        "sourceId": "hobbyscan-340564",
-        "playerName": "Rayan Rupert",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1626156",
-        "sourceId": "hobbyscan-942051",
-        "playerName": "D'Angelo Russell",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627734",
-        "sourceId": "hobbyscan-965715",
-        "playerName": "Domantas Sabonis",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642275",
-        "sourceId": "hobbyscan-866221",
-        "playerName": "Tidjane Salaün",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642879",
-        "sourceId": "hobbyscan-978035",
-        "playerName": "Ben Saraf",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631248",
-        "sourceId": "hobbyscan-866659",
-        "playerName": "Baylor Scheierman",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203471",
-        "sourceId": "hobbyscan-849311",
-        "playerName": "Dennis Schröder",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641813",
-        "sourceId": "hobbyscan-784898",
-        "playerName": "Mark Sears",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629013",
-        "sourceId": "hobbyscan-892022",
-        "playerName": "Landry Shamet",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643567",
-        "sourceId": "hobbyscan-637219",
-        "playerName": "Emanuel Sharp",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629012",
-        "sourceId": "hobbyscan-875119",
-        "playerName": "Collin Sexton",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641767",
-        "sourceId": "hobbyscan-702613",
-        "playerName": "Ben Sheppard",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630549",
-        "sourceId": "hobbyscan-515525",
-        "playerName": "Day'Ron Sharpe",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642347",
-        "sourceId": "hobbyscan-964669",
-        "playerName": "Jamal Shead",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627783",
-        "sourceId": "hobbyscan-918773",
-        "playerName": "Pascal Siakam",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627732",
-        "sourceId": "hobbyscan-947498",
-        "playerName": "Ben Simmons",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629014",
-        "sourceId": "hobbyscan-949082",
-        "playerName": "Anfernee Simons",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642354",
-        "sourceId": "hobbyscan-892428",
-        "playerName": "KJ Simpson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630579",
-        "sourceId": "hobbyscan-385264",
-        "playerName": "Jericho Sims",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641771",
-        "sourceId": "hobbyscan-749039",
-        "playerName": "Jalen Slawson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642914",
-        "sourceId": "hobbyscan-981870",
-        "playerName": "Javon Small",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "203935",
-        "sourceId": "hobbyscan-968681",
-        "playerName": "Marcus Smart",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630696",
-        "sourceId": "hobbyscan-296750",
-        "playerName": "Dru Smith",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631110",
-        "sourceId": "hobbyscan-958135",
-        "playerName": "Jeremy Sochan",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630188",
-        "sourceId": "hobbyscan-901964",
-        "playerName": "Jalen Smith",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642892",
-        "sourceId": "hobbyscan-745097",
-        "playerName": "Bennett Stirtz",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631124",
-        "sourceId": "hobbyscan-802474",
-        "playerName": "Julian Strawther",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629622",
-        "sourceId": "hobbyscan-828748",
-        "playerName": "Max Strus",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630591",
-        "sourceId": "hobbyscan-978087",
-        "playerName": "Jalen Suggs",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643517",
-        "sourceId": "hobbyscan-925951",
-        "playerName": "Dailyn Swain",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630256",
-        "sourceId": "hobbyscan-452661",
-        "playerName": "Jae'Sean Tate",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631207",
-        "sourceId": "hobbyscan-64136",
-        "playerName": "Dalen Terry",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1643509",
-        "sourceId": "hobbyscan-940356",
-        "playerName": "Meleek Thomas",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629680",
-        "sourceId": "hobbyscan-795637",
-        "playerName": "Matisse Thybulle",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642893",
-        "sourceId": "hobbyscan-967210",
-        "playerName": "Alex Toohey",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642910",
-        "sourceId": "hobbyscan-968609",
-        "playerName": "John Tonje",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642260",
-        "sourceId": "hobbyscan-838297",
-        "playerName": "Nikola Topić",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630167",
-        "sourceId": "hobbyscan-765967",
-        "playerName": "Obi Toppin",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629018",
-        "sourceId": "hobbyscan-960707",
-        "playerName": "Gary Trent Jr.",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631131",
-        "sourceId": "hobbyscan-723248",
-        "playerName": "Oscar Tshiebwe",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627832",
-        "sourceId": "hobbyscan-827817",
-        "playerName": "Fred VanVleet",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629020",
-        "sourceId": "hobbyscan-380207",
-        "playerName": "Jarred Vanderbilt",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630170",
-        "sourceId": "hobbyscan-953462",
-        "playerName": "Devin Vassell",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1641774",
-        "sourceId": "hobbyscan-637288",
-        "playerName": "Tristan Vukcevic",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "202696",
-        "sourceId": "hobbyscan-861540",
-        "playerName": "Nikola Vučević",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629021",
-        "sourceId": "hobbyscan-892356",
-        "playerName": "Moritz Wagner",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631133",
-        "sourceId": "hobbyscan-794232",
-        "playerName": "Jabari Walker",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642276",
-        "sourceId": "hobbyscan-950585",
-        "playerName": "Kel'el Ware",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630570",
-        "sourceId": "hobbyscan-289584",
-        "playerName": "Trendon Watford",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631212",
-        "sourceId": "hobbyscan-915653",
-        "playerName": "Peyton Watson",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642873",
-        "sourceId": "hobbyscan-925914",
-        "playerName": "Amari Williams",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630314",
-        "sourceId": "hobbyscan-816362",
-        "playerName": "Brandon Williams",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1642262",
-        "sourceId": "hobbyscan-977268",
-        "playerName": "Cody Williams",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629026",
-        "sourceId": "hobbyscan-313944",
-        "playerName": "Kenrich Williams",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1631109",
-        "sourceId": "hobbyscan-962847",
-        "playerName": "Mark Williams",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630533",
-        "sourceId": "hobbyscan-893933",
-        "playerName": "Ziaire Williams",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630172",
-        "sourceId": "hobbyscan-940868",
-        "playerName": "Patrick Williams",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1629057",
-        "sourceId": "hobbyscan-872175",
-        "playerName": "Robert Williams III",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1630164",
-        "sourceId": "hobbyscan-947539",
-        "playerName": "James Wiseman",
-        "sourceName": "HobbyScan"
-      },
-      {
-        "personId": "1627826",
-        "sourceId": "hobbyscan-977309",
-        "playerName": "Ivica Zubac",
-        "sourceName": "HobbyScan"
-      }
-    ],
-    "failures": [
-      {
-        "personId": "1642348",
-        "sourceId": "hobbyscan-866661",
-        "playerName": "Justin Edwards",
-        "sourceName": "HobbyScan",
-        "code": "invalid-field",
-        "message": "Invalid grade"
-      },
-      {
-        "personId": "1631222",
-        "sourceId": "hobbyscan-866674",
-        "playerName": "Jake LaRavia",
-        "sourceName": "HobbyScan",
-        "code": "invalid-field",
-        "message": "Invalid grade"
+        "personId": "1631117",
+        "sourceId": "35c77b0d-a195-4df9-81c1-bf15be4e418a",
+        "playerName": "Walker Kessler",
+        "sourceName": "CardPricer"
       },
       {
         "personId": "1631121",
-        "sourceId": "hobbyscan-425718",
+        "sourceId": "20572092-15b7-4fa7-a526-1fae317e0c25",
         "playerName": "Bryce McGowens",
-        "sourceName": "HobbyScan",
-        "code": "card-number-mismatch",
-        "message": "Explicit card number is absent from the source title"
-      },
-      {
-        "personId": "1641757",
-        "sourceId": "hobbyscan-143907",
-        "playerName": "Jordan Miller",
-        "sourceName": "HobbyScan",
-        "code": "title-mismatch",
-        "message": "Source title does not uniquely identify this player and era"
-      },
-      {
-        "personId": "1630174",
-        "sourceId": "hobbyscan-944739",
-        "playerName": "Aaron Nesmith",
-        "sourceName": "HobbyScan",
-        "code": "year-mismatch",
-        "message": "Card year is absent from the source title"
-      },
-      {
-        "personId": "1626220",
-        "sourceId": "hobbyscan-445762",
-        "playerName": "Royce O'Neale",
-        "sourceName": "HobbyScan",
-        "code": "year-mismatch",
-        "message": "Card year is absent from the source title"
-      },
-      {
-        "personId": "1642850",
-        "sourceId": "hobbyscan-843090",
-        "playerName": "Thomas Sorber",
-        "sourceName": "HobbyScan",
-        "code": "title-mismatch",
-        "message": "Source title does not uniquely identify this player and era"
+        "sourceName": "CardPricer"
       },
       {
         "personId": "1641716",
-        "sourceId": "hobbyscan-866691",
+        "sourceId": "e7610339-bba4-4092-a795-35c123637e88",
         "playerName": "Jarace Walker",
-        "sourceName": "HobbyScan",
-        "code": "invalid-field",
-        "message": "Invalid grade"
+        "sourceName": "CardPricer"
+      },
+      {
+        "personId": "1642284",
+        "sourceId": "68ed4cce-ae07-4f9d-993e-7949030b085c",
+        "playerName": "Alex Karaban",
+        "sourceName": "CardPricer"
       }
     ],
+    "failures": [],
     "skippedCandidates": [],
     "missingPlayers": [
       {
@@ -11180,10 +9978,6 @@
         "name": "Drew Eubanks"
       },
       {
-        "personId": "1629605",
-        "name": "Tacko Fall"
-      },
-      {
         "personId": "1642066",
         "name": "Myron Gardner"
       },
@@ -11272,10 +10066,6 @@
         "name": "Graham Ike"
       },
       {
-        "personId": "1627742",
-        "name": "Brandon Ingram"
-      },
-      {
         "personId": "1631127",
         "name": "Harrison Ingram"
       },
@@ -11336,20 +10126,12 @@
         "name": "Arthur Kaluma"
       },
       {
-        "personId": "1642284",
-        "name": "Alex Karaban"
-      },
-      {
         "personId": "1643627",
         "name": "Keba Keita"
       },
       {
         "personId": "1643257",
         "name": "Jayson Kent"
-      },
-      {
-        "personId": "1631117",
-        "name": "Walker Kessler"
       },
       {
         "personId": "1629723",
@@ -11408,10 +10190,6 @@
         "name": "Aday Mara"
       },
       {
-        "personId": "1628374",
-        "name": "Lauri Markkanen"
-      },
-      {
         "personId": "1642918",
         "name": "Alijah Martin"
       },
@@ -11442,10 +10220,6 @@
       {
         "personId": "1642440",
         "name": "Gabe McGlothan"
-      },
-      {
-        "personId": "1631121",
-        "name": "Bryce McGowens"
       },
       {
         "personId": "1629162",
@@ -11504,10 +10278,6 @@
         "name": "Aaron Nesmith"
       },
       {
-        "personId": "203994",
-        "name": "Jusuf Nurkić"
-      },
-      {
         "personId": "1643758",
         "name": "AK Okereke"
       },
@@ -11518,10 +10288,6 @@
       {
         "personId": "1643536",
         "name": "Ebuka Okorie"
-      },
-      {
-        "personId": "1630171",
-        "name": "Isaac Okoro"
       },
       {
         "personId": "1643590",
@@ -11658,10 +10424,6 @@
       {
         "personId": "1643413",
         "name": "Keaton Wagler"
-      },
-      {
-        "personId": "1641716",
-        "name": "Jarace Walker"
       },
       {
         "personId": "1642959",

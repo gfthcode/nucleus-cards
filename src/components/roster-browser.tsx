@@ -95,6 +95,9 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
                 <b>{displayPlayerName(p, locale)}</b>
                 <small>
                   {p.team} · {p.position}
+                  {!en && p.name !== p.displayNameZh && (
+                    <span lang="en"> · {p.name}</span>
+                  )}
                 </small>
               </Link>
               {p.cardId ? (

@@ -88,6 +88,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {t("common.dataMethodology")}
           </Link>
           <Link href="/settings">{t("shell.privacy")}</Link>
+          {catalogue && (
+            <a href="https://cardpricer.co" target="_blank" rel="noreferrer">
+              {en ? "Photo credits" : "部分卡图来源"} · CardPricer
+            </a>
+          )}
           <RepositoryLink placement="footer" />
         </footer>
       </div>

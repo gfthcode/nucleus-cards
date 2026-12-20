@@ -101,7 +101,7 @@ export default async function Home() {
         </div>
         <div className={styles.caption}>
           <span>
-            {en ? "Photo catalogue" : "实物卡目录"} ·{" "}
+            {en ? "Catalogue updated" : "卡图目录更新"} ·{" "}
             {photoCatalogSnapshot.fetchedAt.slice(0, 10)}
           </span>
           <Link href="/market#coverage">

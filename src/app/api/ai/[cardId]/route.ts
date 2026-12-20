@@ -24,7 +24,7 @@ export async function GET(
     return Response.json({ error: "卡片不存在" }, { status: 404 });
   const demoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
   let performance = null;
-  const courtMatchContext = getCourtMatchPlayerContext(player.name);
+  const courtMatchContext = getCourtMatchPlayerContext(player.name, player.id);
   if (!demoMode) {
     try {
       performance = await fetchPlayerRecentPerformance(player);

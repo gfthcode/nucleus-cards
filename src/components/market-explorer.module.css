@@ -156,10 +156,9 @@
 .controls,
 .advanced:not([hidden]) {
   display: grid;
-  grid-template-columns: minmax(180px, 2fr) minmax(95px, 0.8fr) minmax(
-      100px,
-      0.85fr
-    ) minmax(118px, 1.12fr) auto;
+  grid-template-columns:
+    minmax(180px, 2fr) minmax(95px, 0.8fr) minmax(100px, 0.85fr)
+    minmax(118px, 1.12fr) auto;
   align-items: end;
   gap: 10px;
 }
@@ -476,6 +475,20 @@
 .compareBody {
   max-height: calc(92dvh - 84px);
 }
+.compareBody .matchupLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px;
+  border-top: 1px solid var(--edge);
+  background: var(--tint);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--focus);
+  text-align: center;
+}
 .compareBody table {
   table-layout: fixed;
   min-width: 0;
@@ -519,10 +532,9 @@
     gap: 8px;
   }
   .controls {
-    grid-template-columns: minmax(178px, 1.6fr) minmax(93px, 0.8fr) minmax(
-        93px,
-        0.85fr
-      ) minmax(100px, 1fr) auto;
+    grid-template-columns:
+      minmax(178px, 1.6fr) minmax(93px, 0.8fr) minmax(93px, 0.85fr)
+      minmax(100px, 1fr) auto;
   }
   .tray > div button span {
     max-width: 8ch;

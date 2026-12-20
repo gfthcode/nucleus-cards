@@ -182,7 +182,9 @@ const Product = memo(function Product({
         }
         onClick={() => onChoose(row.id)}
       >
-        <Columns2 size={16} aria-hidden />
+        <svg width="16" height="16" aria-hidden>
+          <use href="#market-columns" />
+        </svg>
       </button>
       <button
         type="button"
@@ -192,7 +194,14 @@ const Product = memo(function Product({
         title={watchLabel}
         onClick={() => onStar(row.id)}
       >
-        <Star size={16} aria-hidden fill={starred ? "currentColor" : "none"} />
+        <svg
+          width="16"
+          height="16"
+          aria-hidden
+          fill={starred ? "currentColor" : "none"}
+        >
+          <use href="#market-star" />
+        </svg>
       </button>
     </div>
   );
@@ -214,7 +223,10 @@ const Product = memo(function Product({
       target="_blank"
       rel="noreferrer"
     >
-      {source.sourceName} <ExternalLink size={11} aria-hidden />
+      {source.sourceName}{" "}
+      <svg width="11" height="11" aria-hidden>
+        <use href="#market-out" />
+      </svg>
     </a>
   ) : (
     <span>{t("market.demoNotSale")}</span>
@@ -470,6 +482,19 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
       aria-busy={!stars.ready || !views.ready}
       aria-label={t("market.browserLabel")}
     >
+      {/* Define repeated catalogue icons only once, keeping every real card in the scrollable DOM. */}
+      <svg
+        aria-hidden="true"
+        width="0"
+        height="0"
+        style={{ position: "absolute" }}
+      >
+        <defs>
+          <Columns2 id="market-columns" size={16} />
+          <Star id="market-star" size={16} fill="inherit" />
+          <ExternalLink id="market-out" size={11} />
+        </defs>
+      </svg>
       <div className={styles.tabs}>
         <div
           className={styles.scopes}
@@ -600,6 +625,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         <label>
           <span>{en ? "Card year" : "发行年份"}</span>
           <select
+            disabled={!stars.ready}
             value={f.year}
             onChange={(e) => set({ year: e.target.value })}
           >
@@ -612,6 +638,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         <label>
           <span>{t("market.brand")}</span>
           <select
+            disabled={!stars.ready}
             value={f.brand}
             onChange={(e) => set({ brand: e.target.value })}
           >
@@ -624,6 +651,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         <label>
           <span>{en ? "Roster team" : "名单球队"}</span>
           <select
+            disabled={!stars.ready}
             value={f.team}
             onChange={(e) => set({ team: e.target.value })}
           >
@@ -638,6 +666,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         <button
           type="button"
           aria-expanded={advanced}
+          disabled={!stars.ready}
           aria-controls="market-advanced"
           onClick={() => setAdvanced(!advanced)}
         >
@@ -650,6 +679,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         <label>
           <span>{t("market.dataSource")}</span>
           <select
+            disabled={!stars.ready}
             value={f.source}
             onChange={(e) => set({ source: e.target.value })}
           >
@@ -662,6 +692,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         <label>
           <span>{en ? "Draft year" : "选秀年份"}</span>
           <select
+            disabled={!stars.ready}
             value={f.draftYear}
             onChange={(e) => set({ draftYear: e.target.value })}
           >
@@ -674,6 +705,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         <label>
           <span>{t("market.riskLevel")}</span>
           <select
+            disabled={!stars.ready}
             value={f.risk}
             onChange={(e) => set({ risk: e.target.value })}
           >
@@ -685,6 +717,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         </label>
         <button
           type="button"
+          disabled={!stars.ready}
           aria-pressed={f.onlySales}
           onClick={() => set({ onlySales: !f.onlySales })}
         >
@@ -692,6 +725,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         </button>
         <button
           type="button"
+          disabled={!stars.ready}
           aria-pressed={f.highLiquidity}
           onClick={() => set({ highLiquidity: !f.highLiquidity })}
         >
@@ -708,6 +742,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
             <button
               type="button"
               key={kind}
+              disabled={!stars.ready}
               aria-pressed={f.kind === kind}
               onClick={() => set({ kind: f.kind === kind ? "all" : kind })}
             >
@@ -716,6 +751,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
           ))}
         </div>
         <select
+          disabled={!stars.ready}
           aria-label={t("market.cohort")}
           value={f.cohort}
           onChange={(e) => set({ cohort: e.target.value })}
@@ -729,6 +765,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
           <option value="retired_legend">{t("market.retiredLegend")}</option>
         </select>
         <select
+          disabled={!stars.ready}
           aria-label={t("market.priceRange")}
           value={f.price}
           onChange={(e) => set({ price: e.target.value })}
@@ -745,7 +782,12 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
           </option>
         </select>
         {!!filtered.length && (!!active.length || onlyStars) && (
-          <button type="button" className={styles.reset} onClick={reset}>
+          <button
+            type="button"
+            className={styles.reset}
+            disabled={!stars.ready}
+            onClick={reset}
+          >
             {t("market.clearFilters")}
           </button>
         )}
@@ -766,6 +808,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         </div>
         <div className={styles.sort}>
           <select
+            disabled={!stars.ready}
             aria-label={en ? "Sort cards" : "卡片排序"}
             value={f.sort}
             onChange={(e) => set({ sort: e.target.value as Filters["sort"] })}
@@ -785,6 +828,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
               <button
                 type="button"
                 key={mode}
+                disabled={!stars.ready}
                 aria-pressed={view === mode}
                 onClick={() => writeState({ view: mode })}
                 aria-label={
@@ -836,7 +880,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
                     : "实物图不能证明成交、风险或流动性，可在演示样本中体验。"
                   : t("market.tryAgain")}
           </span>
-          <button type="button" onClick={reset}>
+          <button type="button" disabled={!stars.ready} onClick={reset}>
             {t("market.clearFilters")}
           </button>
         </div>

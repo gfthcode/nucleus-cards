@@ -37,3 +37,7 @@ Both are design references. No implementation, data, artwork or dependency was i
 | [ArthurFachel/pokevault · index.html](https://github.com/ArthurFachel/pokevault/blob/main/index.html) | Collection management (main) | Separate variant identity from locally saved collection preferences. Validate stored data before use. | Skip Pokémon-specific identity, art, storage schema and pricing assumptions. Maintenance has not been established. | 76/100 |
 
 The reviewed files or repositories identify the MIT license. All four are references only. Implementation uses local components, tests and the existing toolchain. No external skill scripts, data or artwork were imported from these projects. [Review cache](github-intelligence/github-search-cache.json) records Git blob IDs and the subjective evaluation dimensions.
+
+### CourtMatch season data
+
+Reviewed the [source manifest](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/manifest.json), tracking schema, matchup navigation and team mapping in the same owner's CourtMatch project. The importer validates the regular-season snapshot, drops zero-possession rows and aggregates individual player rates. Keep independent timestamps for PBPStats and NBA Stats via SportsDataverse. Load a selected player's summary on the server. The external matchup routes receive public player IDs and season only. [Coverage and replay instructions](authentic-card-photo-coverage.md) document fallbacks and limits.

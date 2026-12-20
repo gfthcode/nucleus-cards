@@ -48,8 +48,15 @@ export function CardVisual({
   const playerName = displayPlayerName(player, locale);
   const image = getDisplayPhoto(card);
   const [failedUrl, setFailedUrl] = useState<string | undefined>();
+  const [retriedUrl, setRetriedUrl] = useState<string>();
   const imageUrl = side === "back" ? image?.backUrl : image?.frontUrl;
+  const retrying = imageUrl === retriedUrl;
   function failPhoto() {
+    // Remount once on a transient CDN error. Preserve the exact reviewed URL.
+    if (imageUrl && image?.imageVerified && !card.demo && !retrying) {
+      setRetriedUrl(imageUrl);
+      return;
+    }
     setFailedUrl(imageUrl);
     onPhotoError?.();
   }
@@ -101,14 +108,16 @@ export function CardVisual({
       <div className={styles.imageWrap}>
         {hasPhoto && imageUrl ? (
           <img
-            key={imageUrl}
+            key={retrying ? "retry:" + imageUrl : imageUrl}
             ref={checkLoaded}
             src={imageUrl}
             alt={`${playerName} ${cardIdentity} · ${side === "front" ? t("market.front") : t("market.back")}`}
             width={image?.width || 500}
             height={image?.height || 700}
             loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
+            fetchPriority={
+              priority ? "high" : density === "compact" ? "low" : "auto"
+            }
             referrerPolicy="no-referrer"
             decoding="async"
             onError={failPhoto}

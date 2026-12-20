@@ -36,8 +36,8 @@ describe("deterministic AI", () => {
     const context = getCourtMatchPlayerContext("Shai Gilgeous-Alexander");
     expect(context).toMatchObject({
       name: "Shai Gilgeous-Alexander",
-      season: "2025-26",
-      status: "stale",
+      season: "2026-27",
+      status: "snapshot",
       source: "CourtMatch Analytics",
     });
     expect(context?.offensePointsPer100MatchupPossessions).toBeGreaterThan(0);
@@ -55,6 +55,8 @@ describe("deterministic AI", () => {
       context,
     );
     expect(analysis.courtMatchContext?.playerId).toBe(context?.playerId);
+    expect(analysis.courtMatchContext?.boxScore?.gamesPlayed).toBe(22);
+    expect(analysis.evidence.some(e=>e.source.includes("PBPStats") && e.updatedAt.startsWith("2026-12-08"))).toBe(true);
     expect(analysis.evidence.some((item) => item.source.includes("CourtMatch Analytics"))).toBe(true);
   });
 });

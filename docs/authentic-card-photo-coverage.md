@@ -6,7 +6,11 @@
 | --- | --- | --- |
 | [NBA 公开球员目录](https://www.nba.com/players) | 30 队，594 条球员记录，未区分合同类型 | 2026-09-24 |
 | 实物卡图 | 441 名球员各一张正面图，其中 7 张另有背图链接 | 2026-12-20 |
-| [CourtMatch](https://gfthcode.github.io/courtmatch-analytics/) | 2025–26 赛季球场表现，数据集含 500 名球员，按身份匹配 | 2026-09-22 |
+| [CourtMatch 对位](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/manifest.json) | 2026–27 常规赛，NBA Stats 经 SportsDataverse 汇总，499 名球员 | 2026-12-18 |
+| [CourtMatch 场均](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/player-stats.json) | 2026–27 常规赛，PBPStats，491 名球员 | 2026-12-08 |
+| [CourtMatch 历史档案](https://gfthcode.github.io/courtmatch-analytics/) | 2025–26 赛季对位，500 名球员 | 2026-09-22 |
+
+441 名有图球员中，389 名匹配本赛季对位，其中 387 名另有本赛季场均。29 名仅有历史对位，23 名暂无明确匹配。按球员 ID 和姓名共同核对，历史记录单独标注，不跨赛季拼接。每百回合按总得分和对位总回合计算，共使用 61,501 条有效记录，排除 851 条零回合记录。赛场表现不参与成交价计算。
 
 目录中另有 153 名球员暂无匹配卡图，可在球队名录或覆盖接口查看。不要把目录总数解读成当日正式合同人数。21 张演示卡保留其原有详情地址，单独筛选，排除在以上实物统计之外。
 
@@ -32,7 +36,7 @@
 1. 核对公开来源的展示条件，在清单中保留原始链接。人工比对球员、年份、系列、卡号、平行和评级。不得用球员头像、合成卡面或相似球员填补缺口。
 2. 只把审核过的记录放进独立的候选 JSON，格式参考 `src/data/public-card-photos.json` 和 `tests/unit/photo-intake.test.ts`。用下列命令试运行。它会读取允许的公开图片，检查冲突与解码，遇来源限制时停止该来源。
 3. 审核拒绝清单后可增加 `--output <新文件>` 生成待复核清单。已有代表卡不会被替换。检查差异后再纳入仓库，保持来源时间，单独记录复验日期。
-4. 更新球场背景时，使用 `node scripts/import-courtmatch-player-context.mjs <CourtMatch公开数据目录> <新文件>`，检查赛季和数据时间。
+4. 取同一 CourtMatch 提交的 `data/` 目录，运行 `node scripts/import-courtmatch-season.mjs <data目录> <新文件.json> <完整提交SHA> 2026-27`。复核文件摘要、来源日期、匹配数和球员样本后再更新 `src/data/courtmatch-season.json`。脚本拒绝覆盖已有文件。历史快照单独保留。
 5. 按 [行情验收流程](../skills/collector-market-validation/SKILL.md) 复测。新增来源需审查链接策略、访问条件及确切的身份匹配。
 
 ```sh

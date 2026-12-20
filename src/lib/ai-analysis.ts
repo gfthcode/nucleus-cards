@@ -56,7 +56,17 @@ export const aiAnalysisSchema = z.object({
     source: z.string(),
     sourceUrl: z.string().url(),
     datasetUrl: z.string().url(),
-    status: z.enum(["live", "recently-updated", "stale", "demo", "error", "unavailable"]),
+    status: z.enum(["snapshot", "stale"]),
+    boxScore: z.object({
+      source: z.string(),
+      teamAbbreviation: z.string(),
+      updatedAt: z.string(),
+      gamesPlayed: z.number().int().positive(),
+      pointsPerGame: z.number().nonnegative(),
+      reboundsPerGame: z.number().nonnegative(),
+      assistsPerGame: z.number().nonnegative(),
+      minutesPerGame: z.number().nonnegative(),
+    }).optional(),
     lastUpdated: z.string(),
     dataSource: z.string(),
     coverage: z.string(),
@@ -223,10 +233,17 @@ export class DeterministicDemoAI implements AIProvider {
           ? [
               {
                 label: `${courtMatchContext.season} 球员对位数据`,
-                source: `${courtMatchContext.source} · ${courtMatchContext.dataSource} · ${courtMatchContext.status}`,
+                source: `${courtMatchContext.source} · ${courtMatchContext.dataSource}`,
                 updatedAt: courtMatchContext.lastUpdated,
               },
             ]
+          : []),
+        ...(courtMatchContext?.boxScore
+          ? [{
+            label: courtMatchContext.season + " 常规赛场均数据",
+            source: courtMatchContext.source + " · " + courtMatchContext.boxScore.source,
+            updatedAt: courtMatchContext.boxScore.updatedAt,
+          }]
           : []),
         {
           label: card.demo ? "演示行情指标" : card.photoEvidence ? "实物卡图目录" : "站内行情指标",

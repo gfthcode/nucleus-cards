@@ -1,5 +1,7 @@
 "use client";
 
+import { useInteractive } from "@/components/use-interactive";
+
 import { useRef, useState } from "react";
 import { Expand, RefreshCcw, X } from "lucide-react";
 import { useI18n } from "@/i18n/client";
@@ -9,6 +11,7 @@ import styles from "./photo-detail.module.css";
 
 export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
   const { locale, t } = useI18n();
+  const interactive = useInteractive();
   const en = locale === "en";
   const [side, setSide] = useState<"front" | "back">("front");
   const [revision, retry] = useState(0);
@@ -34,6 +37,7 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
           <button
             type="button"
             key={s}
+            disabled={!interactive}
             aria-pressed={side === s}
             onClick={() => {
               if (s !== side) {
@@ -64,6 +68,7 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
       <button
         className={styles.open}
         type="button"
+        disabled={!interactive}
         aria-label={expand}
         onClick={() => {
           zoom(true);

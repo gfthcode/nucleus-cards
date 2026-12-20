@@ -17,6 +17,7 @@ export async function GET() {
   const { data, error } = await supabase
     .from("research_sessions")
     .select("id, card_id, player_id, title, created_at, updated_at")
+    .eq("user_id", user.id)
     .order("updated_at", { ascending: false })
     .limit(30);
   if (error)

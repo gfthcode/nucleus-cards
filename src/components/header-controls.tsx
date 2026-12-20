@@ -1,5 +1,7 @@
 "use client";
 
+import { useInteractive } from "@/components/use-interactive";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -18,6 +20,7 @@ function subscribeTheme(listener: () => void) {
 export function HeaderControls() {
   const { locale, t } = useI18n();
   const router = useRouter();
+  const interactive = useInteractive();
   const { currency, choose } = useCurrency();
   const light = useSyncExternalStore(subscribeTheme, readTheme, () => false);
   const menu = useRef<HTMLDivElement>(null);
@@ -63,8 +66,8 @@ export function HeaderControls() {
   const initial = identityLabel.trim().charAt(0).toUpperCase() || "C";
   return <div className="top-actions">
     <LanguageSwitcher />
-    {locale === "en" ? <span className="currency-button">USD</span> : <button type="button" className="currency-button" aria-label="切换人民币/港币" onClick={() => choose(currency === "CNY" ? "HKD" : "CNY")}>{currency}</button>}
-    <button className="theme-button" aria-label={light ? (locale === "en" ? "Use dark theme" : "切换深色主题") : (locale === "en" ? "Use light theme" : "切换浅色主题")} onClick={toggleTheme}>{light ? <Moon size={16} aria-hidden /> : <Sun size={16} aria-hidden />}</button>
+    {locale === "en" ? <span className="currency-button">USD</span> : <button type="button" disabled={!interactive} className="currency-button" aria-label="切换人民币/港币" onClick={() => choose(currency === "CNY" ? "HKD" : "CNY")}>{currency}</button>}
+    <button disabled={!interactive} className="theme-button" aria-label={light ? (locale === "en" ? "Use dark theme" : "切换深色主题") : (locale === "en" ? "Use light theme" : "切换浅色主题")} onClick={toggleTheme}>{light ? <Moon size={16} aria-hidden /> : <Sun size={16} aria-hidden />}</button>
     {email && hasSupabaseConfig() ? <div className="profile-menu" ref={menu}>
       <button className="profile-button" aria-label={identityLabel} type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span className="profile-avatar" aria-hidden>{initial}</span><span>{identityLabel}</span></button>
       {menuOpen && <div className="profile-menu-popover">
@@ -75,7 +78,7 @@ export function HeaderControls() {
         <Link href="/alerts" onClick={() => setMenuOpen(false)}>{t("navigation.alerts")}</Link>
         <button type="button" onClick={() => void signOut()}>{t("auth.signOut")}</button>
       </div>}
-    </div> : <Link className="profile-button" aria-label={identityLabel} href="/login"><CircleUserRound size={17} aria-hidden /><span>{identityLabel}</span></Link>}
+    </div> : <Link className="profile-button" aria-label={identityLabel} href="/login" prefetch={false}><CircleUserRound size={17} aria-hidden /><span>{identityLabel}</span></Link>}
   </div>;
 }
 

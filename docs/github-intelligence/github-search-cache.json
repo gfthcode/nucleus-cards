@@ -125,5 +125,16 @@
       "decision": "reference only",
       "url": "https://github.com/ArthurFachel/pokevault/blob/main/index.html"
     }
-  ]
+  ],
+  "courtMatchSnapshot": {
+    "repo": "gfthcode/courtmatch-analytics",
+    "revision": "f7128f190f47c6cf4c39c5f0c75e43247795b238",
+    "season": "2026-27",
+    "blobs": {
+      "data/manifest.json": "78c376412cf1a0f51787e67d8e04333d4b1c2fd0",
+      "data/player-stats.json": "d73d4a29a4881c84a3a7377c7081b85957c9afa9",
+      "data/teams.json": "ccb589a5a2762b245df17fb6764a58f006599a74",
+      "data/tracking-2027-regular.json.gz": "dfda10532894d5ed242b60792528a668e710f279"
+    }
+  }
 }

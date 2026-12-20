@@ -3,6 +3,7 @@ import "server-only";
 import { gateway, isStepCount, Output, ToolLoopAgent, tool } from "ai";
 import { z } from "zod";
 import {
+  asksForHoldings,
   researchCard,
   researchResponseSchema,
   type CollectionContext,
@@ -50,7 +51,7 @@ function createResearchAgent(context: ResearchResponse) {
     // Current AI Gateway catalog, verified before implementation. Override only
     // with a gateway-compatible model identifier in server-side configuration.
     model: gateway(process.env.AI_RESEARCH_MODEL ?? "openai/gpt-5.4-mini"),
-    instructions: `你是 Nucleus Cards 的球星卡研究助理。你只能基于工具返回的站内证据解释结论，绝不能编造成交、来源、价格、评级、球员状态或预测概率。演示数据必须明确称为演示数据；挂牌不能当作成交；证据不足时必须明确说明。你只提供收藏研究信息，不提供买卖指令或投资建议。所有写入操作都不在本次会话中执行。请使用简体中文。`,
+    instructions: `你是 Nucleus Cards 的球星卡研究助理。你只能基于工具返回的站内证据解释结论，绝不能编造成交、来源、价格、评级、球员状态或预测概率。演示数据必须明确称为演示数据；挂牌不能当作成交；证据不足时必须明确说明。你只提供收藏研究信息，不提供买卖指令或投资建议。所有写入操作都不在本次会话中执行。按问题语言使用中文或英文。引用场均和对位时注明各自赛季、日期和样本，不根据球场表现推断卡价。`,
     tools: {
       card_identity: tool({
         description: "读取已核验的卡片身份；不能修改卡片。",
@@ -63,18 +64,9 @@ function createResearchAgent(context: ResearchResponse) {
         execute: async () => [evidenceByLabel["市场样本"], evidenceByLabel["供给与流动性"]],
       }),
       player_context: tool({
-        description: "读取球员资料上下文；不能将其解读为医疗或财务建议。",
+        description: "读取球员赛季对位和单独注明日期的场均数据。不得混用样本、赛季或据此推算卡价。",
         inputSchema: z.object({}),
-        execute: async () => evidenceByLabel["球员上下文"],
-      }),
-      collection_match: tool({
-        description: "读取当前登录用户的私有匹配数量；结果不可向其他用户披露。",
-        inputSchema: z.object({}),
-        execute: async () => ({
-          summary: context.answer.includes("匹配持有记录")
-            ? context.answer.match(/你的私有收藏记录中有[^。]+。/)?.[0]
-            : "当前私有收藏和持仓中没有匹配记录。",
-        }),
+        execute: async () => [evidenceByLabel["球员上下文"], evidenceByLabel["赛季场均"]].filter(Boolean),
       }),
     },
     output: Output.object({ schema: generatedResearchSchema }),
@@ -94,11 +86,13 @@ export async function researchWithLLM(
   history: ResearchHistoryMessage[] = [],
 ): Promise<ResearchResponse> {
   const baseline = staticResearch(cardId, question, collection);
-  if (!shouldUseGateway()) return baseline;
+  // A signed-in collector can resolve duplicates locally without relaying counts to the model.
+  if (asksForHoldings(question) || !shouldUseGateway()) return baseline;
 
   try {
     const agent = createResearchAgent(baseline);
     const historyContext = history
+      .filter(message => !asksForHoldings(message.content))
       .slice(-12)
       .map((message) => `${message.role === "user" ? "用户" : "助手"}：${message.content}`)
       .join("\n");
@@ -119,8 +113,8 @@ export async function researchWithLLM(
       modelVersion: process.env.AI_RESEARCH_MODEL ?? "openai/gpt-5.4-mini",
       tokenUsage: JSON.parse(JSON.stringify(result.totalUsage ?? {})),
     });
-  } catch (error) {
-    console.error("Research Agent generation failed", error);
+  } catch {
+    console.error("Research Agent generation failed");
     throw new ResearchProviderUnavailableError();
   }
 }

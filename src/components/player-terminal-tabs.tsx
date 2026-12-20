@@ -1,9 +1,12 @@
 "use client";
 
+import { useInteractive } from "@/components/use-interactive";
+
 import Link from "next/link";
 import { useState } from "react";
 import { Activity, HeartPulse, Layers3 } from "lucide-react";
 import { PriceChart } from "@/components/price-chart";
+import { SeasonLine } from "./season-line";
 import { CardVisual } from "@/components/card-visual";
 import { DisplayedAmount } from "@/components/currency-switcher";
 import { useI18n } from "@/i18n/client";
@@ -20,6 +23,7 @@ export function PlayerTerminalTabs({
   cards: Card[];
   context?: CourtMatchPlayerContext;
 }) {
+  const interactive = useInteractive();
   const en = useI18n().locale === "en";
   const [tab, setTab] = useState<"market" | "data" | "cards">(
     cards.length ? "cards" : "data",
@@ -48,6 +52,7 @@ export function PlayerTerminalTabs({
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
             type="button"
+            disabled={!interactive}
             aria-pressed={tab === id}
             onClick={() => setTab(id)}
             key={id}
@@ -126,10 +131,11 @@ export function PlayerTerminalTabs({
               <h3>
                 CourtMatch · {context.season} · {context.teamAbbreviation}
               </h3>
+              <SeasonLine context={context} en={en} />
               <p>
                 {en
-                  ? "Historical points per 100 matchup possessions, scored / allowed"
-                  : "历史对位，每 100 回合得分 / 失分"}{" "}
+                  ? "Points per 100 matchup possessions, scored / allowed"
+                  : "每 100 个对位回合得分 / 失分"}{" "}
                 ·{" "}
                 {context.offensePointsPer100MatchupPossessions?.toFixed(1) ??
                   "—"}{" "}

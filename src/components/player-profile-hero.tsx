@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { CardVisual } from "@/components/card-visual";
 import { PlayerCohortBadges } from "@/components/player-cohort-badges";
+import { rosterUpdatedAt } from "@/lib/demo-data";
 import { getLocale } from "@/i18n/server";
 import { displayPlayerName, displayTeamName } from "@/i18n/display-names";
 import type { Card, Player, Team } from "@/types/domain";
@@ -37,6 +38,12 @@ export async function PlayerProfileHero({
           <Link className={styles.team} href={"/teams/" + team.slug}>
             <MapPin size={14} aria-hidden />
             {displayTeamName(team, locale)}
+            {!player.demo && (
+              <small>
+                {" "}
+                · {en ? "Roster" : "名单"} {rosterUpdatedAt.slice(0, 10)}
+              </small>
+            )}
           </Link>
         )}
         <p>

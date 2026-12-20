@@ -15,7 +15,8 @@ Clean revision, expected source manifests and dates, approved public URLs and a 
 3. Inspect home, market, team directory, single-card viewer, research, login, example and portfolio on desktop and phone. Exercise keyboard focus, Escape, reduced motion, first interaction on a slow connection and switching languages.
 4. Try an alias, accented name and exact card number. Scroll past the first batch. Switch views, save filters, compare two and three cards, reopen a copied URL and check manual copy without clipboard permission. Confirm public links exclude private state, preview hosts and account arguments.
 5. Test image failure, source attribution and missing sale values. A missing value must not create a zero valuation or fictional profit. Check dates and separate CourtMatch performance from sale evidence.
-6. After an authorized release, correlate the merged SHA with CI, deployment and the public host. Check /api/cards/photo-coverage, the first public cards, an example and a shared comparison on the actual deployment.
+6. Verify the CourtMatch season, source dates, ID and name match, games and matchup denominators. Test an archived row and an unmatched player. Test a two-player external link, local preferences and blocked private reads. Do not load private holdings for a general research question. Check the first click with scripts delayed.
+7. After an authorized release, correlate the merged SHA with CI, deployment and the public host. Check /api/cards/photo-coverage, the first public cards, an example and a shared comparison on the actual deployment.
 
 ## Tools
 pnpm, Vitest, Playwright, read-only public endpoints, GitHub and configured deployment integrations.

@@ -2,6 +2,7 @@ import { shareMetadata } from "@/lib/public-links";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CardDetailHero } from "@/components/card-detail-hero";
+import { SeasonLine } from "@/components/season-line";
 import { PriceChart } from "@/components/price-chart";
 import { productConfig } from "@/config/product";
 import { DeterministicDemoAI } from "@/lib/ai-analysis";
@@ -59,7 +60,7 @@ export default async function CardPage({ params }: PageProps<"/cards/[id]">) {
     player,
     "7-30d",
     null,
-    getCourtMatchPlayerContext(player.name),
+    getCourtMatchPlayerContext(player.name, player.id),
   );
   const trustedSales = cardSales.filter(
     (sale) => sale.verified && !sale.isOutlier && !sale.isBundle,
@@ -256,8 +257,9 @@ export default async function CardPage({ params }: PageProps<"/cards/[id]">) {
                 <span>CourtMatch Analytics · {ai.courtMatchContext.season}</span>
                 <h3 id="courtmatch-context-title">球员对位表现背景</h3>
               </div>
-              <a href={ai.courtMatchContext.sourceUrl} target="_blank" rel="noopener noreferrer">查看引流站数据 ↗</a>
+              <a href={ai.courtMatchContext.sourceUrl} target="_blank" rel="noopener noreferrer">查看 CourtMatch 对位 ↗</a>
             </div>
+            <SeasonLine context={ai.courtMatchContext} en={false} />
             <div className="ai-courtmatch-metrics">
               <div>
                 <span>进攻 · 得分 / 100 次对位回合</span>
@@ -272,7 +274,7 @@ export default async function CardPage({ params }: PageProps<"/cards/[id]">) {
               <div>
                 <span>球队 · 数据更新时间</span>
                 <b>{ai.courtMatchContext.teamAbbreviation}</b>
-                <small>{ai.courtMatchContext.lastUpdated.slice(0, 10)} · {ai.courtMatchContext.status === "stale" ? "来源已标记为过期" : "来源状态 " + ai.courtMatchContext.status}</small>
+                <small>{ai.courtMatchContext.lastUpdated.slice(0, 10)} · {ai.courtMatchContext.status === "stale" ? "历史赛季存档" : "常规赛对位快照"}</small>
               </div>
             </div>
             <p>{ai.courtMatchContext.metricNote} 覆盖说明：{ai.courtMatchContext.coverage}</p>

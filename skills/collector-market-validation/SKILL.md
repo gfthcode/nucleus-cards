@@ -17,7 +17,8 @@ Clean revision, expected source manifests and dates, approved public URLs and a 
 5. Test image failure, source attribution and missing sale values. A missing value must not create a zero valuation or fictional profit. Check dates and separate CourtMatch performance from sale evidence.
 6. Verify the CourtMatch season, source dates, ID and name match, games and matchup denominators. Test an archived row and an unmatched player. Test a two-player external link, local preferences and blocked private reads. Do not load private holdings for a general research question. Check the first click with scripts delayed.
 7. Exercise /practice from a real card and the login page. Verify exact card ID, input validation, original currency, hidden values, cancellation, deletion, no writes and no retained entries after refresh. Keep private data out of analytics, public links and evidence files. Simulate a missing private collection, account switch, zero-row delete and failed read with isolated fixtures.
-8. After an authorized release, correlate the merged SHA with CI, deployment and the public host. Check /api/cards/photo-coverage, the first public cards, an example and a shared comparison on the actual deployment.
+8. Use synthetic fixtures to test export scope, signed-out and switched accounts, missing pages and excluded columns. Try a device backup in a fresh browser context. Confirm a bad file, stale preview or full filter list never replaces an existing list. No private account is needed for these checks.
+9. After an authorized release, correlate the merged SHA with CI, deployment and the public host. Check /api/cards/photo-coverage, the first public cards, an example and a shared comparison on the actual deployment.
 
 ## Tools
 pnpm, Vitest, Playwright, read-only public endpoints, GitHub and configured deployment integrations.

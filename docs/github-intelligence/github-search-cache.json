@@ -12,7 +12,8 @@
     "React stable comparison selection",
     "SKILL.md React Next.js performance",
     "SKILL.md accessibility keyboard and mobile",
-    "Supabase owner scoped workspace and React search"
+    "Supabase owner scoped workspace and React search",
+    "Private collection data portability and owner-scoped range queries"
   ],
   "scoreDimensions": {
     "taskFit": 25,
@@ -200,6 +201,31 @@
       "reviewed": "2026-12-21",
       "decision": "reference only",
       "url": "https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/src/SearchField.tsx"
+    },
+    {
+      "repo": "supabase/supabase-js",
+      "file": "packages/core/postgrest-js/src/PostgrestTransformBuilder.ts",
+      "ref": "f8c16e3f1596f55ae26f922122b83b307f1ff775",
+      "blob": "2643947cc0e5b0e4094c980722a5688253fd70f9",
+      "version": "source snapshot",
+      "category": "Owner-scoped JSON exports",
+      "pattern": "Read a sorted sequence of inclusive ranges. Verify identity, record count and safe columns before creating a download.",
+      "limits": "Use the existing client. Never export secrets, account identifiers, notes, private research or sessions.",
+      "scores": [
+        25,
+        19,
+        14,
+        15,
+        9,
+        5,
+        5,
+        5
+      ],
+      "total": 97,
+      "license": "MIT",
+      "reviewed": "2026-12-21",
+      "decision": "reference only",
+      "url": "https://github.com/supabase/supabase-js/blob/f8c16e3f1596f55ae26f922122b83b307f1ff775/packages/core/postgrest-js/src/PostgrestTransformBuilder.ts"
     }
   ],
   "courtMatchSnapshot": {

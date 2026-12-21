@@ -44,10 +44,9 @@ import {
 import { CardVisual } from "./card-visual";
 import { DisplayedAmount, useCurrency } from "./currency-switcher";
 import { MarketComparison, ShareView } from "./market-comparison";
+import { readStars, starsKey, viewsKey, viewLimit } from "@/lib/market-backup";
 import styles from "./market-explorer.module.css";
 
-const viewsKey = "nucleus-market-saved-views";
-const starsKey = "nucleus-market-stars-v1";
 const changed = "nucleus-page-anchor";
 function listen(callback: () => void) {
   window.addEventListener("popstate", callback);
@@ -106,17 +105,6 @@ function useLocalList<T>(key: string, decode: (raw: string | null) => T[]) {
     [key],
   );
   return { list, save, temporary, ready };
-}
-
-function readStars(raw: string | null): string[] {
-  try {
-    const value: unknown = JSON.parse(raw ?? "[]");
-    return Array.isArray(value)
-      ? [...new Set(value.filter((id) => typeof id === "string"))]
-      : [];
-  } catch {
-    return [];
-  }
 }
 
 const Product = memo(function Product({
@@ -544,7 +532,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
               [
                 { ...f, id: String(Date.now()), name: name.trim() },
                 ...views.list,
-              ].slice(0, 8),
+              ].slice(0, viewLimit),
             );
             setName("");
             setSaving(false);
@@ -563,7 +551,14 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
           <small>
             {en
               ? "Up to 8 filters on this device. Stars are private to this browser."
-              : "最多保留 8 组本机筛选，链接不含星标记录。"}
+              : "最多保留 8 组本机筛选，链接不含星标记录。"}{" "}
+            <Link
+              style={{ color: "var(--focus)" }}
+              prefetch={false}
+              href="/market/backup"
+            >
+              {en ? "Back up or restore" : "备份或恢复"} →
+            </Link>
           </small>
         </form>
       )}
@@ -851,7 +846,14 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
         <small>
           {en
             ? "Local stars stay in this browser. Shared links only include filters and compared cards."
-            : "本机星标仅保存在此浏览器。分享链接只包含公开筛选条件和对比卡片。"}
+            : "本机星标仅保存在此浏览器。分享链接只包含公开筛选条件和对比卡片。"}{" "}
+          <Link
+            style={{ color: "var(--focus)" }}
+            prefetch={false}
+            href="/market/backup"
+          >
+            {en ? "Back up or restore" : "备份或恢复"} →
+          </Link>
         </small>
       )}
       {f.scope !== "photos" && (

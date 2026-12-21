@@ -149,6 +149,7 @@ export const initialFilters = {
 export type Filters = typeof initialFilters;
 export type View = "gallery" | "table";
 export const comparisonLimit = 3;
+export const viewLimit = 8;
 export const maxQueryLength = 100;
 
 export function hasAuthenticPhoto(row: GalleryCard) {
@@ -464,7 +465,7 @@ export function readSavedViews(
           { ...cleanFilters(item), id: item.id, name: item.name.slice(0, 48) },
         ];
       })
-      .slice(0, 8);
+      .slice(0, viewLimit);
   } catch {
     return [];
   }

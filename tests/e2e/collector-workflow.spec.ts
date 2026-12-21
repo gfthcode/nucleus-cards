@@ -40,9 +40,40 @@ async function open(page: Page, path: string) {
       { timeout: 15000 },
     );
   } else {
-    await page.waitForLoadState("load");
+    await expect(page.locator(".top-actions button.theme-button")).toBeEnabled({
+      timeout: 15000,
+    });
   }
 }
+
+test("search stays interactive while remote photographs are pending", async ({
+  page,
+}) => {
+  let resume!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  let held = 0;
+  await page.route("https://**/*", async (route) => {
+    if (route.request().resourceType() !== "image") return route.continue();
+    held++;
+    await pending;
+    return route.abort();
+  });
+  try {
+    await open(page, "/market");
+    await expect.poll(() => held).toBeGreaterThan(0);
+    await page.getByRole("searchbox", { name: "在目录中搜索" }).fill("SGA #184");
+    const rows = page.getByTestId("market-gallery").locator("article");
+    await expect(rows).toHaveCount(1);
+    await expect(
+      rows.locator('a[href="/cards/photo-2026081816C227516"]').first(),
+    ).toBeVisible();
+  } finally {
+    resume();
+    await page.unrouteAll({ behavior: "wait" });
+  }
+});
 
 test("offers six bilingual featured cards with manual and keyboard controls", async ({
   page,

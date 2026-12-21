@@ -31,3 +31,5 @@ No third-party skill was newly installed. Reading the upstream files requires no
 ## 2026-12-21 — Collector account
 
 Reviewed the installed Supabase skill (0.1.2), the corresponding [GitHub RLS reference](https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/references/security-rls-basics.md) and the existing accessibility and React references. Check account changes, explicit ownership filters, duplicate clicks, hidden amounts, bilingual form labels and keyboard cancellation. The public practice page must not read or write account records. Use the existing toolchain only.
+
+For data portability, reuse the account isolation and accessibility skills above. Verify an owner mismatch, excluded fields, range boundaries, partial failures and the local-only backup preview in the project validation skill.

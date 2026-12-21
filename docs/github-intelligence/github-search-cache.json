@@ -13,7 +13,8 @@
     "SKILL.md React Next.js performance",
     "SKILL.md accessibility keyboard and mobile",
     "Supabase owner scoped workspace and React search",
-    "Private collection data portability and owner-scoped range queries"
+    "Private collection data portability and owner-scoped range queries",
+    "Mobile fixed navigation and late host badges"
   ],
   "scoreDimensions": {
     "taskFit": 25,
@@ -59,7 +60,7 @@
       "blob": "22a244430f890fe44cbd7a50590d5cbf8528c77b",
       "version": "2.0",
       "category": "Accessibility",
-      "pattern": "Use native dialogs, Escape, visible focus, reduced motion and accessible status messages.",
+      "pattern": "Use native dialogs, Escape, visible focus, reduced motion and accessible status messages. Hit-test navigation after fixed host controls load.",
       "limits": "Checklist review cannot certify conformance. Exercise with keyboard and mobile layouts.",
       "scores": [
         24,

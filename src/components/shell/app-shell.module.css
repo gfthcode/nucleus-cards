@@ -46,6 +46,12 @@
     sans-serif;
   font-variant-numeric: tabular-nums;
 }
+/* The public mirror can append a fixed 202 × 64 frame after hydration.
+   Adapt the app only while that frame is present. */
+:global(body:has(> iframe#nl-badge-frame)) .frame {
+  --host-footer: 64px;
+  --host-width: 208px;
+}
 :global(html[data-theme="light"]) .frame {
   --ink: #112338;
   --copy: #425572;
@@ -178,6 +184,7 @@
 .canvas {
   margin-left: var(--rail);
   min-height: 100dvh;
+  padding-bottom: var(--host-footer, 0px);
 }
 .topbar {
   position: sticky;
@@ -426,6 +433,7 @@
   .frame {
     --rail: 0px;
     --bar: 62px;
+    --nav-inset: max(env(safe-area-inset-bottom), var(--host-footer, 0px));
   }
   .sidebar {
     display: none;
@@ -435,7 +443,7 @@
     font-size: 13px;
   }
   .canvas {
-    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+    padding-bottom: calc(62px + var(--nav-inset));
   }
   .mobileNavigation {
     display: grid;
@@ -445,7 +453,7 @@
     z-index: 40;
     background: var(--panel-base);
     border-top: 1px solid var(--edge);
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: var(--nav-inset);
   }
   .mobileNavigation .navItem,
   .mobileNavigation button {
@@ -471,6 +479,14 @@
   }
   .footer p {
     flex-basis: 100%;
+  }
+}
+@media (560px <= width <= 960px) {
+  .frame {
+    --nav-inset: env(safe-area-inset-bottom);
+  }
+  .mobileNavigation {
+    padding-right: var(--host-width, 0px);
   }
 }
 @media (max-width: 760px) {

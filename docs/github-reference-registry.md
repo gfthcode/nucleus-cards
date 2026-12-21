@@ -52,6 +52,10 @@ Reviewed the [source manifest](https://github.com/gfthcode/courtmatch-analytics/
 
 The [review cache](github-intelligence/github-search-cache.json) records file hashes, license and scoring. The existing clients, database tables and form elements cover the feature. Use [Supabase Auth state changes](https://supabase.com/docs/reference/javascript/auth-onauthstatechange) to clear private views on sign-out. Validate the actual identity with [getUser](https://supabase.com/docs/reference/javascript/auth-getuser), scope mutations to the owner and [verify the returned row](https://supabase.com/docs/reference/javascript/delete). Keep example entries in memory and test the data layer with separate synthetic accounts.
 
+### Fixed controls on the public mirror
+
+Rechecked the accessibility reference above (93/100) for target size and unobscured keyboard focus alongside the [Netlify badge documentation](https://docs.netlify.com/manage/projects/powered-by-netlify-badge/). A delayed 202 × 64 px frame intercepted the navigation on the public mirror. Reserve room for it in app layout while present and keep the host control untouched. Test with and without the frame. No dependency or plan change.
+
 ### Local backups and private exports
 
 Reviewed [PostgrestTransformBuilder](https://github.com/supabase/supabase-js/blob/f8c16e3f1596f55ae26f922122b83b307f1ff775/packages/core/postgrest-js/src/PostgrestTransformBuilder.ts), the MIT license and [Supabase range documentation](https://supabase.com/docs/reference/javascript/range) with the existing RLS and React form references. Score 97/100. Use the installed client to read owner-filtered rows in stable, inclusive ranges. Enforce a field allowlist and reject incomplete results. See [attachment headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition). Local market backups never go through the account API. No copied code, extra package or paid service.

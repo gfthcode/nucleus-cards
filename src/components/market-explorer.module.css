@@ -414,7 +414,7 @@
 .tray {
   position: fixed;
   z-index: 35;
-  bottom: 18px;
+  bottom: max(18px, var(--host-footer, 0px));
   left: calc((100% + var(--rail)) / 2);
   transform: translateX(-50%);
   width: max-content;
@@ -545,7 +545,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .tray {
-    bottom: calc(72px + env(safe-area-inset-bottom));
+    bottom: calc(72px + var(--nav-inset, env(safe-area-inset-bottom)));
   }
 }
 @media (max-width: 760px) {

@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
@@ -21,6 +15,7 @@ import {
 } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { useI18n } from "@/i18n/client";
+import { useInteractive } from "./use-interactive";
 import { useCurrency } from "./currency-switcher";
 import type { Currency } from "@/config/product";
 import { matchesCardQuery } from "@/lib/market-browser";
@@ -48,7 +43,7 @@ type Props = {
   | { practice: true; accountId?: never }
   | { practice?: false; accountId: string }
 );
-const noopSubscribe = () => () => {};
+
 const notices: Record<WorkspaceFailure, [string, string]> = {
   signedOut: [
     "账号状态已变化。请重新登录后再查看。",
@@ -160,11 +155,7 @@ function Editor({
   onRetry,
 }: Props & { client: SupabaseClient | null; onRetry: () => void }) {
   const en = useI18n().locale === "en";
-  const ready = useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false,
-  );
+  const ready = useInteractive();
   const { currency } = useCurrency();
   const physical = mode === "portfolio" || mode === "collection";
   const [entries, setEntries] = useState<Entry[]>([]);

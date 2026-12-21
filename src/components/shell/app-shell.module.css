@@ -646,3 +646,11 @@
     height: 18px;
   }
 }
+
+.topbar :global(.profile-menu-popover) p[role="alert"] {
+  font-size: 13px;
+  color: var(--ink);
+  margin: 0;
+  padding: 8px 12px;
+  line-height: 1.6;
+}

@@ -33,6 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </>
     );
   const personal =
+    pathname === "/market/backup" ||
     /^\/(?:login|auth|practice|portfolio|watchlist|alerts|settings|collections)(?:\/|$)/.test(
       pathname,
     );

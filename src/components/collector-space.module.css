@@ -190,7 +190,9 @@
 .search svg {
   flex: none;
 }
-.panel button:not(.submit),
+.search button,
+.reveal,
+.remove,
 .notice button {
   background: none;
   font: inherit;
@@ -442,4 +444,9 @@
   .panel h2 {
     font-size: 17px;
   }
+}
+
+.page :is(input, select, button, a) {
+  scroll-margin-block: calc(var(--bar) + 14px)
+    calc(82px + env(safe-area-inset-bottom));
 }

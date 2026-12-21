@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 test("homepage card photos stay inside their full portrait frames", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("button", { name: "下一张卡" })).toBeEnabled();
   const cards = page.locator('[data-card-photo="true"]');
   await expect(cards.first()).toBeVisible();
   const measurements = await cards.evaluateAll((elements) => elements.map((card) => {
@@ -26,13 +27,14 @@ test("homepage card photos stay inside their full portrait frames", async ({ pag
 });
 
 test("a failed card photo becomes an explicit unavailable state", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("button", { name: "下一张卡" })).toBeEnabled();
   const card = page.locator('[data-card-photo="true"]').first();
   await expect(card).toBeVisible();
   const id = await card.getAttribute("data-card-id");
   const photoUrl = await card.locator("img").evaluate((img: HTMLImageElement) => img.src);
   await page.route(photoUrl, (route) => route.abort());
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   const failedCard = page.locator(`[data-card-id="${id}"]`).first();
   await failedCard.scrollIntoViewIfNeeded();
   await expect(failedCard).toHaveAttribute("data-card-photo", "false");

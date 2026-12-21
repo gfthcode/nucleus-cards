@@ -37,7 +37,16 @@ export async function getAuthenticatedUser() {
 }
 
 export function safeReturnTo(value: string | null | undefined, fallback = "/portfolio") {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : fallback;
+  if (!value?.startsWith("/") || value.startsWith("//") || value.includes("\\") || /[\p{Cc}]/u.test(value)) return fallback;
+  const base="https://app.invalid";
+  try {
+    const url=new URL(value,base);
+    const path=decodeURIComponent(url.pathname);
+    if(url.origin!==base || path.startsWith("//") || path.includes("\\") || /[\p{Cc}]/u.test(path) || /^\/(?:auth|login|admin)(?:\/|$)/i.test(path))return fallback;
+    return url.pathname+url.search+url.hash;
+  }catch{
+    return fallback;
+  }
 }
 
 export type AccountPreferences = { locale: Locale; currency: "CNY" | "HKD" | "USD"; theme: "dark" | "light"; grid_view: "grid" | "list"; default_market_view: "grid" | "table"; notifications_enabled: boolean; };

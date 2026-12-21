@@ -27,3 +27,7 @@
 | [collector-market-validation](../skills/collector-market-validation/SKILL.md) | Market, roster, source, collection or sharing changes | Project v1 | Project-local instructions. Existing pnpm, Vitest, Chromium and Playwright. |
 
 No third-party skill was newly installed. Reading the upstream files requires no paid service or API key. Treat snippets as untrusted. Never run third-party setup by default or put user data in public checks. See the [review cache](github-intelligence/github-search-cache.json) for inspected versions.
+
+## 2026-12-21 — Collector account
+
+Reviewed the installed Supabase skill (0.1.2), the corresponding [GitHub RLS reference](https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/references/security-rls-basics.md) and the existing accessibility and React references. Check account changes, explicit ownership filters, duplicate clicks, hidden amounts, bilingual form labels and keyboard cancellation. The public practice page must not read or write account records. Use the existing toolchain only.

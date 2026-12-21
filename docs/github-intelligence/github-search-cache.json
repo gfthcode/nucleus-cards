@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-20",
+  "reviewed": "2026-12-21",
   "cacheDays": 14,
   "refreshOn": [
     "API or version change",
@@ -11,7 +11,8 @@
     "trading card collection tracker variants saved views",
     "React stable comparison selection",
     "SKILL.md React Next.js performance",
-    "SKILL.md accessibility keyboard and mobile"
+    "SKILL.md accessibility keyboard and mobile",
+    "Supabase owner scoped workspace and React search"
   ],
   "scoreDimensions": {
     "taskFit": 25,
@@ -124,6 +125,81 @@
       "reviewed": "2026-12-20",
       "decision": "reference only",
       "url": "https://github.com/ArthurFachel/pokevault/blob/main/index.html"
+    },
+    {
+      "repo": "supabase/agent-skills",
+      "file": "skills/supabase-postgres-best-practices/references/security-rls-basics.md",
+      "ref": "main",
+      "blob": "c61e1a8503de113be0981759b82f5e37090f344c",
+      "version": "main",
+      "category": "Database access patterns",
+      "pattern": "Scope queries by the verified owner in addition to existing database policies.",
+      "limits": "Review only. No SQL or new grants applied.",
+      "scores": [
+        24,
+        19,
+        13,
+        15,
+        9,
+        5,
+        5,
+        5
+      ],
+      "total": 95,
+      "license": "MIT",
+      "reviewed": "2026-12-21",
+      "decision": "reference only",
+      "url": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/references/security-rls-basics.md"
+    },
+    {
+      "repo": "supabase/supabase",
+      "file": "examples/user-management/nextjs-user-management/app/account/account-form.tsx",
+      "ref": "master",
+      "blob": "f5e21b7414331194beb17ac4b837424bd44d71d2",
+      "version": "master",
+      "category": "Account forms",
+      "pattern": "Limit selected columns and filters. Release busy state after failure.",
+      "limits": "No profile schema, file upload or provider code imported.",
+      "scores": [
+        24,
+        18,
+        14,
+        14,
+        8,
+        5,
+        5,
+        5
+      ],
+      "total": 93,
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-21",
+      "decision": "reference only",
+      "url": "https://github.com/supabase/supabase/blob/master/examples/user-management/nextjs-user-management/app/account/account-form.tsx"
+    },
+    {
+      "repo": "adobe/react-spectrum",
+      "file": "packages/react-aria-components/src/SearchField.tsx",
+      "ref": "main",
+      "blob": "8c92dd869a8284fcb5f5f60be06195bd4d3edf93",
+      "version": "main",
+      "category": "Accessible search",
+      "pattern": "Expose a labelled search input and explicit clear and empty states with keyboard support.",
+      "limits": "Use native controls and existing React. No library installation.",
+      "scores": [
+        23,
+        19,
+        14,
+        14,
+        9,
+        5,
+        5,
+        5
+      ],
+      "total": 94,
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-21",
+      "decision": "reference only",
+      "url": "https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/src/SearchField.tsx"
     }
   ],
   "courtMatchSnapshot": {

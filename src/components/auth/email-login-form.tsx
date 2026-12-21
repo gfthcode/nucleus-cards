@@ -118,6 +118,8 @@ export function EmailLoginForm({ returnTo }: { returnTo: string }) {
       storeCooldown(email, Date.now() + AUTH_COOLDOWN_SECONDS * 1000);
       setStep("sent");
       setSeconds(AUTH_COOLDOWN_SECONDS);
+    } catch {
+      setError(t("auth.errorNetwork"));
     } finally {
       requestInFlight.current = false;
       setPending(false);

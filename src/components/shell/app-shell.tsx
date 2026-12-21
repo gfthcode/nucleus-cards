@@ -32,6 +32,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </>
     );
+  const personal =
+    /^\/(?:login|auth|practice|portfolio|watchlist|alerts|settings|collections)(?:\/|$)/.test(
+      pathname,
+    );
   const catalogue =
     pathname === "/" ||
     pathname === "/market" ||
@@ -42,12 +46,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pathname === "/analysis";
   return (
     <div className={styles.frame}>
-      <Analytics />
+      {!personal && <Analytics />}
       <a className={styles.skipLink} href="#main-content">
         {t("shell.skipToContent")}
       </a>
       <aside className={styles.sidebar}>
-        <Link prefetch={false} className={styles.brand} href="/" aria-label={productConfig.name}>
+        <Link
+          prefetch={false}
+          className={styles.brand}
+          href="/"
+          aria-label={productConfig.name}
+        >
           <Image src="/icon.svg" alt="" width={36} height={36} unoptimized />
           <span>
             <b>NUCLEUS</b>
@@ -74,7 +83,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <RepositoryLink placement="header" />
           <HeaderControls />
         </header>
-        {!catalogue && <DataTrustBar />}
+        {!catalogue && (!personal || pathname === "/collections/demo") && (
+          <DataTrustBar />
+        )}
         <div id="main-content" tabIndex={-1} className={styles.content}>
           {children}
         </div>
@@ -88,7 +99,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <BookOpen size={14} aria-hidden />
             {t("common.dataMethodology")}
           </Link>
-          <Link href="/settings" prefetch={false}>{t("shell.privacy")}</Link>
+          <Link href="/settings" prefetch={false}>
+            {t("shell.privacy")}
+          </Link>
           {catalogue && (
             <a href="https://cardpricer.co" target="_blank" rel="noreferrer">
               {en ? "Photo credits" : "部分卡图来源"} · CardPricer

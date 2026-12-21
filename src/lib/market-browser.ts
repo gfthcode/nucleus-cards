@@ -270,12 +270,8 @@ export function indexMarketRow(row: MarketRow) {
 }
 type IndexedRow = ReturnType<typeof indexMarketRow>;
 
-export function browseCards(
-  index: IndexedRow[],
-  f: Filters,
-  stars?: ReadonlySet<string>,
-) {
-  const terms = f.query
+export function matchesCardQuery(query: string) {
+  const terms = query
     .normalize("NFKC")
     .trim()
     .split(/\s+/)
@@ -284,6 +280,21 @@ export function browseCards(
       exact: part.startsWith("#"),
       term: normalizeSearch(part),
     }));
+
+  return ({ text, number }: Pick<IndexedRow, "text" | "number">) =>
+    terms.every(({ exact, term }) =>
+      exact
+        ? number === term.replaceAll(" ", "")
+        : text.includes(term) || number === term.replaceAll(" ", ""),
+    );
+}
+
+export function browseCards(
+  index: IndexedRow[],
+  f: Filters,
+  stars?: ReadonlySet<string>,
+) {
+  const matchesQuery = matchesCardQuery(f.query);
   const matches = index.filter(({ row, text, number, sale, photo }) => {
     if (stars && !stars.has(row.id)) return false;
     if ((f.scope === "photos" && !photo) || (f.scope === "demo" && !row.demo))
@@ -311,11 +322,7 @@ export function browseCards(
         (f.price === "over5k" && sale <= 5000))
     )
       return false;
-    return terms.every(({ exact, term }) =>
-      exact
-        ? number === term.replaceAll(" ", "")
-        : text.includes(term) || number === term.replaceAll(" ", ""),
-    );
+    return matchesQuery({ text, number });
   });
   return matches
     .sort((a, b) => {

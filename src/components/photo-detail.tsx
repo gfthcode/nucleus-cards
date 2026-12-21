@@ -164,6 +164,14 @@ export async function PhotoDetail({
             {en ? "Pick another card to compare" : "带上这张卡去对比"}{" "}
             <ArrowRight size={15} />
           </Link>
+          <Link
+            className={styles.compare}
+            prefetch={false}
+            href={"/practice?card=" + encodeURIComponent(card.id)}
+          >
+            {en ? "Try a portfolio entry" : "用这张卡试记一笔"}{" "}
+            <ArrowRight size={15} aria-hidden />
+          </Link>
           {matchup && (
             <a
               className={styles.compare}

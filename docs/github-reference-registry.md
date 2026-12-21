@@ -41,3 +41,13 @@ The reviewed files or repositories identify the MIT license. All four are refere
 ### CourtMatch season data
 
 Reviewed the [source manifest](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/manifest.json), tracking schema, matchup navigation and team mapping in the same owner's CourtMatch project. The importer validates the regular-season snapshot, drops zero-possession rows and aggregates individual player rates. Keep independent timestamps for PBPStats and NBA Stats via SportsDataverse. Load a selected player's summary on the server. The external matchup routes receive public player IDs and season only. [Coverage and replay instructions](authentic-card-photo-coverage.md) document fallbacks and limits.
+
+## 2026-12-21 — Private collection and public practice
+
+| GitHub file | Scope | Applied locally | Boundary | Review |
+| --- | --- | --- | --- | --- |
+| [supabase/agent-skills · security-rls-basics.md](https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/references/security-rls-basics.md) | Database access patterns | Scope queries by the verified owner in addition to existing database policies. | Review only. No SQL or new grants applied. | 95/100 |
+| [supabase/supabase · account-form.tsx](https://github.com/supabase/supabase/blob/master/examples/user-management/nextjs-user-management/app/account/account-form.tsx) | Account forms | Limit selected columns and filters. Release busy state after failure. | No profile schema, file upload or provider code imported. | 93/100 |
+| [adobe/react-spectrum · SearchField.tsx](https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/src/SearchField.tsx) | Accessible search | Expose a labelled search input and explicit clear and empty states with keyboard support. | Use native controls and existing React. No library installation. | 94/100 |
+
+The [review cache](github-intelligence/github-search-cache.json) records file hashes, license and scoring. The existing clients, database tables and form elements cover the feature. Use [Supabase Auth state changes](https://supabase.com/docs/reference/javascript/auth-onauthstatechange) to clear private views on sign-out. Validate the actual identity with [getUser](https://supabase.com/docs/reference/javascript/auth-getuser), scope mutations to the owner and [verify the returned row](https://supabase.com/docs/reference/javascript/delete). Keep example entries in memory and test the data layer with separate synthetic accounts.

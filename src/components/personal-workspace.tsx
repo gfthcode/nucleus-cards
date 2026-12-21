@@ -1,104 +1,699 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  Eye,
+  EyeOff,
+  Plus,
+  Search,
+  Trash2,
+  X,
+  ArrowUpRight,
+  Layers,
+} from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
-import { cards, publicPhotoCards, getPlayer } from "@/lib/demo-data";
+import { useI18n } from "@/i18n/client";
+import { useCurrency } from "./currency-switcher";
+import type { Currency } from "@/config/product";
+import { matchesCardQuery } from "@/lib/market-browser";
+import {
+  getPayload,
+  loadWorkspace,
+  removeEntry,
+  saveEntry,
+  WorkspaceError,
+  formatAmount,
+  priceRule,
+  workspacePaths,
+  type WorkspaceFailure,
+  type WorkspaceMode,
+  type CardOption,
+  type Entry,
+} from "@/lib/collector-workspace";
+import styles from "./collector-space.module.css";
 
-type WorkspaceMode = "portfolio" | "collection" | "watchlist" | "alerts";
-type Row = Record<string, unknown>;
+type Props = {
+  mode: WorkspaceMode;
+  options: CardOption[];
+  initialCardId?: string;
+} & (
+  | { practice: true; accountId?: never }
+  | { practice?: false; accountId: string }
+);
+const noopSubscribe = () => () => {};
+const notices: Record<WorkspaceFailure, [string, string]> = {
+  signedOut: [
+    "账号状态已变化。请重新登录后再查看。",
+    "Your session changed. Please sign in again.",
+  ],
+  load: [
+    "暂时无法读取记录，请重试。",
+    "Could not load your records. Please retry.",
+  ],
+  invalid: [
+    "请选好卡片，检查数量和金额。金额最多保留两位小数，提醒价格须大于零。",
+    "Check the card, quantity and amount. Use up to two decimal places and a positive alert threshold.",
+  ],
+  write: [
+    "无法确认保存结果。请重新加载记录后再试。",
+    "Save could not be confirmed. Reload your records before retrying.",
+  ],
+  duplicate: ["记录已存在，未重复添加。", "That entry already exists."],
+  delete: [
+    "无法确认是否删除。请重新加载记录。",
+    "Deletion could not be confirmed. Please reload your records.",
+  ],
+};
 
-const cardOptions = [...publicPhotoCards,...cards].map((card) => ({
-  id: card.id,
-  label: `${getPlayer(card.playerId)?.name ?? "未知球员"} · ${card.releaseYear} ${card.productLine} #${card.cardNumber.replace(/^#+/,"")}${card.demo?" · 演示":""}`,
-}));
-
-const copy = {
-  portfolio: { kicker: "PRIVATE PORTFOLIO", title: "我的真实持仓", empty: "还没有同步的持仓。添加第一张卡，数据会只对你的账号可见。" },
-  collection: { kicker: "PRIVATE COLLECTION", title: "我的收藏", empty: "你的个人收藏还是空的。收藏卡片后会显示在这里。" },
-  watchlist: { kicker: "PRIVATE WATCHLIST", title: "我的关注", empty: "还没有关注卡片。你可以在卡片详情页加入关注。" },
-  alerts: { kicker: "PRIVATE ALERTS", title: "我的价格提醒", empty: "还没有价格提醒。创建提醒后将只保存到你的账号。" },
-} as const;
-
-function cardLabel(cardId: string) {
-  return cardOptions.find((card) => card.id === cardId)?.label ?? cardId;
+function CardThumb({ card, en }: { card: CardOption; en: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (!card.photo || failed)
+    return (
+      <span className={styles.missing}>
+        {card.demo
+          ? en
+            ? "Demo"
+            : "演示"
+          : en
+            ? "Photo unavailable"
+            : "卡图暂不可用"}
+      </span>
+    );
+  // Keep the reviewed source and full aspect ratio. Never send the page URL to a photo host.
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      alt=""
+      src={card.photo}
+      width={88}
+      height={126}
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      ref={(image) => {
+        if (image?.complete && !image.naturalWidth) setFailed(true);
+      }}
+    />
+  );
 }
 
-export function PersonalWorkspace({ mode, initialCardId }: { mode: WorkspaceMode; initialCardId?:string }) {
-  const client = useMemo(() => createSupabaseBrowserClient(), []);
-  const [rows, setRows] = useState<Row[]>([]);
-  const [collectionId, setCollectionId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+export function PersonalWorkspace(props: Props) {
+  const { mode, practice, accountId } = props;
+  const en = useI18n().locale === "en";
+  const client = useMemo(
+    () => (practice ? null : createSupabaseBrowserClient()),
+    [practice],
+  );
+  const [expired, setExpired] = useState(false);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (!client || practice) return;
+    const { data } = client.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || session?.user.id !== accountId)
+        setExpired(true);
+    });
+    return () => data.subscription.unsubscribe();
+  }, [accountId, client, practice]);
+  if (!practice && (!client || expired))
+    return (
+      <div className={styles.notice} role="alert">
+        {notices.signedOut[en ? 1 : 0]}
+        <a
+          href={
+            "/login?returnTo=" +
+            encodeURIComponent(
+              workspacePaths[mode] +
+                (props.initialCardId
+                  ? "?card=" + encodeURIComponent(props.initialCardId)
+                  : ""),
+            )
+          }
+        >
+          {en ? "Sign in" : "重新登录"} →
+        </a>
+      </div>
+    );
+  return (
+    <Editor
+      key={retry}
+      {...props}
+      client={client}
+      onRetry={() => setRetry((i) => i + 1)}
+    />
+  );
+}
+
+function Editor({
+  mode,
+  initialCardId,
+  options,
+  client,
+  practice,
+  accountId,
+  onRetry,
+}: Props & { client: SupabaseClient | null; onRetry: () => void }) {
+  const en = useI18n().locale === "en";
+  const ready = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const { currency } = useCurrency();
+  const physical = mode === "portfolio" || mode === "collection";
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [folder, setFolder] = useState<string | null>(null);
+  const [loading, setLoading] = useState(!practice);
+  const [failure, setFailure] = useState<WorkspaceFailure>();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [form, setForm] = useState({ cardId: cardOptions.find(c=>c.id===initialCardId)?.id ?? cardOptions[0]?.id ?? "", quantity: "1", purchasePrice: "", targetPrice: "" });
+  const [status, setStatus] = useState("");
+  const lock = useRef(false);
+  const [show, setShow] = useState(false);
+  const [pending, setPending] = useState<Entry>();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const cancel = useRef<HTMLButtonElement>(null);
+  const find = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const index = useMemo(
+    () => new Map(options.map((opt) => [opt.id, opt])),
+    [options],
+  );
+  const results = useMemo(
+    () => (query.trim() ? options.filter(matchesCardQuery(query)) : options),
+    [options, query],
+  );
+  const [chosen, setChosen] = useState(initialCardId ?? "");
+  const picked =
+    results.find((c) => c.id === chosen) ??
+    (results.length === 1 ? results[0] : undefined);
+  const [qty, setQty] = useState("1");
+  const [amount, setAmount] = useState("");
+  const [unit, setUnit] = useState<Currency>();
+  const original = physical ? (unit ?? currency) : "CNY";
+  const duplicate =
+    mode === "watchlist" &&
+    entries.some((entry) => entry.card_id === picked?.id);
+  const interrupted = failure === "signedOut" || failure === "load";
+  const uncertain = failure === "write" || failure === "delete";
+  const blocked = !ready || loading || busy || uncertain || interrupted;
+  const submitLabel = practice
+    ? en
+      ? "Add trial entry"
+      : "添加试用记录"
+    : mode === "alerts"
+      ? en
+        ? "Save rule"
+        : "保存规则"
+      : en
+        ? "Add entry"
+        : "添加记录";
+  const labels = {
+    portfolio: en ? "Portfolio" : "持仓明细",
+    collection: en ? "Collection" : "收藏记录",
+    alerts: en ? "Rules" : "提醒规则",
+    watchlist: en ? "Watchlist" : "关注记录",
+  };
 
-  const load = useCallback(async () => {
-    if (!client) return;
-    setLoading(true);
-    setError("");
-    const table = mode === "portfolio" ? "portfolio_positions" : mode === "collection" ? "collection_items" : mode === "watchlist" ? "watchlist_items" : "price_alerts";
-    if (mode === "collection") {
-      const collection = await client.from("collections").select("id").order("created_at", { ascending: true }).limit(1).maybeSingle();
-      if (collection.error) setError(collection.error.message);
-      setCollectionId((collection.data as { id?: string } | null)?.id ?? null);
-      if (!collection.data?.id) { setRows([]); setLoading(false); return; }
-      const result = await client.from(table).select("*").eq("collection_id", collection.data.id).order("created_at", { ascending: false });
-      if (result.error) setError(result.error.message);
-      setRows((result.data as Row[] | null) ?? []);
-    } else {
-      const result = await client.from(table).select("*").order("created_at", { ascending: false });
-      if (result.error) setError(result.error.message);
-      setRows((result.data as Row[] | null) ?? []);
+  useEffect(() => {
+    if (practice || !client) return;
+    let active = true;
+    void loadWorkspace(client, accountId, mode)
+      .then((data) => {
+        if (active) {
+          setEntries(data.entries);
+          setFolder(data.collectionId);
+        }
+      })
+      .catch((error) => {
+        if (active)
+          setFailure(error instanceof WorkspaceError ? error.code : "load");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [accountId, mode, client, practice]);
+
+  function choose(id: string) {
+    setChosen(id);
+    setStatus("");
+    if (!uncertain && !interrupted) setFailure(undefined);
+  }
+  async function change(remove?: Entry) {
+    if (blocked || lock.current || (!remove && (!picked || duplicate))) return;
+    lock.current = true;
+    setBusy(true);
+    setFailure(undefined);
+    setStatus("");
+    try {
+      if (remove) {
+        if (!practice) {
+          if (!client) throw new WorkspaceError("signedOut");
+          await removeEntry(client, accountId, mode, remove.id);
+        }
+        setEntries((prev) => prev.filter((e) => e.id !== remove.id));
+        setStatus(en ? "Entry removed." : "已删除这条记录。");
+      } else {
+        const draft = {
+          cardId: picked?.id ?? "",
+          quantity: qty,
+          amount: amount.trim(),
+          currency: original,
+        };
+        let entry: Entry;
+        if (practice) {
+          entry = {
+            ...getPayload(mode, draft, options),
+            id: crypto.randomUUID(),
+          };
+        } else {
+          if (!client) throw new WorkspaceError("signedOut");
+          const res = await saveEntry(
+            client,
+            accountId,
+            mode,
+            draft,
+            options,
+            folder,
+          );
+          entry = res.entry;
+          setFolder(res.collectionId);
+        }
+        setEntries((prev) => [entry, ...prev]);
+        setQty("1");
+        setAmount("");
+        setChosen("");
+        setQuery("");
+        setStatus(
+          practice
+            ? en
+              ? "Added to this trial."
+              : "已添加到本次试用。"
+            : en
+              ? "Saved to your account."
+              : "已保存到当前账号。",
+        );
+      }
+    } catch (error) {
+      setFailure(
+        error instanceof WorkspaceError
+          ? error.code
+          : remove
+            ? "delete"
+            : "write",
+      );
+    } finally {
+      if (remove) {
+        dialog.current?.close();
+        setPending(undefined);
+      }
+      setBusy(false);
+      lock.current = false;
     }
-    setLoading(false);
-  }, [client, mode]);
-
-  // The effect synchronizes the external Supabase store into local React state.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { void load(); }, [load]);
-
-  async function addItem(event: React.FormEvent) {
-    event.preventDefault();
-    if (!client || (mode === "collection" && !collectionId)) return;
-    setBusy(true); setError("");
-    const payload = mode === "portfolio"
-      ? { card_id: form.cardId, quantity: Number(form.quantity), purchase_price: Number(form.purchasePrice), purchase_currency: "CNY" }
-      : mode === "collection"
-        ? { collection_id: collectionId, card_id: form.cardId, quantity: Number(form.quantity), purchase_price: form.purchasePrice ? Number(form.purchasePrice) : null, purchase_currency: "CNY" }
-        : mode === "watchlist"
-          ? { card_id: form.cardId, target_price: form.targetPrice ? Number(form.targetPrice) : null }
-          : { card_id: form.cardId, condition_type: "price_below", target_value: Number(form.targetPrice || 0), enabled: true };
-    const table = mode === "portfolio" ? "portfolio_positions" : mode === "collection" ? "collection_items" : mode === "watchlist" ? "watchlist_items" : "price_alerts";
-    const result = await client.from(table).insert(payload as never).select().single();
-    if (result.error) setError(result.error.message);
-    else { setRows((current) => [result.data as Row, ...current]); setForm((current) => ({ ...current, quantity: "1", purchasePrice: "", targetPrice: "" })); }
-    setBusy(false);
   }
 
-  async function removeItem(id: string) {
-    if (!client) return;
-    setBusy(true); setError("");
-    const table = mode === "portfolio" ? "portfolio_positions" : mode === "collection" ? "collection_items" : mode === "watchlist" ? "watchlist_items" : "price_alerts";
-    const result = await client.from(table).delete().eq("id", id);
-    if (result.error) setError(result.error.message);
-    else setRows((current) => current.filter((row) => row.id !== id));
-    setBusy(false);
+  function details(entry: Entry) {
+    if (!show) return "••••";
+    if (physical)
+      return (
+        (en ? "Qty " : "数量 ") +
+        (entry.quantity ?? "–") +
+        " · " +
+        (en ? "Unit cost " : "买入单价 ") +
+        formatAmount(entry.purchase_price, entry.purchase_currency, en)
+      );
+    if (mode === "watchlist")
+      return (
+        (en ? "Target " : "目标价 ") +
+        formatAmount(entry.target_price, "CNY", en)
+      );
+    return (
+      priceRule(entry, en) +
+      " · " +
+      (entry.enabled ? (en ? "Enabled" : "已启用") : en ? "Paused" : "已暂停")
+    );
   }
 
-  const labels = copy[mode];
-  return <section className="data-panel personal-workspace" aria-busy={loading}>
-    <div className="section-heading"><div><span className="section-kicker">{labels.kicker}</span><h2>{labels.title}</h2></div><span className="risk-pill low">仅本人可见</span></div>
-    <p className="workspace-note">数据通过 Supabase 行级权限隔离，不使用浏览器信任的 user_id，也不会读取演示持仓。</p>
-    <form id="add-holding" className="workspace-form" onSubmit={addItem}>
-      <label>卡片<select value={form.cardId} onChange={(event) => setForm((current) => ({ ...current, cardId: event.target.value }))}>{cardOptions.map((card) => <option key={card.id} value={card.id}>{card.label}</option>)}</select></label>
-      {(mode === "portfolio" || mode === "collection") && <label>数量<input type="number" min="1" value={form.quantity} onChange={(event) => setForm((current) => ({ ...current, quantity: event.target.value }))} /></label>}
-      {(mode === "portfolio" || mode === "collection") && <label>买入价（CNY）<input type="number" min="0" step="0.01" value={form.purchasePrice} required={mode === "portfolio"} onChange={(event) => setForm((current) => ({ ...current, purchasePrice: event.target.value }))} /></label>}
-      {(mode === "watchlist" || mode === "alerts") && <label>目标价（CNY）<input type="number" min="0" step="0.01" value={form.targetPrice} required={mode === "alerts"} onChange={(event) => setForm((current) => ({ ...current, targetPrice: event.target.value }))} /></label>}
-      <button className="button button-primary" type="submit" disabled={busy || loading}>{busy ? "保存中…" : mode === "alerts" ? "创建提醒" : "添加"}</button>
-    </form>
-    {error && <p className="auth-error" role="alert">保存失败：{error}</p>}
-    {loading ? <p className="workspace-empty">加载中…</p> : rows.length === 0 ? <div className="workspace-empty"><b>{labels.empty}</b><small>所有记录均由登录账号独立保存。</small></div> : <div className="workspace-list">{rows.map((row) => <article key={String(row.id)}><div><b>{cardLabel(String(row.card_id))}</b><small>{mode === "portfolio" ? `数量 ${row.quantity} · 成本 ¥${Number(row.purchase_price ?? 0).toLocaleString()}` : mode === "alerts" ? `低于 ¥${Number(row.target_value ?? 0).toLocaleString()} · ${row.enabled ? "监控中" : "已暂停"}` : mode === "watchlist" ? `目标价 ${row.target_price == null ? "未设置" : `¥${Number(row.target_price).toLocaleString()}`}` : `数量 ${row.quantity ?? 1}`}</small></div><button className="button button-ghost compact" type="button" onClick={() => void removeItem(String(row.id))} disabled={busy}>删除</button></article>)}</div>}
-    <Link className="workspace-link" href="/methodology">了解个人数据隔离与数据口径 →</Link>
-  </section>;
+  if (interrupted)
+    return (
+      <section className={styles.notice} role="alert">
+        {notices[failure][en ? 1 : 0]}
+        {failure === "signedOut" ? (
+          <a
+            href={"/login?returnTo=" + encodeURIComponent(workspacePaths[mode])}
+          >
+            {en ? "Sign in" : "重新登录"} →
+          </a>
+        ) : (
+          <button type="button" onClick={onRetry}>
+            {en ? "Retry" : "重试"}
+          </button>
+        )}
+      </section>
+    );
+
+  return (
+    <div className={styles.layout} data-clarity-mask="true">
+      <form
+        className={styles.panel}
+        aria-label={submitLabel}
+        id="add-holding"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void change();
+        }}
+      >
+        <h2>{en ? "Choose a card" : "选择卡片"}</h2>
+        <fieldset disabled={blocked}>
+          <label htmlFor="collection-query">
+            {en ? "Find a card" : "搜索卡片"}
+          </label>
+          <div className={styles.search}>
+            <Search size={16} aria-hidden />
+            <input
+              id="collection-query"
+              autoComplete="off"
+              ref={find}
+              type="search"
+              placeholder={en ? "Player, set or #number" : "球员、系列或 #卡号"}
+              value={query}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") event.preventDefault();
+              }}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                choose("");
+              }}
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  choose("");
+                  find.current?.focus();
+                }}
+                aria-label={en ? "Clear search" : "清空搜索"}
+              >
+                <X size={16} aria-hidden />
+              </button>
+            )}
+          </div>
+          <div className={styles.results}>
+            <label htmlFor="collection-card">{en ? "Card" : "卡片"}</label>
+            <small role="status">
+              {en ? results.length + " matches" : results.length + " 张匹配"}
+            </small>
+          </div>
+          <select
+            id="collection-card"
+            value={picked?.id ?? ""}
+            required
+            disabled={!results.length}
+            onChange={(event) => choose(event.target.value)}
+          >
+            <option value="" disabled>
+              {!results.length
+                ? en
+                  ? "No matches. Try another name."
+                  : "没有匹配，试试其他名字。"
+                : en
+                  ? "Select a card"
+                  : "请选择一张卡"}
+            </option>
+            {results.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          {picked ? (
+            <Link
+              className={styles.preview}
+              prefetch={false}
+              href={"/cards/" + encodeURIComponent(picked.id)}
+            >
+              <CardThumb key={picked.id} card={picked} en={en} />
+              <span>
+                {picked.label}
+                <small>
+                  {en ? "View card details" : "查看卡片详情"}{" "}
+                  <ArrowUpRight size={14} aria-hidden />
+                </small>
+              </span>
+            </Link>
+          ) : (
+            <p className={styles.hint}>
+              {en
+                ? "Try SGA or Wemby. Check the set, number and grade before adding."
+                : "试试 SGA 或文班亚马，添加前请核对系列、卡号和评级。"}
+            </p>
+          )}
+          <div className={physical ? styles.amounts : undefined}>
+            {physical && (
+              <label>
+                {en ? "Quantity" : "数量"}
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  autoComplete="off"
+                  maxLength={10}
+                  value={qty}
+                  onChange={(event) => setQty(event.target.value)}
+                />
+              </label>
+            )}
+            {physical && (
+              <label>
+                {en ? "Currency" : "币种"}
+                <select
+                  value={original}
+                  onChange={(event) => setUnit(event.target.value as Currency)}
+                >
+                  {["CNY", "HKD", "USD"].map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label>
+              {physical
+                ? en
+                  ? "Unit cost"
+                  : "买入单价"
+                : mode === "watchlist"
+                  ? en
+                    ? "Target · CNY"
+                    : "目标价 · CNY"
+                  : en
+                    ? "Below · CNY"
+                    : "低于此价 · CNY"}
+              {(mode === "collection" || mode === "watchlist") &&
+                (en ? " (optional)" : "（选填）")}
+              <input
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={amount}
+                maxLength={15}
+                placeholder="0.00"
+                required={mode === "portfolio" || mode === "alerts"}
+                onChange={(event) => {
+                  if (physical) setUnit(original);
+                  setAmount(event.target.value);
+                }}
+              />
+            </label>
+          </div>
+          {!physical && (
+            <small>
+              {en
+                ? "Targets are in CNY. Saved rules do not send notifications."
+                : "目标价按人民币记录。保存规则不会发送通知。"}
+            </small>
+          )}
+          {duplicate && (
+            <p className={styles.hint}>
+              {en ? "You already watch this card." : "你已关注这张卡。"}
+            </p>
+          )}
+          <button
+            className={styles.submit}
+            disabled={!picked || duplicate || blocked}
+            type="submit"
+          >
+            <Plus aria-hidden size={16} />
+            {busy && !pending ? (en ? "Adding…" : "添加中…") : submitLabel}
+          </button>
+        </fieldset>
+        {failure ? (
+          <div className={styles.notice} role="alert">
+            {notices[failure][en ? 1 : 0]}
+            {uncertain && (
+              <button type="button" onClick={onRetry}>
+                {en ? "Reload" : "重新加载"}
+              </button>
+            )}
+          </div>
+        ) : (
+          <div role="status" className={styles.status}>
+            {status}
+          </div>
+        )}
+      </form>
+      <section
+        className={styles.panel}
+        aria-busy={loading}
+        aria-labelledby="records-title"
+      >
+        <div className={styles.listHeading}>
+          <h2 id="records-title">
+            {practice ? (en ? "Trial entries" : "试用记录") : labels[mode]}
+            {!loading && <small>{entries.length}</small>}
+          </h2>
+          {!!entries.length && (
+            <button
+              className={styles.reveal}
+              type="button"
+              aria-pressed={show}
+              onClick={() => setShow(!show)}
+            >
+              {show ? (
+                <EyeOff size={15} aria-hidden />
+              ) : (
+                <Eye size={15} aria-hidden />
+              )}
+              {show
+                ? en
+                  ? "Hide figures"
+                  : "隐藏数字"
+                : en
+                  ? "Show figures"
+                  : "显示数字"}
+            </button>
+          )}
+        </div>
+        {loading ? (
+          <p className={styles.empty} role="status">
+            {en ? "Loading…" : "正在读取记录…"}
+          </p>
+        ) : !entries.length ? (
+          <div className={styles.empty}>
+            <Layers size={28} strokeWidth={1.5} aria-hidden />
+            <b>{en ? "No entries yet" : "还没有记录"}</b>
+            <p>
+              {practice
+                ? en
+                  ? "Add a card to try the ledger. Refreshing clears all trial entries."
+                  : "选一张卡试试记账。刷新页面后，试用记录会清空。"
+                : en
+                  ? "Choose a card to add your first entry."
+                  : "选择一张卡，添加第一条记录。"}
+            </p>
+          </div>
+        ) : (
+          <ul className={styles.entries}>
+            {entries.map((entry, i) => {
+              const card = index.get(entry.card_id);
+              return (
+                <li key={entry.id}>
+                  <div>
+                    {card ? (
+                      <Link
+                        href={"/cards/" + encodeURIComponent(card.id)}
+                        prefetch={false}
+                      >
+                        {card.label}
+                      </Link>
+                    ) : (
+                      <b>
+                        {en
+                          ? "Outside the current catalogue"
+                          : "当前目录外的卡片"}{" "}
+                        · {entry.card_id}
+                      </b>
+                    )}
+                    <p>{details(entry)}</p>
+                    {card && (
+                      <Link
+                        className={styles.research}
+                        prefetch={false}
+                        href={"/analysis?card=" + encodeURIComponent(card.id)}
+                      >
+                        {en ? "Research" : "查看研究"}{" "}
+                        <ArrowUpRight size={14} aria-hidden />
+                      </Link>
+                    )}
+                  </div>
+                  <button
+                    className={styles.remove}
+                    type="button"
+                    disabled={blocked}
+                    aria-label={(en ? "Remove entry " : "删除记录 ") + (i + 1)}
+                    onClick={() => {
+                      setPending(entry);
+                      dialog.current?.showModal();
+                      cancel.current?.focus();
+                    }}
+                  >
+                    <Trash2 size={16} aria-hidden />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+      <dialog
+        ref={dialog}
+        className={styles.dialog}
+        aria-labelledby="remove-title"
+        aria-describedby="remove-identity"
+        onClose={() => setPending(undefined)}
+        onCancel={(event) => {
+          if (busy) event.preventDefault();
+        }}
+      >
+        <h2 id="remove-title">
+          {en ? "Remove this entry?" : "删除这条记录？"}
+        </h2>
+        <p id="remove-identity">
+          {pending && (index.get(pending.card_id)?.label ?? pending.card_id)}
+        </p>
+        <small>
+          {en ? "This action cannot be undone." : "删除后无法恢复。"}
+        </small>
+        <div>
+          <button
+            ref={cancel}
+            type="button"
+            disabled={busy}
+            onClick={() => dialog.current?.close()}
+          >
+            {en ? "Cancel" : "取消"}
+          </button>
+          <button
+            type="button"
+            disabled={busy || !pending}
+            onClick={() => {
+              if (pending) void change(pending);
+            }}
+          >
+            {en ? "Confirm removal" : "确认删除"}
+          </button>
+        </div>
+      </dialog>
+    </div>
+  );
 }

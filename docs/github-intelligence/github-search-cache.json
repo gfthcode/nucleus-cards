@@ -16,7 +16,8 @@
     "Private collection data portability and owner-scoped range queries",
     "Mobile fixed navigation and late host badges",
     "SKILL.md React animation choreography, trading card gallery, curved gallery ScrollControls",
-    "React virtual gallery, Swiper virtual slides, stable IDs, SKILL.md rendering-content-visibility"
+    "React virtual gallery, Swiper virtual slides, stable IDs, SKILL.md rendering-content-visibility",
+    "Museum collection Next.js, sports card collection gallery, artwork caption, SKILL.md frontend design"
   ],
   "scoreDimensions": {
     "taskFit": 25,
@@ -30,6 +31,54 @@
   },
   "notes": "Engineering estimates only. Scores follow scoreDimensions order. Blobs identify reviewed files. No external code installed.",
   "references": [
+    {
+      "repo": "art-institute-of-chicago/artic.edu",
+      "file": "resources/views/site/blocks/artwork.blade.php",
+      "ref": "93dab758d41c46be21c4990a98de43c5de7b0916",
+      "blob": "bdff0297e90137fcec87f8287b16d2d2a2aceb89",
+      "category": "Exhibition labels",
+      "pattern": "Pair an object label and photo credit with a short observation. Link the record to its gallery location.",
+      "limits": "Keep the museum's code and content out of the app. Identify a specific copy from the reviewed scan.",
+      "scores": [
+        24,
+        17,
+        13,
+        13,
+        9,
+        3,
+        4,
+        5
+      ],
+      "total": 88,
+      "license": "AGPL-3.0",
+      "reviewed": "2026-12-22",
+      "decision": "reference only",
+      "url": "https://github.com/art-institute-of-chicago/artic.edu/blob/93dab758d41c46be21c4990a98de43c5de7b0916/resources/views/site/blocks/artwork.blade.php"
+    },
+    {
+      "repo": "anthropics/skills",
+      "file": "skills/frontend-design/SKILL.md",
+      "ref": "main",
+      "blob": "a5333457c414d20d625f307df945842c0952ecc3",
+      "category": "Editorial design",
+      "pattern": "Tie typography and spacing to the subject. Carry the gallery palette into records and reserve motion for the card.",
+      "limits": "Use the existing components. Validate keyboard controls, contrast, reduced motion and mobile layouts separately.",
+      "scores": [
+        23,
+        18,
+        14,
+        13,
+        8,
+        5,
+        5,
+        5
+      ],
+      "total": 91,
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-22",
+      "decision": "reference only",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+    },
     {
       "repo": "nolimits4web/swiper",
       "file": "src/modules/virtual/virtual.ts",

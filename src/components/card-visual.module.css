@@ -29,6 +29,26 @@
 .sideBack .imageWrap {
   background: #111c2d;
 }
+:global([data-museum]) .compact .imageWrap {
+  background: radial-gradient(
+    ellipse at 45% 26%,
+    var(--panel-base) 4%,
+    var(--panel-alt) 72%,
+    var(--tint)
+  );
+  border-bottom: 1px solid var(--edge);
+}
+:global([data-museum]) .compact .imageWrap img {
+  padding: clamp(9px, 1.1vw, 17px);
+  filter: drop-shadow(2px 4px 4px var(--shadow-tint));
+}
+:global([data-museum]) .compact .player {
+  font-family: var(--museum-type);
+  font-size: clamp(15px, 1.27vw, 19px);
+}
+:global([data-museum]) .compact .grade {
+  color: var(--brass);
+}
 .imageOnly {
   background: none;
   width: 100%;

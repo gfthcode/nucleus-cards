@@ -38,17 +38,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     /^\/(?:login|auth|practice|portfolio|watchlist|alerts|settings|collections)(?:\/|$)/.test(
       pathname,
     );
-  const catalogue =
+  const museum =
     exhibition ||
-    pathname === "/classic" ||
     pathname === "/market" ||
     pathname === "/teams" ||
     pathname.startsWith("/teams/") ||
     pathname.startsWith("/players/nba-") ||
     pathname.startsWith("/cards/photo-") ||
     pathname === "/analysis";
+  const catalogue = museum || pathname === "/classic";
   return (
-    <div className={styles.frame} data-exhibition={exhibition || undefined}>
+    <div
+      className={styles.frame}
+      data-exhibition={exhibition || undefined}
+      data-museum={museum || undefined}
+    >
       {!personal && <Analytics />}
       <a className={styles.skipLink} href="#main-content">
         {t("shell.skipToContent")}
@@ -96,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
           <GlobalSearch />
           <RepositoryLink placement="header" />
-          <HeaderControls />
+          <HeaderControls museum={museum} />
           {exhibition && (
             <div id="gallery-tools" className={styles.galleryTools} />
           )}
@@ -107,7 +111,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div id="main-content" tabIndex={-1} className={styles.content}>
           {children}
         </div>
-        <RelatedSiteCard compact />
+        <RelatedSiteCard compact museum={museum} />
         <footer className={styles.footer}>
           <p>
             <ShieldCheck size={14} aria-hidden />

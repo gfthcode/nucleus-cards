@@ -47,3 +47,7 @@ The video-understanding skill mapped the interaction sequence. The redesign and 
 ## 2026-12-22 — Large photo galleries
 
 Rechecked [React Best Practices](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/rules/rendering-content-visibility.md) for long galleries (v1.0.0, MIT, reference only, 96/100). Reserve the portrait frame dimensions, let the browser defer offscreen thumbnails, and keep active wall photographs eager. No new key, cost, script or package. Verify live gallery IDs against the source manifest with the existing collector validation skill.
+
+## 2026-12-22 — Museum visit
+
+Reviewed [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) (Apache-2.0, 91/100) alongside the local redesign and design-taste skills. Use gallery paper, wood and brass colors, quieter captions and one tactile interaction for reading a numbered card. Reuse the existing theme switch, photo viewer, market filters and comparison tools. Guidance only. No new install, remote script, API key or paid dependency. Check both themes and languages using Playwright.

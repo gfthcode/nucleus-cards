@@ -15,19 +15,24 @@ import {
 import { useCurrency } from "./currency-switcher";
 
 function readTheme() {
-  return document.documentElement.dataset.theme === "light";
+  return document.documentElement.dataset.theme;
 }
 function subscribeTheme(listener: () => void) {
   window.addEventListener("nucleus-theme-change", listener);
   return () => window.removeEventListener("nucleus-theme-change", listener);
 }
 
-export function HeaderControls() {
+export function HeaderControls({ museum = false }: { museum?: boolean }) {
   const { locale, t } = useI18n();
   const router = useRouter();
   const interactive = useInteractive();
   const { currency, choose } = useCurrency();
-  const light = useSyncExternalStore(subscribeTheme, readTheme, () => false);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    readTheme,
+    () => undefined,
+  );
+  const light = theme ? theme === "light" : museum;
   const menu = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);

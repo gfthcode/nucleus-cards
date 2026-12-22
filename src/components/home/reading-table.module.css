@@ -1,0 +1,228 @@
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "plate intro" "plate lesson";
+  align-items: center;
+  gap: 0 clamp(36px, 7vw, 122px);
+  border-block: 1px solid var(--edge);
+  padding: clamp(30px, 4.4vw, 74px) 0;
+}
+.plate {
+  margin: 0;
+  grid-area: plate;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 40% 40%, var(--panel-base), transparent 78%),
+    var(--panel-alt);
+  padding: 36px 20px 22px;
+}
+.plate button {
+  display: grid;
+  place-items: center;
+  gap: 22px;
+  width: 100%;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  perspective: 1250px;
+}
+.flip {
+  display: grid;
+  width: min(79%, 300px);
+  transform-style: preserve-3d;
+}
+.face {
+  display: block;
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  transform: rotateY(0deg);
+}
+.face img {
+  filter: drop-shadow(3px 7px 7px var(--shadow-tint));
+}
+.face:last-child,
+.flip[data-back="true"] {
+  transform: rotateY(180deg);
+}
+.turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  border: 1px solid var(--ink);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font: 500 14px/1.5 var(--museum-type);
+}
+.plate button:hover .turn {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.plate figcaption {
+  color: var(--subtle);
+  font: 12px/1.65 var(--font-mono);
+  margin-top: 17px;
+}
+.intro {
+  grid-area: intro;
+  align-self: end;
+}
+.intro > span {
+  color: var(--brass);
+  font-size: 14px;
+}
+.table .intro h2 {
+  margin-top: 12px;
+}
+.table p {
+  font-size: 16px;
+  line-height: 1.78;
+  margin: 14px 0 0;
+  max-width: 48ch;
+  color: var(--copy);
+  text-wrap: pretty;
+}
+.plate figcaption a {
+  color: var(--brass);
+  white-space: nowrap;
+}
+.plate figcaption a:hover {
+  text-decoration: underline;
+}
+.intro p {
+  min-height: 3.56em;
+}
+.table .closeup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--subtle);
+  font: 13px/1.5 var(--museum-type);
+  text-wrap: balance;
+  min-height: 58px;
+}
+.closeup span {
+  flex: 0 0 148px;
+  height: 52px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+/* The stamp is centered at (548, 489) on the reviewed 708px back scan.
+   Only turn the detail. Keep the original, full back visible alongside. */
+.closeup img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  width: 708px;
+  height: auto;
+  transform-origin: 548px 489px;
+  transform: translate(-548px, -489px) rotate(90deg);
+}
+.closeup:has([hidden]) {
+  display: none;
+}
+.lesson {
+  grid-area: lesson;
+  align-self: start;
+  margin-top: 30px;
+}
+.lesson > div:first-child > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 20px;
+  align-items: baseline;
+}
+.lesson strong {
+  font: italic 46px/1 var(--museum-type);
+  letter-spacing: -0.035em;
+  color: var(--brass);
+}
+.lesson h3 {
+  font: 600 17px/1.4 var(--museum-type);
+  margin: 0;
+}
+.lesson p {
+  grid-column: 1/-1;
+}
+.actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 6px 25px;
+  flex-wrap: wrap;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  font-weight: 500;
+  min-height: 44px;
+}
+.actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flip {
+    transition: transform 0.65s cubic-bezier(0.3, 0.05, 0.12, 1);
+  }
+  .plate button:hover .turn svg {
+    transform: rotate(48deg);
+  }
+  .turn svg {
+    transition: transform 0.32s;
+  }
+  .lesson > div:first-child > div {
+    animation: fade 0.4s ease;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0.3;
+      transform: translateY(5px);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "plate" "lesson";
+    gap: 22px;
+  }
+  .lesson {
+    margin: 0;
+  }
+  .plate {
+    padding: 20px 10px 12px;
+  }
+  .flip {
+    width: min(68%, 221px);
+  }
+  .plate button {
+    gap: 15px;
+  }
+  .plate figcaption {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+  .lesson strong {
+    font-size: 38px;
+  }
+  .lesson h3 {
+    font-size: 16px;
+  }
+  .table p {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  .actions {
+    gap: 0 12px;
+    margin-top: 10px;
+  }
+  .actions a {
+    font-size: 13px;
+    gap: 5px;
+  }
+}

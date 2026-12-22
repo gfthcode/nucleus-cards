@@ -1,0 +1,353 @@
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "art info" "art controls";
+  gap: 0 clamp(42px, 7vw, 110px);
+  align-items: center;
+  padding-block: clamp(26px, 4vw, 70px);
+}
+.stage {
+  grid-area: art;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: clamp(545px, 45vw, 640px);
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 49% 25%, var(--panel-base) 2%, transparent 76%),
+    linear-gradient(100deg, var(--tint), var(--panel-alt) 30% 80%, var(--tint));
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    inset 1px 9px 28px var(--shadow-tint);
+  overflow: hidden;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 34%;
+  right: 34%;
+  height: 37%;
+  z-index: -1;
+  border-inline: 1px solid color-mix(in srgb, var(--brass) 54%, transparent);
+}
+.heroCard {
+  display: block;
+  width: min(68%, clamp(283px, 24vw, 355px));
+  padding: clamp(16px, 1.45vw, 24px);
+  background: var(--mat);
+  border: 5px ridge var(--wood);
+  outline: 1px solid #785336;
+  outline-offset: -6px;
+  box-shadow:
+    2px 3px #8e5f3a,
+    4px 6px 6px var(--shadow-tint),
+    10px 24px 27px var(--shadow-tint),
+    inset 1px 1px 4px var(--shadow-tint);
+}
+.heroCard img {
+  filter: drop-shadow(1px 4px 4px var(--shadow-tint));
+}
+.info {
+  grid-area: info;
+  align-self: end;
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+.hint,
+.source,
+.source a,
+.actions,
+.actions a,
+.controller,
+.controller button,
+.choices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hint {
+  color: var(--brass);
+  letter-spacing: 0.08em;
+  font: 500 14px var(--museum-type);
+  margin-bottom: clamp(19px, 2vw, 32px);
+}
+.hint span {
+  height: 1px;
+  width: 38px;
+  background: currentColor;
+}
+.info h1 {
+  font: 600 clamp(38px, 3.75vw, 64px)/1.19 var(--museum-type);
+  margin: 0;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+.original {
+  display: block;
+  margin-top: 6px;
+  font: italic clamp(19px, 1.7vw, 26px)/1.2 var(--museum-type);
+  color: var(--copy);
+}
+.note {
+  color: var(--copy);
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.86;
+  max-width: 48ch;
+  text-wrap: pretty;
+  margin: 22px 0 24px;
+}
+.edition {
+  margin: 0;
+  font: 600 19px/1.4 var(--museum-type);
+}
+.version,
+.source {
+  color: var(--copy);
+  margin: 4px 0;
+  font: 13px/1.6 var(--font-mono);
+}
+.source {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.source a {
+  gap: 4px;
+  color: var(--brass);
+  font-size: 12px;
+}
+.source b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.actions {
+  flex-wrap: wrap;
+  margin: 26px 0 30px;
+  gap: 12px 24px;
+}
+.actions a {
+  color: var(--ink);
+  font-size: 14px;
+  min-height: 44px;
+  gap: 16px;
+}
+.actions a:first-child {
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 10px 18px;
+  border-radius: 3px;
+}
+.actions a:first-child:hover {
+  background: var(--focus);
+}
+.actions a:last-child:hover,
+.source a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.selector {
+  grid-area: controls;
+  align-self: start;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+  gap: 12px;
+}
+.choose {
+  font: 500 15px var(--museum-type);
+}
+.controller {
+  gap: 4px;
+}
+.controller span {
+  font: 12px var(--font-mono);
+  color: var(--ink);
+}
+.controller i {
+  font-style: normal;
+  color: var(--subtle);
+}
+.controller button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink);
+  justify-content: center;
+}
+.controller button:last-child {
+  border-color: var(--edge);
+  margin-left: 5px;
+}
+.controller button:hover {
+  background: var(--tint);
+}
+.choices {
+  grid-column: 1/-1;
+  gap: clamp(7px, 0.9vw, 15px);
+}
+.choices button {
+  padding: 4px;
+  max-width: 65px;
+  min-width: 0;
+  flex: 1 1 0;
+  color: var(--ink);
+  background: var(--panel-alt);
+  border: 1px solid transparent;
+}
+.choices button[aria-pressed="true"] {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px var(--brass);
+  background: var(--panel-base);
+}
+.choices button:hover {
+  border-color: var(--brass);
+}
+.thumb {
+  display: block;
+}
+.choiceCopy {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heroCard,
+  .choices button,
+  .controller button {
+    transition: transform 0.34s ease;
+  }
+  .heroCard:hover {
+    transform: translateY(-4px) scale(1.022);
+  }
+  .choices button:hover {
+    transform: translateY(-3px);
+  }
+  .choices button:active,
+  .controller button:active {
+    transform: scale(0.96);
+  }
+  .heroCard > div,
+  .note {
+    animation: reveal 0.38s both;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+  }
+}
+@media (max-width: 930px) {
+  .spotlight {
+    grid-template-areas: "art info" "controls controls";
+    gap: 22px 30px;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+  }
+  .stage {
+    min-height: 420px;
+  }
+  .heroCard {
+    width: 76%;
+  }
+  .selector {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .choices {
+    order: -1;
+    flex: 1;
+  }
+  .info {
+    align-self: center;
+  }
+  .choose {
+    display: none;
+  }
+  .note {
+    margin: 14px 0 18px;
+  }
+  .actions {
+    margin: 19px 0 0;
+    gap: 8px 15px;
+  }
+  .actions a {
+    font-size: 13px;
+  }
+  .actions a:first-child {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .info h1 {
+    font-size: clamp(30px, 4vw, 39px);
+  }
+}
+@media (max-width: 705px) {
+  .spotlight {
+    grid-template-areas: "art" "controls" "info";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 18px 34px;
+  }
+  .stage {
+    height: clamp(308px, 88vw, 420px);
+    min-height: 0;
+  }
+  .heroCard {
+    width: clamp(184px, 54vw, 254px);
+    padding: 12px;
+    border-width: 4px;
+  }
+  .selector {
+    border: 0;
+    display: grid;
+    gap: 4px;
+    padding-block: 12px 16px;
+  }
+  .controller {
+    grid-row: 2;
+  }
+  .choose {
+    display: block;
+    grid-row: 2;
+    font-size: 14px;
+  }
+  .choices {
+    grid-row: 1;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .choices button {
+    padding: 2px;
+    max-width: 56px;
+  }
+  .controller button {
+    width: 38px;
+    height: 38px;
+  }
+  .info {
+    border-top: 1px solid var(--edge);
+    padding-top: 20px;
+  }
+  .hint {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .original {
+    font-size: 18px;
+  }
+  .info h1 {
+    font-size: clamp(29px, 7.4vw, 39px);
+  }
+  .note {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: none;
+  }
+  .edition {
+    font-size: 18px;
+  }
+}

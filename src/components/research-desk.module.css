@@ -222,10 +222,10 @@
   padding: 2px 5px;
 }
 .verified {
-  color: #7ad0a0;
+  color: var(--success,#7ad0a0);
 }
 .limited {
-  color: #f3c66c;
+  color: var(--warning,#f3c66c);
 }
 .demo {
   color: var(--focus);
@@ -285,7 +285,7 @@
 }
 .chat form button:not(:disabled):hover,
 .chat form button:not(:disabled):focus-visible {
-  background: #1053b5;
+  background: color-mix(in srgb,var(--blue-action) 85%,#151320);
 }
 .chat form button:not(:disabled):active {
   transform: translateY(1px) scale(0.985);
@@ -345,7 +345,7 @@
 .documentList small { color: var(--copy); display: block; font-family: var(--font-mono); font-size: 0.57rem; margin-top: 4px; }
 .documentList button { background: transparent; border: 1px solid var(--edge); color: var(--focus); cursor: pointer; font: inherit; font-size: 0.62rem; height: fit-content; padding: 6px 8px; }
 .documentList p { color: var(--copy); font-size: 0.65rem; grid-column: 1 / -1; line-height: 1.55; margin: 0; }
-.documentList .warning { color: #e9bc6f; grid-column: 1 / -1; }
+.documentList .warning { color: var(--warning,#e9bc6f); grid-column: 1 / -1; }
 .desk footer {
   align-items: center;
   color: var(--copy);

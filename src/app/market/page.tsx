@@ -68,8 +68,8 @@ export default async function MarketPage() {
           <h1>{t("market.title")}</h1>
           <p>
             {en
-              ? "Search by name, team or #172. Compare up to 3 cards."
-              : "输入人名、球队或 #172，最多可并排对比 3 张卡。"}
+              ? "Find a player, team or card number such as #172. Place up to three cards side by side."
+              : "按球员、球队或卡号（如 #172）找卡。选出最多 3 张，放在一起看版本和评级。"}
           </p>
         </div>
         <details className={styles.coverage} id="coverage">

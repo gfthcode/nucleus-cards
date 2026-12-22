@@ -1,5 +1,7 @@
 import { getCourtMatchPlayerContext } from "@/lib/courtmatch-context";
 import { CopyPublicLink } from "@/components/public-links";
+import { galleryPath } from "@/lib/featured-cards";
+import { exhibitionNote } from "@/lib/exhibition-notes";
 import { publicUrl } from "@/lib/public-links";
 import Link from "next/link";
 import {
@@ -30,6 +32,8 @@ export async function PhotoDetail({
   const source = card.photoEvidence;
   if (!source) return null;
   const matchup = getCourtMatchPlayerContext(player.name, player.id);
+  const exhibit = galleryPath(card.id);
+  const note = exhibitionNote(card.id, en);
   const cardPricer = source.sourceName === "CardPricer";
   const team = player.currentTeamId ? getTeam(player.currentTeamId) : undefined;
   const name = displayPlayerName(player, locale);
@@ -64,6 +68,14 @@ export async function PhotoDetail({
   return (
     <main className={"page-shell inner-page " + styles.detail}>
       <nav aria-label={en ? "Breadcrumbs" : "面包屑"}>
+        {exhibit && (
+          <>
+            <Link href={exhibit} prefetch={false}>
+              {en ? "See in the gallery" : "在展廊中看这张卡"}
+            </Link>
+            <ChevronRight size={14} aria-hidden />
+          </>
+        )}
         <Link href="/market">{en ? "Card market" : "球星卡目录"}</Link>
         <ChevronRight size={14} aria-hidden />
         {team && (
@@ -92,6 +104,7 @@ export async function PhotoDetail({
           <p className={styles.set}>
             {card.releaseYear} {card.productLine}
           </p>
+          {note && <p className={styles.note}>{note}</p>}
           <dl>
             {details.map(([label, value]) => (
               <div key={label}>
@@ -105,7 +118,7 @@ export async function PhotoDetail({
             <p>
               {en
                 ? "Match the number, parallel and grade before comparing prices. This catalogue provides a photograph, without a verified transaction."
-                : "比价前请核对卡号、平行版本和评级。此来源提供实物图，尚无对应的成交凭证。"}
+                : "这里收录的是实物照片。比价时，请另查卡号、平行版本和评级都相同的成交记录。"}
             </p>
             {cardPricer && card.image?.frontUrl && (
               <a href={card.image.frontUrl} target="_blank" rel="noreferrer">

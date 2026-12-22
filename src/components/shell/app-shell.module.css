@@ -52,7 +52,7 @@
   --host-footer: 64px;
   --host-width: 208px;
 }
-:global(html[data-theme="light"]) .frame {
+:global(html[data-theme="light"]) .frame:not([data-museum]) {
   --ink: #112338;
   --copy: #425572;
   --subtle: #536987;
@@ -671,28 +671,89 @@
   line-height: 1.6;
 }
 
-/* The gallery takes the full width. Keep the rest of the application in its
-   original colour scheme, and keep the full menu available at every width. */
+/* Shared by the public collection, its exhibition and the reading room.
+   Personal workspaces and /classic keep the original application palette. */
+.frame[data-museum] {
+  --museum-type:
+    Georgia, "Times New Roman", "Songti SC", STSong, "Noto Serif CJK SC",
+    "Source Han Serif SC", serif;
+  --ink: #302746;
+  --copy: #514754;
+  --subtle: #695d60;
+  --canvas: #fff4e6;
+  --panel-base: #fffaef;
+  --panel-alt: #f5e8d6;
+  --edge: #d8c7b2;
+  --focus: #643e28;
+  --tint: #efddc5;
+  --blue-action: #362949;
+  --paper: var(--canvas);
+  --brass: #885122;
+  --wood: #bb8858;
+  --mat: #fffaf0;
+  --shadow-tint: #57351630;
+  --success: #246343;
+  --warning: #89521c;
+  --loss: #9d363b;
+  color-scheme: light;
+}
+:global(html[data-theme="dark"]) .frame[data-museum] {
+  --ink: #fff1dc;
+  --copy: #e2d4c9;
+  --subtle: #c6b6b0;
+  --canvas: #211d26;
+  --panel-base: #2c2630;
+  --panel-alt: #373039;
+  --edge: #554955;
+  --focus: #ffd596;
+  --tint: #4b3935;
+  --blue-action: #714c34;
+  --brass: #ebbc7b;
+  --wood: #be9262;
+  --mat: #383039;
+  --shadow-tint: #110c1490;
+  --success: #a8dfbd;
+  --warning: #f1c57e;
+  --loss: #ffb7af;
+  color-scheme: dark;
+}
+.frame[data-museum] .navItem {
+  border-radius: 3px;
+}
+.frame[data-museum] .navItem[aria-current] {
+  box-shadow: inset 2px 0 var(--brass);
+}
+.frame[data-museum] .content :global(.page-shell) :is(h1, h2) {
+  font-family: var(--museum-type);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.frame[data-museum] .footer {
+  background: var(--canvas);
+  color: var(--subtle);
+  border-color: var(--edge);
+  line-height: 1.75;
+}
+.frame[data-museum] .footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.frame[data-exhibition] .footer {
+  padding-inline: max(5vw, calc((100vw - 1320px) / 2));
+}
+
 .frame[data-exhibition] {
   --rail: 0px;
   --bar: 54px;
   --gallery-nav: 0px;
-  --paper: #fff4e6;
 }
 .frame[data-exhibition] .sidebar {
   display: none;
 }
 .frame[data-exhibition] :is(.topbar, .mobileNavigation) {
-  --ink: #302844;
-  --copy: #493e51;
-  --focus: #48386f;
-  --edge: #c8b8a8;
   --panel-base: var(--paper);
-  --subtle: #655962;
-  --tint: #eadaeb;
   background: var(--paper);
   color: var(--ink);
-  color-scheme: light;
   border: 0;
 }
 .frame[data-exhibition] .topbar {
@@ -855,7 +916,7 @@
     max-width: 100%;
   }
   .frame[data-exhibition] .mobileNavigation {
-    border-top: 1px solid #ddcdba;
+    border-top: 1px solid var(--edge);
   }
 }
 @media (max-width: 760px) {

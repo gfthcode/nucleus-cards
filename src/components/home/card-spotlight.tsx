@@ -13,9 +13,18 @@ import { CardVisual } from "@/components/card-visual";
 import { useI18n } from "@/i18n/client";
 import { displayPlayerName } from "@/i18n/display-names";
 import type { FeaturedCardRecord } from "@/lib/featured-cards";
-import styles from "./spotlight.module.css";
+import { exhibitionNote } from "@/lib/exhibition-notes";
+import classic from "./spotlight.module.css";
+import exhibit from "./exhibit.module.css";
 
-export function CardSpotlight({ rows }: { rows: FeaturedCardRecord[] }) {
+export function CardSpotlight({
+  rows,
+  museum = false,
+}: {
+  rows: FeaturedCardRecord[];
+  museum?: boolean;
+}) {
+  const styles = museum ? exhibit : classic;
   const { locale, t } = useI18n();
   const en = locale === "en";
   const interactive = useInteractive();
@@ -77,13 +86,28 @@ export function CardSpotlight({ rows }: { rows: FeaturedCardRecord[] }) {
     >
       <div className={styles.info}>
         <div className={styles.hint}>
-          {en ? "NBA cards" : "NBA 球星卡"} <span>/</span>{" "}
-          {en ? "Spotlight" : "本期精选"}
+          {museum ? (
+            <>
+              {en ? "In focus" : "本期特展"}
+              <span aria-hidden />
+              {en ? "Light through Prizm" : "棱镜里的光"}
+            </>
+          ) : (
+            <>
+              {en ? "NBA cards" : "NBA 球星卡"} <span>/</span>{" "}
+              {en ? "Spotlight" : "本期精选"}
+            </>
+          )}
         </div>
         <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
           <h1>{name}</h1>
           {name !== player.name && (
             <span className={styles.original}>{player.name}</span>
+          )}
+          {museum && (
+            <p key={card.id} className={exhibit.note}>
+              {exhibitionNote(card.id, en)}
+            </p>
           )}
           <p className={styles.edition}>
             {card.releaseYear} {card.productLine}
@@ -109,10 +133,22 @@ export function CardSpotlight({ rows }: { rows: FeaturedCardRecord[] }) {
         </div>
         <div className={styles.actions}>
           <Link href={detail}>
-            {en ? "View card" : "查看卡片"}{" "}
+            {museum
+              ? en
+                ? "View card record"
+                : "查看藏品档案"
+              : en
+                ? "View card"
+                : "查看卡片"}{" "}
             <ArrowUpRight size={16} aria-hidden />
           </Link>
-          <Link href="/market">{t("homepage.exploreMarket")}</Link>
+          <Link href="/market">
+            {museum
+              ? en
+                ? "Browse all cards"
+                : "浏览全部藏品"
+              : t("homepage.exploreMarket")}
+          </Link>
         </div>
       </div>
       <div className={styles.stage}>
@@ -126,11 +162,17 @@ export function CardSpotlight({ rows }: { rows: FeaturedCardRecord[] }) {
             card={card}
             player={player}
             density="image"
-            priority
+            priority={!museum}
+            trackLoad={museum}
           />
         </Link>
       </div>
       <div className={styles.selector}>
+        {museum && (
+          <span className={exhibit.choose}>
+            {en ? "On view" : "本期参展卡"}
+          </span>
+        )}
         <div className={styles.controller}>
           <button
             type="button"
@@ -185,7 +227,12 @@ export function CardSpotlight({ rows }: { rows: FeaturedCardRecord[] }) {
               onClick={() => select(i)}
             >
               <span className={styles.thumb}>
-                <CardVisual card={item} player={person} density="image" />
+                <CardVisual
+                  card={item}
+                  player={person}
+                  density="image"
+                  trackLoad={museum}
+                />
               </span>
               <span className={styles.choiceCopy}>
                 <b>{displayPlayerName(person, locale)}</b>

@@ -15,7 +15,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       {exhibition.length > 0 && (
         <CardGallery key={start} rows={exhibition} start={start} />
       )}
-      <HomeDashboard />
+      <HomeDashboard museum />
     </main>
   );
 }

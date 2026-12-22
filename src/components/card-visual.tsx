@@ -19,6 +19,7 @@ export function CardVisual({
   side = "front",
   density = "default",
   priority = false,
+  immediate = false,
   onPhotoError,
   linkSource = false,
 }: {
@@ -42,6 +43,7 @@ export function CardVisual({
   onPhotoError?: () => void;
   side?: "front" | "back";
   priority?: boolean;
+  immediate?: boolean;
   density?: "default" | "compact" | "image";
 }) {
   const { locale, t } = useI18n();
@@ -60,9 +62,11 @@ export function CardVisual({
     setFailedUrl(imageUrl);
     onPhotoError?.();
   }
-  // A server-rendered img can fail before React attaches its onError listener.
+  // The server-rendered photo can finish or fail before hydration.
   function checkLoaded(node: HTMLImageElement | null) {
-    if (node?.complete && !node.naturalWidth) failPhoto();
+    if (!node?.complete) return;
+    if (!node.naturalWidth) failPhoto();
+    else if (immediate) node.dataset.loaded = "true";
   }
   const hasPhoto = Boolean(
     imageUrl &&
@@ -114,12 +118,13 @@ export function CardVisual({
             alt={`${playerName} ${cardIdentity} · ${side === "front" ? t("market.front") : t("market.back")}`}
             width={image?.width || 500}
             height={image?.height || 700}
-            loading={priority ? "eager" : "lazy"}
+            loading={priority || immediate ? "eager" : "lazy"}
             fetchPriority={
               priority ? "high" : density === "compact" ? "low" : "auto"
             }
             referrerPolicy="no-referrer"
-            decoding="async"
+            decoding={immediate ? "sync" : "async"}
+            onLoad={immediate ? (e) => checkLoaded(e.currentTarget) : undefined}
             onError={failPhoto}
           />
         ) : illustration ? (

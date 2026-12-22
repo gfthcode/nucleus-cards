@@ -21,6 +21,7 @@ export function Artwork({
         card={row.card}
         player={row.player}
         density="image"
+        immediate
         priority={priority}
         side={back ? "back" : "front"}
       />

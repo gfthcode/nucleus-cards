@@ -1,12 +1,16 @@
 # Nucleus Cards · NBA 球星卡研究
 
+**[访问官方网站（Netlify）](https://nucleus-cards-gfthcode.netlify.app)** · [备用站点（Vercel）](https://nucleus-cards.vercel.app)
+
+国内访问建议优先使用 Netlify；不同地区和运营商的可达性可能存在差异。
+
 **同一张文班亚马新秀卡，挂牌 ¥7,350，真的有人按这个价格买了吗？**
 
-[打开交互示例](https://nucleus-cards-gfthcode.netlify.app/examples/asking-vs-sold) · [备用入口](https://nucleus-cards.vercel.app/examples/asking-vs-sold) · [查看单卡记录](https://nucleus-cards.vercel.app/cards/2#recent-sales) · [浏览行情](https://nucleus-cards.vercel.app/market) · [本地运行](#快速启动)
+[打开交互示例](https://nucleus-cards-gfthcode.netlify.app/examples/asking-vs-sold) · [备用示例（Vercel）](https://nucleus-cards.vercel.app/examples/asking-vs-sold) · [查看单卡记录](https://nucleus-cards-gfthcode.netlify.app/cards/2#recent-sales) · [浏览行情](https://nucleus-cards-gfthcode.netlify.app/market) · [本地运行](#快速启动)
 
-[![演示数据。文班亚马新秀卡的挂牌价为 7350 元，两笔成交样本为 6596 元和 6780 元。点击试试如何筛选。](public/nucleus-preview.png)](https://nucleus-cards.vercel.app/examples/asking-vs-sold)
+[![演示数据。文班亚马新秀卡的挂牌价为 7350 元，两笔成交样本为 6596 元和 6780 元。点击试试如何筛选。](public/nucleus-preview.png)](https://nucleus-cards-gfthcode.netlify.app/examples/asking-vs-sold)
 
-[Try the bilingual demo](https://nucleus-cards.vercel.app/examples/asking-vs-sold) and select **EN**. Separate a seller’s asking price from two illustrative sales of the same NBA rookie card. Explore the sample range, inspect the records and share a public link. No account or API key is needed for this example.
+[Try the bilingual demo](https://nucleus-cards-gfthcode.netlify.app/examples/asking-vs-sold) and select **EN**. Separate a seller’s asking price from two illustrative sales of the same NBA rookie card. Explore the sample range, inspect the records and share a public link. No account or API key is needed for this example.
 
 示例中的三条记录均为演示数据。排除卖家报价后，两笔成交相差 ¥184。样本少时先看区间，无法据此推断真实市价。计算逻辑见 [market-math.ts](src/lib/market-math.ts)，页面实现见 [price-example.tsx](src/app/examples/asking-vs-sold/price-example.tsx)。
 
@@ -22,14 +26,14 @@
 
 - 蓝黑首页展示六张可暂停轮播的完整卡图，支持中英文、币种选择和快捷键搜索。
 - 行情默认浏览 441 名球员的实物卡图。按球员、别名、卡号、球队、年份或来源筛选，切换网格与表格，保存视图，选两至三张卡分享对比。
-- 在 [球队页](https://nucleus-cards.vercel.app/teams) 查询 30 支球队的目录快照。单卡详情展示来源和核验时间，[研究页](https://nucleus-cards.vercel.app/analysis?card=photo-202609027C240427) 分开显示 CourtMatch 2026–27 常规赛场均与对位数据的日期。可在 [双卡比较](https://nucleus-cards.vercel.app/market?compare=photo-202609027C240427%2Cphoto-2026081816C227516#compare) 查看两位球员的直接对位。历史数据会注明赛季。
+- 在 [球队页](https://nucleus-cards-gfthcode.netlify.app/teams) 查询 30 支球队的目录快照。单卡详情展示来源和核验时间，[研究页](https://nucleus-cards-gfthcode.netlify.app/analysis?card=photo-202609027C240427) 分开显示 CourtMatch 2026–27 常规赛场均与对位数据的日期。可在 [双卡比较](https://nucleus-cards-gfthcode.netlify.app/market?compare=photo-202609027C240427%2Cphoto-2026081816C227516#compare) 查看两位球员的直接对位。历史数据会注明赛季。
 - 卡片详情：CNY/HKD/USD 切换、7D/30D/90D/1Y 图表、成交样本、异常值、AI 证据和风险标签。
 - 跨届新秀工具：默认对比 2023、2024、2025 届，可切换 2020—2026，并显示同届排名和估值观察。
-- [免登录试记一张卡](https://nucleus-cards.vercel.app/practice?card=photo-202609027C240427)。直接用行情页的搜索别名或卡号核对卡片，选择买入币种、数量和单价。试用记录只留在当前页面，刷新清空。
+- [免登录试记一张卡](https://nucleus-cards-gfthcode.netlify.app/practice?card=photo-202609027C240427)。直接用行情页的搜索别名或卡号核对卡片，选择买入币种、数量和单价。试用记录只留在当前页面，刷新清空。
 - 邮箱魔法链接登录后管理个人持仓、私人收藏、关注与提醒规则。首次添加时按需创建私人收藏夹，持仓和收藏使用原始买入币种，数量和金额默认隐藏。关注与提醒目标价按 CNY 保存，提醒暂不推送。
 - 未配置 Supabase 时，原本地持仓演示保留增删改、估值、未实现盈亏和球员代际分布。演示写入浏览器，不进入账号记录。
-- 在[本机备份](https://nucleus-cards.vercel.app/market/backup)导出星标和最多八个筛选视图。另一浏览器或备用站可预览、去重、合并，文件只在本机处理。
-- 在[隐私与数据](https://nucleus-cards.vercel.app/settings)下载本人收藏、持仓、关注和提醒的 JSON 文件。账号导出与本机备份不能混用。公开资料预览只作演示，自助注销尚未开放。
+- 在[本机备份](https://nucleus-cards-gfthcode.netlify.app/market/backup)导出星标和最多八个筛选视图。另一浏览器或备用站可预览、去重、合并，文件只在本机处理。
+- 在[隐私与数据](https://nucleus-cards-gfthcode.netlify.app/settings)下载本人收藏、持仓、关注和提醒的 JSON 文件。账号导出与本机备份不能混用。公开资料预览只作演示，自助注销尚未开放。
 - 保留公开收藏演示、交易或签约提醒样例，以及支持 2020—2026 与角色球员批量打标的管理后台。
 - 数据层：规范化 PostgreSQL 迁移、RLS 策略、种子数据、CSV 模板、适配器接口和 eBay Browse API 占位实现。
 - 确定性 AI Provider：Zod 校验结构化输出，没有 Key 时不随机编造结论。

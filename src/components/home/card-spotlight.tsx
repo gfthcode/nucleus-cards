@@ -1,6 +1,6 @@
 "use client";
 import { useInteractive } from "@/components/use-interactive";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -23,6 +23,7 @@ export function CardSpotlight({ rows }: { rows: FeaturedCardRecord[] }) {
   const [play, setPlay] = useState<boolean | null>(null);
   const [hover, setHover] = useState(false);
   const [reduced, setReduced] = useState(true);
+  const section = useRef<HTMLElement>(null);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setReduced(motion.matches);
@@ -33,10 +34,21 @@ export function CardSpotlight({ rows }: { rows: FeaturedCardRecord[] }) {
   const playing = play ?? !reduced;
   useEffect(() => {
     if (hover || !playing || rows.length < 2) return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex((i) => (i + 1) % rows.length);
-    }, 9500);
-    return () => window.clearInterval(timer);
+    const node = section.current;
+    if (!node) return;
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearInterval(timer);
+      if (entry.isIntersecting)
+        timer = window.setInterval(() => {
+          if (!document.hidden) setIndex((i) => (i + 1) % rows.length);
+        }, 9500);
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
   }, [playing, rows.length, hover]);
 
   if (!rows.length)
@@ -54,6 +66,7 @@ export function CardSpotlight({ rows }: { rows: FeaturedCardRecord[] }) {
   }
   return (
     <section
+      ref={section}
       className={styles.spotlight}
       aria-label={en ? "Featured cards" : "精选实物卡"}
       onMouseEnter={() => setHover(true)}

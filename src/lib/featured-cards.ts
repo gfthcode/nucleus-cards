@@ -8,15 +8,42 @@ export interface FeaturedCardRecord {
   image: CardImageRecord;
 }
 
+function selectCards(names: string[]): FeaturedCardRecord[] {
+  return publicPhotoCards
+    .flatMap((card) => {
+      const player = getPlayer(card.playerId);
+      const image = card.image;
+      if (
+        !player ||
+        !image ||
+        !hasAuthenticPhoto(card) ||
+        image.sourceUrl !== card.photoEvidence?.sourceUrl
+      )
+        return [];
+      return [{ card, player, image }];
+    })
+    .sort((a, b) => {
+      const rank = (name: string) =>
+        names.includes(name) ? names.indexOf(name) : names.length;
+      return rank(a.player.name) - rank(b.player.name);
+    })
+    .slice(0, names.length);
+}
 
-export function getFeaturedCards(): FeaturedCardRecord[] {
-  return publicPhotoCards.flatMap(card => {
-    const player = getPlayer(card.playerId);
-    const image = card.image;
-    if (!player || !image || !hasAuthenticPhoto(card) || image.sourceUrl !== card.photoEvidence?.sourceUrl) return [];
-    return [{ card, player, image }];
-  }).sort((a, b) => {
-    const rank = (name: string) => spotlight.includes(name) ? spotlight.indexOf(name) : spotlight.length;
-    return rank(a.player.name) - rank(b.player.name);
-  }).slice(0, spotlight.length);
+export function getFeaturedCards() {
+  return selectCards(spotlight);
+}
+
+export function getGalleryCards() {
+  return selectCards([
+    "Victor Wembanyama",
+    "Anthony Edwards",
+    "LeBron James",
+    "Stephen Curry",
+    "Ace Bailey",
+    "Luka Dončić",
+    "Shai Gilgeous-Alexander",
+    "Giannis Antetokounmpo",
+    "Nikola Jokić",
+  ]);
 }

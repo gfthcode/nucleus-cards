@@ -32,3 +32,9 @@ Keep rejected entries out of the catalog. Preserve the previous release on faile
 
 ## Output
 Revision, tested URLs, pass counts, data coverage, unresolved gaps and rollback reference.
+
+## Home exhibition
+
+Verify all nine source-linked photos and the six-card classic rotation separately. At desktop and phone widths walk forward, reverse, drag, focus a near and distant frame, then enter and leave details. Check the title, exhibition labels, right drawer and navigation for overlap. Confirm that vertical touch scrolling reaches the collector dashboard. Repeat with reduced motion and a keyboard.
+
+Change the mat, size, caption, frame and quantity. Reload the local bag, compare two distinct IDs, delete test entries and check blocked storage. Check /classic and /market as separate routes. No order, holding, price or account write should result from trying a frame.

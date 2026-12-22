@@ -163,7 +163,11 @@ export function ShellNavigation({ close }: { close?: () => void }) {
   );
 }
 
-export function ShellMobileNavigation() {
+export function ShellMobileNavigation({
+  exhibition = false,
+}: {
+  exhibition?: boolean;
+}) {
   const active = useActive();
   const { t, locale } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -217,6 +221,16 @@ export function ShellMobileNavigation() {
               <X size={20} />
             </button>
           </header>
+          {exhibition && (
+            <Link
+              className={styles.navItem}
+              href="/classic"
+              onClick={() => dialog.current?.close()}
+            >
+              <LayoutGrid size={17} />
+              {locale === "en" ? "Classic" : "经典版"}
+            </Link>
+          )}
           <ShellNavigation close={() => dialog.current?.close()} />
         </div>
       </dialog>

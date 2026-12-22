@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-21",
+  "reviewed": "2026-12-22",
   "cacheDays": 14,
   "refreshOn": [
     "API or version change",
@@ -14,7 +14,8 @@
     "SKILL.md accessibility keyboard and mobile",
     "Supabase owner scoped workspace and React search",
     "Private collection data portability and owner-scoped range queries",
-    "Mobile fixed navigation and late host badges"
+    "Mobile fixed navigation and late host badges",
+    "SKILL.md React animation choreography, trading card gallery, curved gallery ScrollControls"
   ],
   "scoreDimensions": {
     "taskFit": 25,
@@ -28,6 +29,78 @@
   },
   "notes": "Engineering estimates only. Scores follow scoreDimensions order. Blobs identify reviewed files. No external code installed.",
   "references": [
+    {
+      "repo": "emilkowalski/skills",
+      "file": "skills/choreograph/SKILL.md",
+      "ref": "main",
+      "blob": "7035e18a6dd8c766a97a09ef6809ed2749014b9a",
+      "category": "Choreograph",
+      "pattern": "Focus a frame, carry that image into details, then restore the view. Account for interrupted motion.",
+      "limits": "No plugin installation or third-party runtime.",
+      "scores": [
+        24,
+        19,
+        13,
+        14,
+        9,
+        5,
+        5,
+        5
+      ],
+      "total": 94,
+      "license": "MIT",
+      "reviewed": "2026-12-22",
+      "decision": "reference only",
+      "url": "https://github.com/emilkowalski/skills/blob/main/skills/choreograph/SKILL.md"
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "file": "skills/animate/SKILL.md",
+      "ref": "main",
+      "blob": "79647a4431bb2e8eadc34be91568fd895755374f",
+      "category": "Animate",
+      "pattern": "Keep transforms local to the moving object, allow a motion-free path through every interaction.",
+      "limits": "Use native browser timelines. Test projected geometry separately.",
+      "scores": [
+        23,
+        19,
+        13,
+        14,
+        9,
+        5,
+        5,
+        5
+      ],
+      "total": 93,
+      "license": "MIT",
+      "reviewed": "2026-12-22",
+      "decision": "reference only",
+      "url": "https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md"
+    },
+    {
+      "repo": "pmndrs/drei",
+      "file": "src/web/ScrollControls.tsx",
+      "ref": "master",
+      "blob": "37414279892137d2ae7481fef566492334b66996",
+      "category": "ScrollControls",
+      "pattern": "Time-based damping with an idle cutoff for walking along a curve.",
+      "limits": "The project uses DOM frames and browser scrolling. No Three.js or canvas renderer.",
+      "scores": [
+        21,
+        18,
+        13,
+        12,
+        9,
+        5,
+        5,
+        5
+      ],
+      "total": 88,
+      "license": "MIT",
+      "reviewed": "2026-12-22",
+      "decision": "reference only",
+      "url": "https://github.com/pmndrs/drei/blob/master/src/web/ScrollControls.tsx"
+    },
     {
       "repo": "vercel-labs/agent-skills",
       "file": "skills/react-best-practices/SKILL.md",

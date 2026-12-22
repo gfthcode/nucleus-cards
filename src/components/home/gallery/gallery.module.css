@@ -227,9 +227,7 @@
   aspect-ratio: auto;
 }
 .artwork img {
-  filter: drop-shadow(2px 3px 3px #59392526);
   -webkit-user-drag: none;
-  animation: fade 0.32s ease both;
 }
 .artwork [data-card-photo="true"] > div:first-child:before {
   content: "N";
@@ -241,7 +239,7 @@
   color: #b3936e;
   font: 700 26px var(--serif);
 }
-.artwork [data-card-id] img {
+.artwork [data-card-id] img[data-loaded] {
   background: var(--mount);
 }
 .label {

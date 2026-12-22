@@ -12,6 +12,10 @@ test("walk, focus, customize, compare and reopen a local collection", async ({
   await expect(button("向前漫游")).toBeEnabled({ timeout: 15000 });
   const art = gallery.locator("[data-painting]");
   await expect(art).toHaveCount(9);
+  await expect(
+    art.locator('img[loading="eager"][decoding="sync"]'),
+  ).toHaveCount(9);
+  await expect(art.locator('img[fetchpriority="high"]')).toHaveCount(3);
   const card = art.nth(3);
   const position = () => card.evaluate((el) => el.getBoundingClientRect().left);
   const start = await position();

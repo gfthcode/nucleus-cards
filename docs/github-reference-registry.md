@@ -71,3 +71,7 @@ The review used the recording's website area as a visual reference. The gallery 
 | [ScrollControls](https://github.com/pmndrs/drei/blob/master/src/web/ScrollControls.tsx) | Time-based damping with an idle cutoff for walking along a curve. | The project uses DOM frames and browser scrolling. No Three.js or canvas renderer. |
 
 The review cache records the Git blobs and assessments. Both repositories publish MIT licenses. No upstream code or packages were installed. Confirm real scrolling, touch, source identity and the original homepage in the collector validation workflow.
+
+## 2026-12-22 — Full gallery catalogue
+
+Reviewed [Swiper virtual slides](https://github.com/nolimits4web/swiper/blob/master/src/modules/virtual/virtual.ts) and its package manifest and MIT license. Reference score 90/100. Keep the number of projected frames constant and map positions to catalogue IDs at camera boundaries. The two curved walls have different periods, so the existing projection remains in place. A separate virtual scroll library would replace the gallery and add another input handler. No dependency or external script was added.

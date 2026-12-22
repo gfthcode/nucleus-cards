@@ -12,29 +12,47 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import type { FeaturedCardRecord } from "@/lib/featured-cards";
+import type { GalleryRecord } from "@/lib/featured-cards";
 import { displayPlayerName } from "@/i18n/display-names";
 import { useI18n } from "@/i18n/client";
 import { useInteractive } from "@/components/use-interactive";
-import { Artwork, identity } from "./artwork";
+import { Artwork } from "./artwork";
 import { useWalk } from "./use-walk";
+import { firstSlot, galleryWindow } from "./projection";
+import { Catalogue } from "./catalogue";
 import { useBag, CollectionBag, CardStudio } from "./studio";
 import styles from "./gallery.module.css";
 
-export function CardGallery({ rows }: { rows: FeaturedCardRecord[] }) {
+export function CardGallery({
+  rows,
+  start,
+}: {
+  rows: GalleryRecord[];
+  start: number;
+}) {
   const { locale } = useI18n();
   const en = locale === "en";
   const interactive = useInteractive();
   const [list, setList] = useState(false);
   const [focus, setFocus] = useState<number | null>(null);
-  const [item, setItem] = useState<FeaturedCardRecord | null>(null);
+  const [item, setItem] = useState<GalleryRecord | null>(null);
   const [showBag, setShowBag] = useState(false);
   const bag = useBag(rows);
   const source = useRef<HTMLElement | null>(null);
   const gallery = useRef<HTMLElement>(null);
   const tooltip = useRef<HTMLSpanElement>(null);
   const exit = useCallback(() => setFocus(null), []);
-  const { camera, scene, enterFromGrid } = useWalk(!list, exit);
+  const { camera, scene, enterFromGrid, step } = useWalk(!list, exit, start);
+  const slots = galleryWindow(step, rows.length);
+  const [query, setQuery] = useState("");
+  const [preview, setPreview] = useState<number | null>(null);
+  const current = focus ?? preview ?? slots[firstSlot(step)];
+  const seek = (value: number) => {
+    setPreview(null);
+    camera.current?.seek(value);
+  };
+  const number = (index: number) =>
+    String(index + 1).padStart(String(rows.length).length, "0");
   const tools = interactive ? document.getElementById("gallery-tools") : null;
   function zoomOut() {
     setFocus(null);
@@ -42,6 +60,7 @@ export function CardGallery({ rows }: { rows: FeaturedCardRecord[] }) {
   }
   function switchView(grid: boolean) {
     if (list === grid) return;
+    setPreview(null);
     zoomOut();
     setList(grid);
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -60,7 +79,7 @@ export function CardGallery({ rows }: { rows: FeaturedCardRecord[] }) {
         return;
       }
       setFocus(i);
-      cam?.aim(i);
+      cam?.aim(slots.indexOf(i));
       return;
     }
     source.current = from;
@@ -146,33 +165,13 @@ export function CardGallery({ rows }: { rows: FeaturedCardRecord[] }) {
           tools,
         )}
       {list ? (
-        <div className={styles.list}>
-          <div className={styles.listBar}>
-            <h2>{en ? "ALL CARDS" : "全部展品"}</h2>
-            {switcher}
-          </div>
-          <div className={styles.grid}>
-            {rows.map((row, i) => (
-              <button
-                key={row.card.id}
-                aria-label={
-                  (en ? "Approach " : "靠近 ") +
-                  displayPlayerName(row.player, locale)
-                }
-                onClick={(e) => open(i, e.currentTarget)}
-                disabled={!interactive}
-              >
-                <Artwork row={row} />
-                <strong>{displayPlayerName(row.player, locale)}</strong>
-                <small>{identity(row)}</small>
-              </button>
-            ))}
-          </div>
-          <Link href="/market">
-            {en ? "Browse the full catalogue" : "浏览全部球星卡"}{" "}
-            <ArrowUpRight size={15} />
-          </Link>
-        </div>
+        <Catalogue
+          rows={rows}
+          query={query}
+          onQuery={setQuery}
+          onSelect={open}
+          switcher={switcher}
+        />
       ) : (
         <>
           <div
@@ -208,11 +207,14 @@ export function CardGallery({ rows }: { rows: FeaturedCardRecord[] }) {
               <path data-floor="" fill="url(#parquet)" />
             </svg>
             <div className={styles.wall} data-wall="">
-              {rows.map((row, i) => {
+              {slots.map((i, slot) => {
+                if (i < 0) return <span key={slot} data-slot={slot} hidden />;
+                const row = rows[i];
                 const name = displayPlayerName(row.player, locale);
                 return (
                   <button
-                    key={row.card.id}
+                    key={slot}
+                    data-slot={slot}
                     data-painting={i}
                     className={styles.painting}
                     aria-label={
@@ -230,7 +232,7 @@ export function CardGallery({ rows }: { rows: FeaturedCardRecord[] }) {
                   >
                     <Artwork
                       row={row}
-                      priority={i === 0 || i === 2 || i === 3}
+                      priority={slot === 0 || slot === 2 || slot === 3}
                     />
                     <span className={styles.label}>
                       <strong>{row.player.name}</strong>
@@ -296,13 +298,53 @@ export function CardGallery({ rows }: { rows: FeaturedCardRecord[] }) {
             {switcher}
           </div>
           <div className={styles.title}>
-            <span>
-              {focus === null
-                ? en
-                  ? "You are walking past"
-                  : "正在展出"
-                : displayPlayerName(rows[focus].player, locale)}{" "}
-              <i>/</i> {focus == null ? "NBA · 09" : "0" + (focus + 1)}
+            <span className={styles.progress}>
+              {focus === null ? (
+                <>
+                  <span title={displayPlayerName(rows[current].player, locale)}>
+                    {displayPlayerName(rows[current].player, locale)}
+                  </span>
+                  <input
+                    type="range"
+                    min={1}
+                    max={rows.length}
+                    value={current + 1}
+                    aria-label={en ? "Gallery position" : "展廊位置"}
+                    aria-valuetext={
+                      number(current) +
+                      " / " +
+                      rows.length +
+                      " · " +
+                      displayPlayerName(rows[current].player, locale)
+                    }
+                    onPointerDown={(event) => {
+                      if (!event.isPrimary || event.button !== 0) return;
+                      event.currentTarget.setPointerCapture(event.pointerId);
+                      setPreview(current);
+                    }}
+                    onChange={(event) => {
+                      const next = event.currentTarget.valueAsNumber - 1;
+                      // A pointer sweep can cross hundreds of records. Commit
+                      // once on release. Keyboard and assistive input seek immediately.
+                      if (preview === null) seek(next);
+                      else setPreview(next);
+                    }}
+                    onPointerUp={(event) => {
+                      if (event.isPrimary)
+                        seek(event.currentTarget.valueAsNumber - 1);
+                    }}
+                    onPointerCancel={() => setPreview(null)}
+                    onLostPointerCapture={() => setPreview(null)}
+                    onBlur={() => setPreview(null)}
+                    disabled={!interactive}
+                  />
+                </>
+              ) : (
+                <span>{displayPlayerName(rows[focus].player, locale)}</span>
+              )}
+              <b>
+                {number(current)} / {rows.length}
+              </b>
             </span>
             <div>
               <svg

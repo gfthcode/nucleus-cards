@@ -1,16 +1,18 @@
 import { CardVisual } from "@/components/card-visual";
-import type { FeaturedCardRecord } from "@/lib/featured-cards";
+import type { GalleryRecord } from "@/lib/featured-cards";
 import styles from "./gallery.module.css";
 
 export function Artwork({
   row,
   priority = false,
+  lazy = false,
   frame = 1,
   mat = 0,
   back = false,
 }: {
-  row: FeaturedCardRecord;
+  row: GalleryRecord;
   priority?: boolean;
+  lazy?: boolean;
   frame?: number;
   mat?: number;
   back?: boolean;
@@ -21,7 +23,8 @@ export function Artwork({
         card={row.card}
         player={row.player}
         density="image"
-        immediate
+        immediate={!lazy}
+        trackLoad
         priority={priority}
         side={back ? "back" : "front"}
       />
@@ -29,7 +32,7 @@ export function Artwork({
   );
 }
 
-export function identity({ card }: FeaturedCardRecord) {
+export function identity({ card }: GalleryRecord) {
   return [
     card.releaseYear + " " + card.productLine,
     "#" + card.cardNumber.replace(/^#+/, ""),

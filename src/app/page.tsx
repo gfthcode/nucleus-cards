@@ -4,10 +4,17 @@ import HomeDashboard from "./home-dashboard";
 
 const exhibition = getGalleryCards();
 
-export default function Home() {
+export default async function Home({ searchParams }: PageProps<"/">) {
+  const { exhibit } = await searchParams;
+  const position =
+    typeof exhibit === "string" && /^\d+$/.test(exhibit) ? Number(exhibit) : 1;
+  const start =
+    position >= 1 && position <= exhibition.length ? position - 1 : 0;
   return (
     <main id="home">
-      {exhibition.length === 9 && <CardGallery rows={exhibition} />}
+      {exhibition.length > 0 && (
+        <CardGallery key={start} rows={exhibition} start={start} />
+      )}
       <HomeDashboard />
     </main>
   );

@@ -6,6 +6,29 @@ const aisle = 7;
 const wrap = (value: number, size: number) =>
   value - Math.floor(value / size) * size;
 
+// Recycle only at the seam where both walls turn away from the camera.
+// Each step adds one new work on the outer wall and moves the nearest
+// outer work to the far end of the inner wall. The two runs never overlap.
+const innerCount = 2;
+export const frameCount = 9;
+const seam = 0.82;
+
+export const stepAt = (walk: number) => Math.floor(walk + (1 - seam));
+export const firstSlot = (step: number) => wrap(step, innerCount);
+
+function offsetAt(slot: number, step: number) {
+  return slot < innerCount
+    ? wrap(slot - step, innerCount)
+    : innerCount + wrap(slot - innerCount - step, frameCount - innerCount);
+}
+
+export function galleryWindow(step: number, count: number) {
+  return Array.from({ length: frameCount }, (_, slot) => {
+    const offset = offsetAt(slot, step);
+    return offset < count ? wrap(step + offset, count) : -1;
+  });
+}
+
 export function project(
   width: number,
   height: number,
@@ -16,11 +39,13 @@ export function project(
   const portrait = Math.min(1, Math.max(0, (1.36 - width / height) * 1.4));
   const horizon = height * (0.344 + 0.021 * portrait);
   const f = width * (0.58 + 0.16 * portrait);
-  const innerSlot = (n: number) => n < 2;
+  const innerSlot = (n: number) => n < innerCount;
+  const step = stepAt(walk);
   function theta(n: number) {
+    const place = offsetAt(n, step) - (walk - step);
     return innerSlot(n)
-      ? 0.1 + 0.343 * wrap(n + 0.79 + portrait * 0.25 - walk, 2)
-      : 0.411 + 0.2 * wrap(n - 2 + 0.82 + portrait * 0.3 - walk, 7);
+      ? 0.1 + 0.343 * (place + 0.79 + portrait * 0.25)
+      : 0.411 + 0.2 * (place - innerCount + seam + portrait * 0.3);
   }
   const lookIn = selected != null && innerSlot(selected);
   const toWall = lookIn ? 1 : -1;
@@ -49,7 +74,7 @@ export function project(
   const tangent = Math.acos(inner / radius);
   const far = tangent + Math.acos(inner / outer);
   const frameHeight = size + ((distance * height * 0.47) / f - size) * zoom;
-  const poses = Array.from({ length: 9 }, (_, i) => {
+  const poses = Array.from({ length: frameCount }, (_, i) => {
     const inside = innerSlot(i);
     const r = inside ? inner : outer;
     const artHeight = frameHeight * (inside ? 1 : 1 + (1 - zoom) * 0.11);

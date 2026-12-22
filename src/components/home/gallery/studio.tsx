@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { displayPlayerName } from "@/i18n/display-names";
-import type { FeaturedCardRecord } from "@/lib/featured-cards";
+import type { GalleryRecord } from "@/lib/featured-cards";
 import { Artwork, identity } from "./artwork";
 import styles from "./gallery.module.css";
 
@@ -32,14 +32,15 @@ const signature = (v: Entry) =>
   [v.id, v.mat, v.scale, v.label, v.frame].join("/");
 const limit = (n: number) => Math.max(1, Math.min(99, n));
 
-function restore(rows: FeaturedCardRecord[]): Entry[] {
+function restore(rows: GalleryRecord[]): Entry[] {
   const data: unknown = JSON.parse(localStorage.getItem(key) || "[]");
   if (!Array.isArray(data)) return [];
+  const validIds = new Set(rows.map((row) => row.card.id));
   const seen = new Set<string>();
   return data.filter((x) => {
     if (
       !x ||
-      !rows.some((r) => r.card.id === x.id) ||
+      !validIds.has(x.id) ||
       ![x.mat, x.scale, x.frame].every((n) => [0, 1, 2].includes(n)) ||
       ![0, 1].includes(x.label) ||
       !Number.isInteger(x.quantity) ||
@@ -51,7 +52,7 @@ function restore(rows: FeaturedCardRecord[]): Entry[] {
     return true;
   });
 }
-export function useBag(rows: FeaturedCardRecord[]) {
+export function useBag(rows: GalleryRecord[]) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [temporary, setTemporary] = useState(false);
   useLayoutEffect(() => {
@@ -189,7 +190,7 @@ export function CardStudio({
   onClose,
   onAdd,
 }: {
-  row: FeaturedCardRecord;
+  row: GalleryRecord;
   from: RefObject<HTMLElement | null>;
   en: boolean;
   onClose: () => void;
@@ -285,7 +286,7 @@ export function CardStudio({
               <Maximize size={15} />
               {large ? (en ? "Reduce" : "缩小") : en ? "Enlarge" : "放大看卡"}
             </button>
-            {row.image.backUrl && (
+            {card.image.backUrl && (
               <button onClick={() => setBack(!back)} aria-pressed={back}>
                 <RefreshCw size={15} />
                 {back ? (en ? "Front" : "正面") : en ? "Reverse" : "背面"}
@@ -351,8 +352,8 @@ export function CardStudio({
                 {identity(row)}
                 {card.parallel !== "Unspecified" && " · " + card.parallel}
               </p>
-              <a target="_blank" rel="noreferrer" href={row.image.sourceUrl}>
-                {row.image.sourceName} <ArrowUpRight size={14} />
+              <a target="_blank" rel="noreferrer" href={card.image.sourceUrl}>
+                {card.image.sourceName} <ArrowUpRight size={14} />
               </a>
             </details>
             <details>
@@ -377,7 +378,7 @@ export function CollectionBag({
   onClose,
 }: {
   bag: ReturnType<typeof useBag>;
-  rows: FeaturedCardRecord[];
+  rows: GalleryRecord[];
   en: boolean;
   onClose: () => void;
 }) {

@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import catalogue from "../../src/data/public-card-photos.json";
+
+const count = catalogue.records.length;
 
 test("walk, focus, customize, compare and reopen a local collection", async ({
   page,
@@ -61,7 +64,7 @@ test("walk, focus, customize, compare and reopen a local collection", async ({
   await button("列表").click();
   await expect(gallery).toHaveAttribute("data-grid", "true");
   const prints = gallery.locator("button:has([data-card-id])");
-  await expect(prints).toHaveCount(9);
+  await expect(prints).toHaveCount(count);
   await prints.first().click();
   await expect(gallery).toHaveAttribute("data-grid", "false");
   await expect(art.first()).toHaveAttribute("aria-pressed", "true");
@@ -82,6 +85,125 @@ test("walk, focus, customize, compare and reopen a local collection", async ({
   await page.goto("/classic", { waitUntil: "domcontentloaded" });
   await expect(gallery).toHaveCount(0);
   await expect(page.getByRole("region", { name: "精选实物卡" })).toBeVisible();
+});
+
+test("walk beyond the original nine, wrap, search, and open the correct catalogue card", async ({
+  page,
+}) => {
+  test.slow();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const gallery = page.getByRole("region", { name: "球星卡展廊" });
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const range = gallery.getByRole("slider", { name: "展廊位置" });
+  await expect(range).toHaveAttribute("max", String(count));
+  const ids = async () =>
+    gallery
+      .locator("[data-painting]")
+      .evaluateAll((nodes) =>
+        nodes
+          .map((node) => Number(node.getAttribute("data-painting")))
+          .sort((a, b) => a - b),
+      );
+  await expect.poll(ids).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  await button("向前漫游").click();
+  await expect.poll(ids).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  await button("向后漫游").click();
+  await expect(range).toHaveValue("1");
+  await button("向后漫游").click();
+  await expect(range).toHaveValue(String(count));
+  await button("向前漫游").click();
+  await expect(range).toHaveValue("1");
+  // A drag preview must not request every intervening photo.
+  const bounds = (await range.boundingBox())!;
+  const y = bounds.y + bounds.height / 2;
+  await page.mouse.move(bounds.x + 6, y);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + bounds.width - 6, y, { steps: 10 });
+  await expect(range).toHaveValue(String(count));
+  await expect.poll(ids).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  await page.mouse.up();
+  await expect(
+    gallery.locator('[data-painting="' + (count - 1) + '"]'),
+  ).toHaveCount(1);
+  await range.press("Home");
+  await expect(range).toHaveValue("1");
+  await range.press("End");
+  await expect(range).toHaveValue(String(count));
+  const last = gallery.locator(
+    '[data-painting="' + (count - 1) + '"] [data-card-id]',
+  );
+  const id = await last.getAttribute("data-card-id");
+  const record = catalogue.records.find(
+    (row) => "photo-" + row.sourceId === id,
+  )!;
+  expect(record).toBeDefined();
+  await button("列表").click();
+  const prints = gallery.locator("[data-catalogue-index]");
+  await expect(prints).toHaveCount(count);
+  expect(
+    await prints
+      .locator("[data-card-id]")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute("data-card-id")).sort(),
+      ),
+  ).toEqual(catalogue.records.map((r) => "photo-" + r.sourceId).sort());
+  await expect(prints.locator('img[loading="eager"]')).toHaveCount(0);
+  const search = gallery.getByRole("textbox", { name: "查找展品" });
+  await search.fill("missing-gallery-item-0000");
+  await expect(
+    gallery.getByText("没有匹配的展品。", { exact: false }),
+  ).toBeVisible();
+  await search.fill("SGA");
+  await expect(prints).toHaveCount(1);
+  await expect(prints.first()).toContainText("亚历山大");
+  await search.fill("#MS-GAR");
+  await expect(prints.first()).toContainText("MS-GAR");
+  await search.fill(
+    record.playerName + " #" + record.cardNumber.replace(/^#+/, ""),
+  );
+  await expect(prints).toHaveCount(1);
+  await prints.first().click();
+  const focused = gallery.locator('[data-painting][aria-pressed="true"]');
+  await expect(focused.locator("[data-card-id]")).toHaveAttribute(
+    "data-card-id",
+    id!,
+  );
+  await focused.click();
+  const studio = page.getByRole("dialog", { name: "展品详情" });
+  await expect(studio.getByRole("link", { name: "卡片档案" })).toHaveAttribute(
+    "href",
+    "/cards/" + id,
+  );
+  await button("加入收藏袋").click();
+  await expect(
+    page.getByRole("dialog", { name: "我的收藏袋" }).locator("[data-card-id]"),
+  ).toHaveAttribute("data-card-id", id!);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await button("收藏袋 (1)").click();
+  await expect(
+    page.getByRole("dialog", { name: "我的收藏袋" }).locator("[data-card-id]"),
+  ).toHaveAttribute("data-card-id", id!);
+});
+
+test("a gallery link opens a later group, and invalid positions keep the entrance", async ({
+  page,
+}) => {
+  const middle = Math.ceil(count / 2);
+  for (const [param, index] of [
+    [String(middle), middle],
+    ["-50", 1],
+    [String(count + 1), 1],
+  ] as const) {
+    await page.goto("/?exhibit=" + param, { waitUntil: "domcontentloaded" });
+    const range = page.getByRole("slider", { name: "展廊位置" });
+    await expect(range).toBeEnabled({ timeout: 15000 });
+    await expect(range).toHaveValue(String(index));
+    await expect(
+      page.locator('[data-painting="' + (index - 1) + '"]'),
+    ).toHaveCount(1);
+  }
 });
 
 test("the English market link stays clear of the controls on narrow screens", async ({

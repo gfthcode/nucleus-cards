@@ -1,9 +1,7 @@
 .gallery {
-  color-scheme: light;
-  --navy: #302746;
-  --paper: #fff4e6;
-  --gold: #ffe694;
-  --focus: #513d95;
+  --navy: var(--ink);
+  --paper: var(--canvas);
+  --gold: var(--tint);
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --serif: Georgia, "Times New Roman", "Songti SC", serif;
   --display: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
@@ -72,6 +70,31 @@
     #fef1df 49%,
     #f3dbc3 93%
   );
+}
+:global(html[data-theme="dark"]) .scene {
+  background: radial-gradient(
+    ellipse at 62% 32%,
+    #554148 0,
+    #342933 57%,
+    #291f29
+  );
+}
+:global(html[data-theme="dark"]) .scene::before {
+  background: linear-gradient(93deg, #3a2e37, #46353e 65%, #2b222e);
+}
+:global(html[data-theme="dark"]) .scene::after {
+  background: linear-gradient(
+    180deg,
+    var(--paper),
+    transparent 15% 75%,
+    #271e2a66
+  );
+}
+:global(html[data-theme="dark"]) .room [data-ceiling] {
+  fill: #2f2530;
+}
+:global(html[data-theme="dark"]) .room [data-floor] {
+  fill: #493834;
 }
 .scene::before,
 .scene::after {
@@ -266,7 +289,7 @@
   z-index: 8;
   pointer-events: none;
   background: var(--navy);
-  color: #fff5e9;
+  color: var(--paper);
   border-radius: 100px;
   font: 11px/1.25 var(--mono);
   left: 10px;
@@ -300,7 +323,7 @@
   place-items: center;
   border: 1px solid var(--navy);
   border-radius: 100%;
-  background: #fff4e6bb;
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
   transition:
     color 0.2s,
     background 0.2s;
@@ -313,7 +336,17 @@
   right: 2.65%;
   bottom: 4.3%;
   z-index: 3;
-  border: 1px solid #30274677;
+  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+}
+@media (min-width: 1100px), (max-width: 600px) {
+  .gallery .below::before {
+    content: attr(title);
+    position: absolute;
+    right: calc(100% + 12px);
+    font: 500 13px/1.4 var(--serif);
+    color: var(--ink);
+    white-space: nowrap;
+  }
 }
 .gallery .arrows button:hover,
 .gallery .below:hover {
@@ -376,7 +409,8 @@
   border-radius: 0;
   padding: 0;
   cursor: ew-resize;
-  background: linear-gradient(#30274675, #30274675) center / 100% 1px no-repeat;
+  background: linear-gradient(var(--subtle), var(--subtle)) center / 100% 1px
+    no-repeat;
   touch-action: pan-y;
 }
 .gallery .progress input:focus-visible {
@@ -452,7 +486,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 60px;
-  border: 1px solid #30274680;
+  border: 1px solid var(--subtle);
   font-weight: 600;
   min-width: 156px;
   letter-spacing: 0.04em;
@@ -496,7 +530,7 @@
   background: var(--paper);
   z-index: 6;
   padding: 12px 0;
-  border-bottom: 1px solid #30274633;
+  border-bottom: 1px solid var(--edge);
   box-shadow: 0 0 0 24px var(--paper);
   clip-path: inset(0 -24px);
   gap: 20px;
@@ -511,7 +545,7 @@
   gap: 8px;
   height: 42px;
   padding: 0 15px;
-  border: 1px solid #30274655;
+  border: 1px solid var(--edge);
   border-radius: 40px;
   color: var(--navy);
 }
@@ -528,7 +562,7 @@
   padding: 0;
 }
 .find input::placeholder {
-  color: #635971;
+  color: var(--subtle);
 }
 .find span {
   white-space: nowrap;
@@ -643,7 +677,7 @@
 .studioHeader {
   padding: 0 3.6vw;
   height: 60px;
-  border-bottom: 1px solid #37233f26;
+  border-bottom: 1px solid var(--edge);
   position: sticky;
   top: 0;
   z-index: 2;
@@ -679,7 +713,11 @@
   justify-items: center;
   align-content: center;
   min-height: calc(100dvh - 62px);
-  background: radial-gradient(ellipse at center, #fffaf2 20%, transparent 70%);
+  background: radial-gradient(
+    ellipse at center,
+    var(--panel-base) 20%,
+    transparent 70%
+  );
 }
 .size {
   width: min(67%, 43dvh);
@@ -723,6 +761,13 @@
   margin: 8px 0 18px;
   font-style: italic;
 }
+.editor .note {
+  color: var(--copy);
+  font: 15px/1.75 var(--museum-type);
+  text-wrap: pretty;
+  max-width: 48ch;
+  margin-bottom: 15px;
+}
 .links {
   display: flex;
   gap: 24px;
@@ -751,7 +796,7 @@
 }
 .editor fieldset button {
   padding: 7px 14px;
-  border: 1px solid #47374754;
+  border: 1px solid var(--edge);
   margin: 0 7px 5px 0;
   vertical-align: bottom;
   transition: background 0.2s;
@@ -785,7 +830,7 @@
   margin: 10px 0;
 }
 .quantity {
-  border: 1px solid #46345257;
+  border: 1px solid var(--edge);
   display: inline-flex;
   align-items: center;
   font: 14px var(--mono);
@@ -820,16 +865,16 @@
   transition: background 0.18s;
 }
 .gallery .primary:hover {
-  background: #534370;
+  background: var(--focus);
 }
 .editor > small {
   display: block;
   margin-bottom: 24px;
-  color: #5c5160;
+  color: var(--copy);
 }
 .editor details {
   padding: 13px 0;
-  border-top: 1px solid #38264342;
+  border-top: 1px solid var(--edge);
   font-size: 14px;
 }
 .editor details summary {
@@ -853,7 +898,7 @@
   width: min(clamp(360px, 29vw, 510px), 95vw);
   max-width: 100vw;
   margin: 0;
-  background: #ffe6e5;
+  background: var(--panel-base);
   animation: slide 0.42s cubic-bezier(0.2, 0.74, 0.1, 1) both;
 }
 .bag[open] {
@@ -865,7 +910,7 @@
   padding: 24px;
 }
 .bagTop {
-  border-bottom: 1px solid #30274640;
+  border-bottom: 1px solid var(--edge);
 }
 .gallery .bagTop h2 {
   font-size: 26px;
@@ -885,7 +930,7 @@
   align-items: center;
   gap: 18px;
   padding: 24px 0;
-  border-bottom: 1px solid #30274640;
+  border-bottom: 1px solid var(--edge);
 }
 .entries article > button {
   align-self: start;
@@ -902,7 +947,7 @@
 }
 .bagBottom {
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
-  border-top: 1px solid #30274640;
+  border-top: 1px solid var(--edge);
 }
 .bagBottom > p {
   font-size: 20px;

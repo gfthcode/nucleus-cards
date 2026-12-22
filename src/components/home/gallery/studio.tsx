@@ -16,6 +16,7 @@ import {
 import { useI18n } from "@/i18n/client";
 import { displayPlayerName } from "@/i18n/display-names";
 import type { GalleryRecord } from "@/lib/featured-cards";
+import { exhibitionNote } from "@/lib/exhibition-notes";
 import { Artwork, identity } from "./artwork";
 import styles from "./gallery.module.css";
 
@@ -301,6 +302,9 @@ export function CardStudio({
               {!en && name !== row.player.name && name + " · "}
               {identity(row)}
             </p>
+            {exhibitionNote(card.id, en) && (
+              <p className={styles.note}>{exhibitionNote(card.id, en)}</p>
+            )}
             <div className={styles.links}>
               <Link href={"/cards/" + card.id}>
                 {en ? "Card record" : "卡片档案"} <ArrowUpRight size={14} />
@@ -344,7 +348,7 @@ export function CardStudio({
             <small>
               {en
                 ? "A display preview on this device. No purchase or change to your holdings."
-                : "仅保存在本机，用于预览装裱效果。不会下单或更改持仓。"}
+                : "收藏袋会在这台设备上记住你的装裱选择，不会下单或更改持仓。"}
             </small>
             <details>
               <summary>{en ? "Card and source" : "版本与图片出处"}</summary>

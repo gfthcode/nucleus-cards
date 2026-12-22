@@ -93,8 +93,8 @@ export function AnalysisResearch({
           <h1>{en ? "Card research" : "卡片研究"}</h1>
           <p>
             {en
-              ? "Rule-based review of card evidence and season performance. No price predictions."
-              : "按卡片身份核对行情证据，结合赛季表现解读。以下为规则分析，不预测价格。"}
+              ? "Check the edition against sales records, then explore the player’s season. This rule-based review does not predict prices."
+              : "先核对这张卡的版本和成交记录，再看球员这个赛季的表现。以下解读基于固定规则，不预测价格。"}
           </p>
         </div>
         <a href="#research-desk">

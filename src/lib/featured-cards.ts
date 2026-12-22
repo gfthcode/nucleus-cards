@@ -54,18 +54,29 @@ export type GalleryRecord = {
   player: Pick<Player, "name" | "displayNameZh">;
 };
 
+const exhibitOrder = [
+  "Victor Wembanyama",
+  "Anthony Edwards",
+  "LeBron James",
+  "Stephen Curry",
+  "Ace Bailey",
+  "Luka Dončić",
+  "Shai Gilgeous-Alexander",
+  "Giannis Antetokounmpo",
+  "Nikola Jokić",
+];
+const gallery = selectCards(exhibitOrder);
+const positions = new Map(
+  gallery.map(({ card }, index) => [card.id, index + 1]),
+);
+
+export function galleryPath(id: string) {
+  const place = positions.get(id);
+  return place ? "/?exhibit=" + place : undefined;
+}
+
 export function getGalleryCards(): GalleryRecord[] {
-  return selectCards([
-    "Victor Wembanyama",
-    "Anthony Edwards",
-    "LeBron James",
-    "Stephen Curry",
-    "Ace Bailey",
-    "Luka Dončić",
-    "Shai Gilgeous-Alexander",
-    "Giannis Antetokounmpo",
-    "Nikola Jokić",
-  ]).map(({ card, image, player }) => {
+  return gallery.map(({ card, image, player }) => {
     const {
       id,
       brand,

@@ -75,3 +75,7 @@ The review cache records the Git blobs and assessments. Both repositories publis
 ## 2026-12-22 — Full gallery catalogue
 
 Reviewed [Swiper virtual slides](https://github.com/nolimits4web/swiper/blob/master/src/modules/virtual/virtual.ts) and its package manifest and MIT license. Reference score 90/100. Keep the number of projected frames constant and map positions to catalogue IDs at camera boundaries. The two curved walls have different periods, so the existing projection remains in place. A separate virtual scroll library would replace the gallery and add another input handler. No dependency or external script was added.
+
+## 2026-12-22 — Museum labels and navigation
+
+Reviewed the [Art Institute of Chicago artwork block](https://github.com/art-institute-of-chicago/artic.edu/blob/93dab758d41c46be21c4990a98de43c5de7b0916/resources/views/site/blocks/artwork.blade.php) and repository license (AGPL-3.0, 88/100). Keep the artwork, label, image credit and gallery location together. Write original observations against the exact scan ID and offer a return to its frame from the record. No template, text, imagery, framework or package was imported. The visit uses existing photographic records, local controls and catalogue filters.

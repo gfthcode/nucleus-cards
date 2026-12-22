@@ -278,7 +278,7 @@ export function CardGallery({
             <div aria-live="polite">
               {focus == null ? (
                 <p>
-                  {en ? "Scroll or drag to walk" : "滚动或横向拖动，漫步展廊"}
+                  {en ? "Scroll or drag to explore" : "滚动或横拖，沿展墙漫步"}
                   <br />
                   {how}
                 </p>
@@ -370,7 +370,8 @@ export function CardGallery({
           <a
             className={styles.below}
             href="#collector-desk"
-            aria-label={en ? "Collector dashboard" : "向下查看精选卡片"}
+            aria-label={en ? "Gallery guide" : "观展导览"}
+            title={en ? "Gallery guide" : "观展导览"}
           >
             <ArrowDown size={19} />
           </a>

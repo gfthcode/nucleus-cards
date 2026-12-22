@@ -106,7 +106,10 @@ export default async function RootLayout({
             gap.remove();
           }
         }
-        try{document.documentElement.dataset.theme=localStorage.getItem('nucleus-theme')||'dark'}catch(e){}
+        try{
+          const theme = localStorage.getItem('nucleus-theme');
+          if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        }catch(e){}
       `,
           }}
         />

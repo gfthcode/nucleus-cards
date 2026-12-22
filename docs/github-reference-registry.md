@@ -59,3 +59,15 @@ Rechecked the accessibility reference above (93/100) for target size and unobscu
 ### Local backups and private exports
 
 Reviewed [PostgrestTransformBuilder](https://github.com/supabase/supabase-js/blob/f8c16e3f1596f55ae26f922122b83b307f1ff775/packages/core/postgrest-js/src/PostgrestTransformBuilder.ts), the MIT license and [Supabase range documentation](https://supabase.com/docs/reference/javascript/range) with the existing RLS and React form references. Score 97/100. Use the installed client to read owner-filtered rows in stable, inclusive ranges. Enforce a field allowlist and reject incomplete results. See [attachment headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition). Local market backups never go through the account API. No copied code, extra package or paid service.
+
+## 2026-12-22 — Home exhibition
+
+The review used the recording's website area as a visual reference. The gallery keeps existing card images, attributions and routes. It runs without a rendering engine, new scripts, keys or network providers.
+
+| GitHub source | Applied pattern | Scope |
+| --- | --- | --- |
+| [Choreograph](https://github.com/emilkowalski/skills/blob/main/skills/choreograph/SKILL.md) | Focus a frame, carry that image into details, then restore the view. Account for interrupted motion. | No plugin installation or third-party runtime. |
+| [Animate](https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md) | Keep transforms local to the moving object, allow a motion-free path through every interaction. | Use native browser timelines. Test projected geometry separately. |
+| [ScrollControls](https://github.com/pmndrs/drei/blob/master/src/web/ScrollControls.tsx) | Time-based damping with an idle cutoff for walking along a curve. | The project uses DOM frames and browser scrolling. No Three.js or canvas renderer. |
+
+The review cache records the Git blobs and assessments. Both repositories publish MIT licenses. No upstream code or packages were installed. Confirm real scrolling, touch, source identity and the original homepage in the collector validation workflow.

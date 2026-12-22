@@ -37,3 +37,9 @@ Rechecked the Accessibility skill's focus and target guidance against the public
 Reviewed the installed Supabase skill (0.1.2), the corresponding [GitHub RLS reference](https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/references/security-rls-basics.md) and the existing accessibility and React references. Check account changes, explicit ownership filters, duplicate clicks, hidden amounts, bilingual form labels and keyboard cancellation. The public practice page must not read or write account records. Use the existing toolchain only.
 
 For data portability, reuse the account isolation and accessibility skills above. Verify an owner mismatch, excluded fields, range boundaries, partial failures and the local-only backup preview in the project validation skill.
+
+## 2026-12-22 — Gallery motion
+
+Reviewed [Choreograph](https://github.com/emilkowalski/skills/blob/main/skills/choreograph/SKILL.md) and [Animate](https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md) from emilkowalski/skills for scene transitions, handoff timing, interruption and reduced motion. Both are MIT-licensed guidance. Use them as design references only. No installation, network access at runtime, access key or third-party execution is required. Geometry and native modal behavior require browser tests.
+
+The video-understanding skill mapped the interaction sequence. The redesign and Playwright skills informed visual comparisons. See [collector-market-validation](../skills/collector-market-validation/SKILL.md) for the regression path.

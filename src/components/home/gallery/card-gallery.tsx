@@ -1,0 +1,359 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Heart,
+  ShoppingBag,
+  X,
+} from "lucide-react";
+import type { FeaturedCardRecord } from "@/lib/featured-cards";
+import { displayPlayerName } from "@/i18n/display-names";
+import { useI18n } from "@/i18n/client";
+import { useInteractive } from "@/components/use-interactive";
+import { Artwork, identity } from "./artwork";
+import { useWalk } from "./use-walk";
+import { useBag, CollectionBag, CardStudio } from "./studio";
+import styles from "./gallery.module.css";
+
+export function CardGallery({ rows }: { rows: FeaturedCardRecord[] }) {
+  const { locale } = useI18n();
+  const en = locale === "en";
+  const interactive = useInteractive();
+  const [list, setList] = useState(false);
+  const [focus, setFocus] = useState<number | null>(null);
+  const [item, setItem] = useState<FeaturedCardRecord | null>(null);
+  const [showBag, setShowBag] = useState(false);
+  const bag = useBag(rows);
+  const source = useRef<HTMLElement | null>(null);
+  const gallery = useRef<HTMLElement>(null);
+  const tooltip = useRef<HTMLSpanElement>(null);
+  const exit = useCallback(() => setFocus(null), []);
+  const { camera, scene, enterFromGrid } = useWalk(!list, exit);
+  const tools = interactive ? document.getElementById("gallery-tools") : null;
+  function zoomOut() {
+    setFocus(null);
+    camera.current?.aim(null);
+  }
+  function switchView(grid: boolean) {
+    if (list === grid) return;
+    zoomOut();
+    setList(grid);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  function open(i: number, from: HTMLElement) {
+    const cam = camera.current;
+    if (list) {
+      enterFromGrid(i);
+      switchView(false);
+      setFocus(i);
+      return;
+    }
+    if (focus !== i) {
+      if (focus !== null) {
+        zoomOut();
+        return;
+      }
+      setFocus(i);
+      cam?.aim(i);
+      return;
+    }
+    source.current = from;
+    setItem(rows[i]);
+  }
+  useEffect(() => {
+    if (list || item || showBag) return;
+    function keys(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        (event.target as Element)?.closest(
+          "input,textarea,select,[contenteditable],dialog,header",
+        ) ||
+        document.querySelector("dialog[open]") ||
+        !gallery.current ||
+        gallery.current.getBoundingClientRect().bottom < innerHeight * 0.5
+      )
+        return;
+      if (event.key === "Escape") {
+        setFocus(null);
+        camera.current?.aim(null);
+      }
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        camera.current?.move(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    }
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  }, [camera, item, showBag, list]);
+  const switcher = (
+    <div
+      className={styles.switcher}
+      role="group"
+      aria-label={en ? "Display mode" : "展示方式"}
+    >
+      <button
+        disabled={!interactive}
+        aria-pressed={!list}
+        onClick={() => switchView(false)}
+      >
+        {en ? "Gallery" : "展廊"}
+      </button>
+      <button
+        disabled={!interactive}
+        aria-pressed={list}
+        onClick={() => switchView(true)}
+      >
+        {en ? "List" : "列表"}
+      </button>
+    </div>
+  );
+  const how = en ? "Select a card to zoom" : "点击卡片，拉近查看";
+  const caption = en ? "Open the card" : "打开卡片";
+  return (
+    <section
+      className={styles.gallery}
+      ref={gallery}
+      aria-label={en ? "Card exhibition" : "球星卡展廊"}
+      data-grid={list}
+      data-focus={focus !== null}
+    >
+      {tools &&
+        createPortal(
+          <>
+            <Link href="/watchlist" aria-label={en ? "Watchlist" : "关注列表"}>
+              <Heart size={17} />
+            </Link>
+            <button
+              aria-label={
+                (en ? "Collection bag" : "收藏袋") + " (" + bag.total + ")"
+              }
+              aria-haspopup="dialog"
+              onClick={() => setShowBag(true)}
+            >
+              <ShoppingBag size={17} />
+              {bag.total > 0 && <small>{bag.total}</small>}
+            </button>
+          </>,
+          tools,
+        )}
+      {list ? (
+        <div className={styles.list}>
+          <div className={styles.listBar}>
+            <h2>{en ? "ALL CARDS" : "全部展品"}</h2>
+            {switcher}
+          </div>
+          <div className={styles.grid}>
+            {rows.map((row, i) => (
+              <button
+                key={row.card.id}
+                aria-label={
+                  (en ? "Approach " : "靠近 ") +
+                  displayPlayerName(row.player, locale)
+                }
+                onClick={(e) => open(i, e.currentTarget)}
+                disabled={!interactive}
+              >
+                <Artwork row={row} />
+                <strong>{displayPlayerName(row.player, locale)}</strong>
+                <small>{identity(row)}</small>
+              </button>
+            ))}
+          </div>
+          <Link href="/market">
+            {en ? "Browse the full catalogue" : "浏览全部球星卡"}{" "}
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      ) : (
+        <>
+          <div
+            className={styles.scene}
+            ref={scene}
+            onDragStart={(e) => e.preventDefault()}
+            onClick={(e) => {
+              if (e.target === e.currentTarget && !camera.current?.moved)
+                zoomOut();
+            }}
+            onPointerMove={(e) => {
+              if (tooltip.current && e.pointerType === "mouse") {
+                tooltip.current.style.transform =
+                  "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+              }
+            }}
+          >
+            <svg
+              className={styles.room}
+              aria-hidden="true"
+              width="100%"
+              height="100%"
+            >
+              <defs>
+                <linearGradient id="parquet" x1="0%" x2="100%" y1="0%" y2="0%">
+                  <stop offset="0%" stopColor="#e6c9a1" />
+                  <stop offset="22%" stopColor="#eed5b2" />
+                  <stop offset="70%" stopColor="#f2dfc1" />
+                  <stop offset="100%" stopColor="#e7cda9" />
+                </linearGradient>
+              </defs>
+              <path data-ceiling="" fill="#f9ecdc" />
+              <path data-floor="" fill="url(#parquet)" />
+            </svg>
+            <div className={styles.wall} data-wall="">
+              {rows.map((row, i) => {
+                const name = displayPlayerName(row.player, locale);
+                return (
+                  <button
+                    key={row.card.id}
+                    data-painting={i}
+                    className={styles.painting}
+                    aria-label={
+                      (focus === i ? caption : en ? "Approach" : "靠近") +
+                      " " +
+                      name
+                    }
+                    aria-pressed={focus === i}
+                    disabled={!interactive}
+                    tabIndex={focus !== null && focus !== i ? -1 : 0}
+                    onClick={(e) => {
+                      if (e.detail && camera.current?.moved) return;
+                      open(i, e.currentTarget);
+                    }}
+                  >
+                    <Artwork
+                      row={row}
+                      priority={i === 0 || i === 2 || i === 3}
+                    />
+                    <span className={styles.label}>
+                      <strong>{row.player.name}</strong>
+                      <i>{row.card.productLine}</i>
+                      {row.card.releaseYear}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <span className={styles.tooltip} ref={tooltip} aria-hidden>
+              {focus === null ? (en ? "Look closer" : "靠近看") : caption}
+            </span>
+          </div>
+          <div className={styles.arrows}>
+            {focus == null ? (
+              <>
+                <button
+                  disabled={!interactive}
+                  aria-label={en ? "Walk back" : "向后漫游"}
+                  onClick={() => camera.current?.move(-1)}
+                >
+                  <ArrowLeft />
+                </button>
+                <button
+                  disabled={!interactive}
+                  aria-label={en ? "Walk forward" : "向前漫游"}
+                  onClick={() => camera.current?.move(1)}
+                >
+                  <ArrowRight />
+                </button>
+              </>
+            ) : (
+              <button
+                aria-label={en ? "Step back" : "退回展廊"}
+                onClick={zoomOut}
+              >
+                <X />
+              </button>
+            )}
+          </div>
+          <div className={styles.instructions}>
+            <div aria-live="polite">
+              {focus == null ? (
+                <p>
+                  {en ? "Scroll or drag to walk" : "滚动或横向拖动，漫步展廊"}
+                  <br />
+                  {how}
+                </p>
+              ) : (
+                <button
+                  onClick={() => {
+                    const frame = scene.current?.querySelector<HTMLElement>(
+                      '[data-painting="' + focus + '"]',
+                    );
+                    if (frame) open(focus, frame);
+                  }}
+                >
+                  {caption} <ArrowUpRight size={14} />
+                </button>
+              )}
+            </div>
+            {switcher}
+          </div>
+          <div className={styles.title}>
+            <span>
+              {focus === null
+                ? en
+                  ? "You are walking past"
+                  : "正在展出"
+                : displayPlayerName(rows[focus].player, locale)}{" "}
+              <i>/</i> {focus == null ? "NBA · 09" : "0" + (focus + 1)}
+            </span>
+            <div>
+              <svg
+                viewBox="0 0 900 144"
+                role="img"
+                aria-label="Nucleus Cards"
+                preserveAspectRatio="none"
+              >
+                <text
+                  x="-3"
+                  y="141"
+                  textLength="901"
+                  lengthAdjust="spacingAndGlyphs"
+                >
+                  NUCLEUS CARDS
+                </text>
+              </svg>
+              <Link href="/market">
+                {en ? "Enter market" : "进入行情"} <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+          <a
+            className={styles.below}
+            href="#collector-desk"
+            aria-label={en ? "Collector dashboard" : "向下查看精选卡片"}
+          >
+            <ArrowDown size={19} />
+          </a>
+        </>
+      )}
+      {item && (
+        <CardStudio
+          row={item}
+          from={source}
+          en={en}
+          onClose={() => setItem(null)}
+          onAdd={(entry) => {
+            bag.add(entry);
+            setShowBag(true);
+          }}
+        />
+      )}
+      {showBag && (
+        <CollectionBag
+          bag={bag}
+          rows={rows}
+          en={en}
+          onClose={() => setShowBag(false)}
+        />
+      )}
+    </section>
+  );
+}

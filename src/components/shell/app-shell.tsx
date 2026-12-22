@@ -25,6 +25,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { locale, t } = useI18n();
   const en = locale === "en";
+  const exhibition = pathname === "/";
   if (pathname === examplePath)
     return (
       <>
@@ -38,7 +39,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       pathname,
     );
   const catalogue =
-    pathname === "/" ||
+    exhibition ||
+    pathname === "/classic" ||
     pathname === "/market" ||
     pathname === "/teams" ||
     pathname.startsWith("/teams/") ||
@@ -46,7 +48,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/cards/photo-") ||
     pathname === "/analysis";
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-exhibition={exhibition || undefined}>
       {!personal && <Analytics />}
       <a className={styles.skipLink} href="#main-content">
         {t("shell.skipToContent")}
@@ -78,11 +80,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             aria-label={productConfig.name}
           >
             <Image src="/icon.svg" alt="" width={30} height={30} unoptimized />
-            <b>NUCLEUS</b>
+            <b>{exhibition ? "Nucleus" : "NUCLEUS"}</b>
           </Link>
+          {exhibition && (
+            <nav
+              className={styles.index}
+              aria-label={en ? "Gallery links" : "展廊导航"}
+            >
+              <Link href="/market">{en ? "Market" : "行情"}</Link>
+              <Link href="/teams">{en ? "Teams" : "球队"}</Link>
+              <Link href="/analysis">{en ? "Research" : "AI 分析"}</Link>
+              <Link href="#collector-desk">{en ? "Explore" : "探索"}</Link>
+              <Link href="/classic">{en ? "Classic" : "经典版"}</Link>
+            </nav>
+          )}
           <GlobalSearch />
           <RepositoryLink placement="header" />
           <HeaderControls />
+          {exhibition && (
+            <div id="gallery-tools" className={styles.galleryTools} />
+          )}
         </header>
         {!catalogue && (!personal || pathname === "/collections/demo") && (
           <DataTrustBar />
@@ -111,7 +128,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <RepositoryLink placement="footer" />
         </footer>
       </div>
-      <ShellMobileNavigation key={pathname} />
+      <ShellMobileNavigation key={pathname} exhibition={exhibition} />
       <PwaRegister />
     </div>
   );

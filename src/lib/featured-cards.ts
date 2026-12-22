@@ -1,5 +1,6 @@
 import { getPlayer, publicPhotoCards } from "@/lib/demo-data";
 import { hasAuthenticPhoto, spotlight } from "@/lib/market-browser";
+import type { PhotoRef } from "@/lib/card-images";
 import type { Card, CardImageRecord, Player } from "@/types/domain";
 
 export interface FeaturedCardRecord {
@@ -26,15 +27,34 @@ function selectCards(names: string[]): FeaturedCardRecord[] {
       const rank = (name: string) =>
         names.includes(name) ? names.indexOf(name) : names.length;
       return rank(a.player.name) - rank(b.player.name);
-    })
-    .slice(0, names.length);
+    });
 }
 
 export function getFeaturedCards() {
-  return selectCards(spotlight);
+  return selectCards(spotlight).slice(0, spotlight.length);
 }
 
-export function getGalleryCards() {
+// Send only the public identity, front/back scan and source used in the gallery.
+// Retain the original featured order at the entrance, then walk the whole catalogue.
+export type GalleryRecord = {
+  card: Pick<
+    Card,
+    | "id"
+    | "brand"
+    | "releaseYear"
+    | "productLine"
+    | "parallel"
+    | "cardNumber"
+    | "grade"
+    | "gradingCompany"
+    | "demo"
+  > & {
+    image: PhotoRef & Pick<CardImageRecord, "sourceName" | "sourceUrl">;
+  };
+  player: Pick<Player, "name" | "displayNameZh">;
+};
+
+export function getGalleryCards(): GalleryRecord[] {
   return selectCards([
     "Victor Wembanyama",
     "Anthony Edwards",
@@ -45,5 +65,51 @@ export function getGalleryCards() {
     "Shai Gilgeous-Alexander",
     "Giannis Antetokounmpo",
     "Nikola Jokić",
-  ]);
+  ]).map(({ card, image, player }) => {
+    const {
+      id,
+      brand,
+      releaseYear,
+      productLine,
+      parallel,
+      cardNumber,
+      grade,
+      gradingCompany,
+      demo,
+    } = card;
+    const {
+      cardId,
+      frontUrl,
+      backUrl,
+      width,
+      height,
+      imageVerified,
+      sourceName,
+      sourceUrl,
+    } = image;
+    return {
+      card: {
+        id,
+        brand,
+        releaseYear,
+        productLine,
+        parallel,
+        cardNumber,
+        grade,
+        gradingCompany,
+        demo,
+        image: {
+          cardId,
+          frontUrl,
+          backUrl,
+          width,
+          height,
+          imageVerified,
+          sourceName,
+          sourceUrl,
+        },
+      },
+      player: { name: player.name, displayNameZh: player.displayNameZh },
+    };
+  });
 }

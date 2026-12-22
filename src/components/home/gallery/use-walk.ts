@@ -1,20 +1,22 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import { project } from "./projection";
+import { useLayoutEffect, useRef, useState } from "react";
+import { firstSlot, project, stepAt } from "./projection";
 
 type Camera = {
   move: (delta: number) => void;
-  aim: (index: number | null) => void;
+  aim: (slot: number | null) => void;
+  seek: (index: number) => void;
   moved: boolean;
 };
 
 const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));
 
-export function useWalk(active: boolean, onExit: () => void) {
+export function useWalk(active: boolean, onExit: () => void, start: number) {
   const scene = useRef<HTMLDivElement>(null);
   const camera = useRef<Camera | null>(null);
-  const position = useRef(0);
+  const position = useRef(start);
+  const [step, setStep] = useState(start);
   const fromGrid = useRef<number | null>(null);
   const entered = useRef(false);
   useLayoutEffect(() => {
@@ -24,7 +26,7 @@ export function useWalk(active: boolean, onExit: () => void) {
     const floor = root.querySelector("path[data-floor]")!;
     const ceiling = root.querySelector("path[data-ceiling]")!;
     const frames = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-painting]"),
+      root.querySelectorAll<HTMLElement>("[data-slot]"),
     );
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let w = 0,
@@ -33,14 +35,22 @@ export function useWalk(active: boolean, onExit: () => void) {
       last = 0;
     let walk = position.current,
       target = walk;
+    let shown = stepAt(walk);
     let arriving = !entered.current && !reduced.matches;
     entered.current = true;
-    if (arriving) walk -= 0.58;
+    // Start just inside the opening window so the intro never requests
+    // the final card or swaps one of the featured frames on first paint.
+    if (arriving) walk -= 0.16;
     let selected: number | null = null;
     let zoom = 0,
       aim = 0;
     function draw() {
       if (!w || !h) return;
+      const next = stepAt(walk);
+      if (shown !== next) {
+        shown = next;
+        setStep(next);
+      }
       const p = project(w, h, walk, selected, zoom);
       wall.style.top = p.horizon + "px";
       floor.setAttribute("d", p.floor);
@@ -81,11 +91,18 @@ export function useWalk(active: boolean, onExit: () => void) {
     }
     const controls: Camera = {
       moved: false,
-      aim(index) {
+      seek(index) {
+        arriving = false;
+        selected = null;
+        aim = zoom = 0;
+        position.current = walk = target = index;
+        draw();
+      },
+      aim(slot) {
         arriving = false;
         target = walk;
-        if (index != null) selected = index;
-        aim = index == null ? 0 : 1;
+        if (slot != null) selected = slot;
+        aim = slot == null ? 0 : 1;
         render();
       },
       move(delta) {
@@ -111,17 +128,15 @@ export function useWalk(active: boolean, onExit: () => void) {
     const requested = fromGrid.current;
     fromGrid.current = null;
     if (requested !== null) {
-      walk =
-        target =
-        position.current =
-          requested < 2 ? requested : requested - 3;
+      walk = target = position.current = shown = requested;
       arriving = false;
     }
     resize();
     if (arriving) render();
     if (requested !== null) {
-      controls.aim(requested);
-      frames[requested].focus({ preventScroll: true });
+      const slot = firstSlot(requested);
+      controls.aim(slot);
+      frames[slot].focus({ preventScroll: true });
     }
 
     let id = -1,
@@ -175,7 +190,8 @@ export function useWalk(active: boolean, onExit: () => void) {
     // Release vertical wheel input to the rest of the homepage after a short walk.
     // Trackpads can always pan horizontally. Native vertical touch scrolling stays intact.
     let distance = 0,
-      direction = 0;
+      direction = 0,
+      lastWheel = 0;
     function wheel(e: WheelEvent) {
       if (e.ctrlKey || e.metaKey || !e.cancelable) return;
       if (aim) {
@@ -198,7 +214,11 @@ export function useWalk(active: boolean, onExit: () => void) {
           distance = 0;
           return;
         }
-        if (direction !== Math.sign(v)) distance = 0;
+        // A fresh wheel gesture can continue the walk. A sustained
+        // vertical scroll still passes through to the dashboard.
+        if (e.timeStamp - lastWheel > 350 || direction !== Math.sign(v))
+          distance = 0;
+        lastWheel = e.timeStamp;
         direction = Math.sign(v);
         if (distance > Math.min(620, h * 0.75)) return;
         distance += Math.abs(v);
@@ -224,6 +244,7 @@ export function useWalk(active: boolean, onExit: () => void) {
   }, [active, onExit]);
   function enterFromGrid(index: number) {
     fromGrid.current = index;
+    setStep(index);
   }
-  return { scene, camera, enterFromGrid };
+  return { scene, camera, enterFromGrid, step };
 }

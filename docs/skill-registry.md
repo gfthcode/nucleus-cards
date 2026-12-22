@@ -43,3 +43,7 @@ For data portability, reuse the account isolation and accessibility skills above
 Reviewed [Choreograph](https://github.com/emilkowalski/skills/blob/main/skills/choreograph/SKILL.md) and [Animate](https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md) from emilkowalski/skills for scene transitions, handoff timing, interruption and reduced motion. Both are MIT-licensed guidance. Use them as design references only. No installation, network access at runtime, access key or third-party execution is required. Geometry and native modal behavior require browser tests.
 
 The video-understanding skill mapped the interaction sequence. The redesign and Playwright skills informed visual comparisons. See [collector-market-validation](../skills/collector-market-validation/SKILL.md) for the regression path.
+
+## 2026-12-22 — Large photo galleries
+
+Rechecked [React Best Practices](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/rules/rendering-content-visibility.md) for long galleries (v1.0.0, MIT, reference only, 96/100). Reserve the portrait frame dimensions, let the browser defer offscreen thumbnails, and keep active wall photographs eager. No new key, cost, script or package. Verify live gallery IDs against the source manifest with the existing collector validation skill.

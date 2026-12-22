@@ -15,7 +15,8 @@
     "Supabase owner scoped workspace and React search",
     "Private collection data portability and owner-scoped range queries",
     "Mobile fixed navigation and late host badges",
-    "SKILL.md React animation choreography, trading card gallery, curved gallery ScrollControls"
+    "SKILL.md React animation choreography, trading card gallery, curved gallery ScrollControls",
+    "React virtual gallery, Swiper virtual slides, stable IDs, SKILL.md rendering-content-visibility"
   ],
   "scoreDimensions": {
     "taskFit": 25,
@@ -29,6 +30,31 @@
   },
   "notes": "Engineering estimates only. Scores follow scoreDimensions order. Blobs identify reviewed files. No external code installed.",
   "references": [
+    {
+      "repo": "nolimits4web/swiper",
+      "file": "src/modules/virtual/virtual.ts",
+      "ref": "master",
+      "blob": "e5c1bd501c964510adee481dbd700322b3f0bc45",
+      "version": "14.5.0",
+      "category": "Gallery catalogue",
+      "pattern": "Map a bounded set of moving frames onto a full catalogue of immutable card IDs. Only recycle when a frame crosses a wall boundary.",
+      "limits": "The gallery projects two walls. Do not install a linear carousel or run upstream scripts.",
+      "scores": [
+        22,
+        18,
+        14,
+        13,
+        8,
+        5,
+        5,
+        5
+      ],
+      "total": 90,
+      "license": "MIT",
+      "reviewed": "2026-12-22",
+      "decision": "reference only",
+      "url": "https://github.com/nolimits4web/swiper/blob/master/src/modules/virtual/virtual.ts"
+    },
     {
       "repo": "emilkowalski/skills",
       "file": "skills/choreograph/SKILL.md",
@@ -108,7 +134,7 @@
       "blob": "f5a51b96071cb285913badc2376c2aa56d9124a7",
       "version": "1.0.0",
       "category": "React performance",
-      "pattern": "Keep compact market rows at the server boundary and index filters once. Verify first interaction with delayed scripts.",
+      "pattern": "Keep compact market rows at the server boundary and index filters once. Verify first interaction with delayed scripts. Defer offscreen gallery thumbnails while reserving their frame size.",
       "limits": "Avoid runtime dependencies or applying every convention across unrelated routes.",
       "scores": [
         25,
@@ -122,9 +148,13 @@
       ],
       "total": 96,
       "license": "MIT",
-      "reviewed": "2026-12-20",
+      "reviewed": "2026-12-22",
       "decision": "reference only",
-      "url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md"
+      "url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+      "relatedFile": {
+        "file": "skills/react-best-practices/rules/rendering-content-visibility.md",
+        "blob": "aa6656362b2c0dad9ffea788b5850843d6c0629e"
+      }
     },
     {
       "repo": "addyosmani/web-quality-skills",

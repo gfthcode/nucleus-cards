@@ -20,6 +20,7 @@ export function CardVisual({
   density = "default",
   priority = false,
   immediate = false,
+  trackLoad = false,
   onPhotoError,
   linkSource = false,
 }: {
@@ -44,6 +45,7 @@ export function CardVisual({
   side?: "front" | "back";
   priority?: boolean;
   immediate?: boolean;
+  trackLoad?: boolean;
   density?: "default" | "compact" | "image";
 }) {
   const { locale, t } = useI18n();
@@ -66,7 +68,7 @@ export function CardVisual({
   function checkLoaded(node: HTMLImageElement | null) {
     if (!node?.complete) return;
     if (!node.naturalWidth) failPhoto();
-    else if (immediate) node.dataset.loaded = "true";
+    else if (trackLoad) node.dataset.loaded = "true";
   }
   const hasPhoto = Boolean(
     imageUrl &&
@@ -124,7 +126,7 @@ export function CardVisual({
             }
             referrerPolicy="no-referrer"
             decoding={immediate ? "sync" : "async"}
-            onLoad={immediate ? (e) => checkLoaded(e.currentTarget) : undefined}
+            onLoad={trackLoad ? (e) => checkLoaded(e.currentTarget) : undefined}
             onError={failPhoto}
           />
         ) : illustration ? (

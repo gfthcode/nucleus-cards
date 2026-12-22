@@ -20,6 +20,7 @@
 }
 .gallery[data-grid="true"] {
   height: auto;
+  overflow: visible;
   min-height: var(--stage);
 }
 @media (scripting: none) {
@@ -348,9 +349,53 @@
   height: clamp(72px, 15.6svh, 13vw);
   overflow: visible;
 }
-.title i {
-  font-style: normal;
-  margin: 0 0.44em;
+.title .progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.progress > span {
+  width: min(11vw, 145px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.progress b {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.progress input {
+  pointer-events: auto;
+  appearance: none;
+  margin: 0;
+  width: clamp(140px, 17vw, 300px);
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  cursor: ew-resize;
+  background: linear-gradient(#30274675, #30274675) center / 100% 1px no-repeat;
+  touch-action: pan-y;
+}
+.gallery .progress input:focus-visible {
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+.progress input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--navy);
+}
+.progress input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  background: var(--navy);
+  border: 0;
+  border-radius: 50%;
 }
 .title text {
   font:
@@ -445,6 +490,63 @@
   max-width: 1740px;
   animation: appear 0.4s both;
 }
+.listBar {
+  position: sticky;
+  top: var(--bar);
+  background: var(--paper);
+  z-index: 6;
+  padding: 12px 0;
+  border-bottom: 1px solid #30274633;
+  box-shadow: 0 0 0 24px var(--paper);
+  clip-path: inset(0 -24px);
+  gap: 20px;
+}
+.listBar .switcher {
+  flex-shrink: 0;
+}
+.find {
+  display: flex;
+  align-items: center;
+  width: min(39vw, 460px);
+  gap: 8px;
+  height: 42px;
+  padding: 0 15px;
+  border: 1px solid #30274655;
+  border-radius: 40px;
+  color: var(--navy);
+}
+.find:focus-within {
+  border-color: var(--focus);
+}
+.find input {
+  min-width: 0;
+  flex: 1;
+  font: 14px/1.3 var(--serif);
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.find input::placeholder {
+  color: #635971;
+}
+.find span {
+  white-space: nowrap;
+  font: 12px var(--mono);
+}
+.find button {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 36px;
+}
+.empty {
+  padding: 12vh 0;
+  text-align: center;
+}
+.empty button {
+  text-decoration: underline;
+}
 .listBar,
 .bagTop,
 .studioHeader,
@@ -468,9 +570,14 @@
 }
 .grid > button {
   text-align: left;
+  scroll-margin-top: calc(var(--bar) + 132px);
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   align-items: start;
+}
+.grid > button:nth-child(-n + 10) {
   animation: appear 0.48s backwards;
 }
 .grid > button:nth-child(2n) {
@@ -480,6 +587,8 @@
   animation-delay: 120ms;
 }
 .grid .artwork {
+  content-visibility: auto;
+  overflow-clip-margin: 18px;
   transition: transform 0.36s cubic-bezier(0.2, 0.72, 0.14, 1);
 }
 .grid > button:hover .artwork {
@@ -850,6 +959,29 @@
   }
 }
 @media (max-width: 760px) {
+  .listBar {
+    flex-wrap: wrap;
+    gap: 12px 6px;
+  }
+  .listBar .switcher {
+    min-width: 118px;
+  }
+  .listBar .switcher button {
+    min-width: 56px;
+    padding-inline: 8px;
+  }
+  .find {
+    width: 100%;
+    order: 1;
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .find input {
+    font-size: 16px;
+  }
+  .find span {
+    font-size: 10px;
+  }
   .studioBody {
     display: block;
   }
@@ -883,7 +1015,7 @@
     height: 51px;
   }
   .gallery .listBar h2 {
-    font-size: 27px;
+    font-size: clamp(21px, 6.2vw, 27px);
   }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -917,6 +1049,24 @@
   .title > span {
     margin: 0 0 1.1svh;
     font-size: 10px;
+  }
+  .title .progress {
+    gap: 8px;
+    max-width: 51%;
+    flex-wrap: wrap;
+    row-gap: 0;
+    margin-bottom: 0.6svh;
+  }
+  .progress > span {
+    width: calc(100% - 72px);
+  }
+  .gallery[data-focus="true"] .progress > span {
+    width: 100%;
+  }
+  .progress input {
+    width: 100%;
+    order: 2;
+    height: 30px;
   }
   .title a {
     font-size: 12px;

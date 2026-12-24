@@ -79,3 +79,7 @@ Reviewed [Swiper virtual slides](https://github.com/nolimits4web/swiper/blob/mas
 ## 2026-12-22 — Museum labels and navigation
 
 Reviewed the [Art Institute of Chicago artwork block](https://github.com/art-institute-of-chicago/artic.edu/blob/93dab758d41c46be21c4990a98de43c5de7b0916/resources/views/site/blocks/artwork.blade.php) and repository license (AGPL-3.0, 88/100). Keep the artwork, label, image credit and gallery location together. Write original observations against the exact scan ID and offer a return to its frame from the record. No template, text, imagery, framework or package was imported. The visit uses existing photographic records, local controls and catalogue filters.
+
+## 2026-12-24 — Approaching a framed card
+
+Reviewed [React Aria useHover](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/interactions/useHover.ts) (Apache-2.0, 93/100) for input handling. Separate mouse proximity from touch navigation. Use the camera's original frame positions for hit testing, keep the existing click path and offer keyboard focus previews. No code or dependencies imported. A tilt component would compete with the camera's perspective transforms.

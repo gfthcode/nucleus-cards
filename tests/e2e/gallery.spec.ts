@@ -3,6 +3,91 @@ import catalogue from "../../src/data/public-card-photos.json";
 
 const count = catalogue.records.length;
 
+test("approach a print, read its label, browse across and dismiss without moving the wall", async ({
+  page,
+  hasTouch,
+}) => {
+  test.skip(hasTouch, "Proximity requires a mouse");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const frame = page.locator('[data-painting="5"]');
+  const adjacent = page.locator('[data-painting="6"]');
+  const preview = page.locator("[data-peek]");
+  await expect(frame).toBeEnabled({ timeout: 15000 });
+  const start = (await frame.boundingBox())!;
+  const next = (await adjacent.boundingBox())!;
+  const y = start.y + start.height / 2;
+  await page.mouse.move(start.x - 10, y);
+  await expect(frame).toHaveAttribute("data-peek", "true");
+  await expect(frame).toHaveAttribute("aria-pressed", "false");
+  expect((await frame.boundingBox())!.width).toBeGreaterThan(start.width * 2);
+  const label = frame.locator("[data-placard]");
+  await expect(label).toBeVisible();
+  for (const text of [
+    "东契奇",
+    "2024 Panini Prizm Black",
+    "#5",
+    "Orange Wave",
+    "PSA 10",
+  ])
+    await expect(label).toContainText(text);
+  await label.hover();
+  await expect(frame).toHaveAttribute("data-peek", "true");
+  await page.mouse.move(next.x + next.width / 2, y);
+  await expect(adjacent).toHaveAttribute("data-peek", "true");
+  await expect(preview).toHaveCount(1);
+  await expect(adjacent.locator("[data-placard]")).toContainText("#184");
+  await page.keyboard.press("Escape");
+  await expect(preview).toHaveCount(0);
+  await expect(page.getByRole("slider", { name: "展廊位置" })).toHaveValue("1");
+  expect((await frame.boundingBox())!.width).toBeCloseTo(start.width, 1);
+  await page.mouse.move(start.x + 5, y);
+  await expect(frame).toHaveAttribute("data-peek", "true");
+  await page.mouse.move(5, 90);
+  await expect(preview).toHaveCount(0);
+  await frame.focus();
+  await page.keyboard.press("Tab");
+  await expect(adjacent).toBeFocused();
+  await expect(adjacent).toHaveAttribute("data-peek", "true");
+  await page.keyboard.press("Enter");
+  await expect(adjacent).toHaveAttribute("aria-pressed", "true");
+  await expect(preview).toHaveCount(0);
+});
+
+test("the animated preview fits above the controls and remains clickable", async ({
+  page,
+  hasTouch,
+}) => {
+  test.skip(hasTouch, "Proximity requires a mouse");
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const frame = page.locator('[data-painting="2"]');
+  await expect(frame).toBeEnabled({ timeout: 15000 });
+  // The camera moves during the entrance. Use actual mouse coordinates to
+  // avoid locator auto-scrolling a projected frame underneath the pointer.
+  const start = (await frame.boundingBox())!;
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+  const label = frame.locator("[data-placard]");
+  await expect(label).toBeVisible();
+  await frame.evaluate(async (el) => {
+    await Promise.all(
+      el.getAnimations().map((animation) => animation.finished),
+    );
+  });
+  const box = (await label.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(label).toBeVisible();
+  const controls = (await page
+    .getByRole("group", { name: "展示方式" })
+    .boundingBox())!;
+  expect(box.x + box.width).toBeLessThan(1280);
+  expect(box.y + box.height).toBeLessThan(controls.y);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(frame).toHaveAttribute("aria-pressed", "true");
+  await expect(label).toBeHidden();
+});
+
 test("walk, focus, customize, compare and reopen a local collection", async ({
   page,
 }) => {
@@ -233,6 +318,7 @@ test("dragging doesn't activate a print and the page still scrolls below the wal
   await page.mouse.move(center, start!.y + 20);
   await page.mouse.down();
   await page.mouse.move(center - 106, start!.y + 21, { steps: 10 });
+  await expect(page.locator("[data-peek]")).toHaveCount(0);
   await page.mouse.up();
   await expect(
     page.locator('[data-painting][aria-pressed="true"]'),
@@ -275,6 +361,7 @@ test("touch input can walk horizontally and scroll to the classic dashboard", as
   const card = page.locator('[data-painting="5"]');
   const start = await card.boundingBox();
   await swipe(-141, 0);
+  await expect(page.locator("[data-peek]")).toHaveCount(0);
   await expect
     .poll(async () => Math.abs((await card.boundingBox())!.x - start!.x))
     .toBeGreaterThan(12);

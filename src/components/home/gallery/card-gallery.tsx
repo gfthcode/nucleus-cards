@@ -16,7 +16,7 @@ import type { GalleryRecord } from "@/lib/featured-cards";
 import { displayPlayerName } from "@/i18n/display-names";
 import { useI18n } from "@/i18n/client";
 import { useInteractive } from "@/components/use-interactive";
-import { Artwork } from "./artwork";
+import { Artwork, identity } from "./artwork";
 import { useWalk } from "./use-walk";
 import { firstSlot, galleryWindow } from "./projection";
 import { Catalogue } from "./catalogue";
@@ -40,7 +40,6 @@ export function CardGallery({
   const bag = useBag(rows);
   const source = useRef<HTMLElement | null>(null);
   const gallery = useRef<HTMLElement>(null);
-  const tooltip = useRef<HTMLSpanElement>(null);
   const exit = useCallback(() => setFocus(null), []);
   const { camera, scene, enterFromGrid, step } = useWalk(!list, exit, start);
   const slots = galleryWindow(step, rows.length);
@@ -182,12 +181,6 @@ export function CardGallery({
               if (e.target === e.currentTarget && !camera.current?.moved)
                 zoomOut();
             }}
-            onPointerMove={(e) => {
-              if (tooltip.current && e.pointerType === "mouse") {
-                tooltip.current.style.transform =
-                  "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
-              }
-            }}
           >
             <svg
               className={styles.room}
@@ -220,7 +213,12 @@ export function CardGallery({
                     aria-label={
                       (focus === i ? caption : en ? "Approach" : "靠近") +
                       " " +
-                      name
+                      name +
+                      " · " +
+                      identity(row) +
+                      (row.card.parallel === "Unspecified"
+                        ? ""
+                        : " · " + row.card.parallel)
                     }
                     aria-pressed={focus === i}
                     disabled={!interactive}
@@ -239,13 +237,32 @@ export function CardGallery({
                       <i>{row.card.productLine}</i>
                       {row.card.releaseYear}
                     </span>
+                    <span
+                      className={styles.placard}
+                      data-placard=""
+                      aria-hidden
+                    >
+                      <span>
+                        <strong>{name}</strong>
+                        {row.card.gradingCompany && row.card.grade && (
+                          <b>
+                            {row.card.gradingCompany} {row.card.grade}
+                          </b>
+                        )}
+                      </span>
+                      <span>
+                        {row.card.releaseYear} {row.card.productLine}
+                      </span>
+                      <small>
+                        #{row.card.cardNumber.replace(/^#+/, "")}
+                        {row.card.parallel !== "Unspecified" &&
+                          " · " + row.card.parallel}
+                      </small>
+                    </span>
                   </button>
                 );
               })}
             </div>
-            <span className={styles.tooltip} ref={tooltip} aria-hidden>
-              {focus === null ? (en ? "Look closer" : "靠近看") : caption}
-            </span>
           </div>
           <div className={styles.arrows}>
             {focus == null ? (
@@ -280,7 +297,12 @@ export function CardGallery({
                 <p>
                   {en ? "Scroll or drag to explore" : "滚动或横拖，沿展墙漫步"}
                   <br />
-                  {how}
+                  <span className={styles.tapHint}>{how}</span>
+                  <span className={styles.hoverHint}>
+                    {en
+                      ? "Hover to preview · Click to zoom"
+                      : "靠近预览，点击拉近"}
+                  </span>
                 </p>
               ) : (
                 <button
@@ -298,7 +320,7 @@ export function CardGallery({
             {switcher}
           </div>
           <div className={styles.title}>
-            <span className={styles.progress}>
+            <span className={styles.progress} data-gallery-progress="">
               {focus === null ? (
                 <>
                   <span title={displayPlayerName(rows[current].player, locale)}>

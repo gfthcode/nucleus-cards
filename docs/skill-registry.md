@@ -51,3 +51,7 @@ Rechecked [React Best Practices](https://github.com/vercel-labs/agent-skills/blo
 ## 2026-12-22 — Museum visit
 
 Reviewed [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) (Apache-2.0, 91/100) alongside the local redesign and design-taste skills. Use gallery paper, wood and brass colors, quieter captions and one tactile interaction for reading a numbered card. Reuse the existing theme switch, photo viewer, market filters and comparison tools. Guidance only. No new install, remote script, API key or paid dependency. Check both themes and languages using Playwright.
+
+## 2026-12-24 — Gallery previews
+
+Reused the [Animate guidance](https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md) (MIT, 93/100) from the review cache. Limit movement to the approached frame and respect reduced motion. Playwright covers pointer, keyboard and touch in [collector validation](../skills/collector-market-validation/SKILL.md). No new package or external runtime.

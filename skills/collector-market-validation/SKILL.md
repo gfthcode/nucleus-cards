@@ -44,3 +44,7 @@ Change the mat, size, caption, frame and quantity. Reload the local bag, compare
 Open /#collector-desk on a phone and a desktop. Follow each stop, check that the wall label describes the selected scan and confirm the printed card number and edition before publishing a caption. For /#reading-table, verify both sides and the magnified stamp against the same record. For Whitmore the checklist number is 129 and the right-hand stamp reads 060/299. Omit the study if its reviewed back disappears.
 
 Use a keyboard to flip, then visit the record and return to /?exhibit= using its link. Check the resulting frame ID against the record. Open a themed case and compare its count with the filtered market. Check both languages, both themes after a reload, narrow screens and reduced motion. Keep demo changes distinct from photographic evidence.
+
+## Proximity preview
+
+Approach a distant frame from 10 px outside its edge. Confirm the enlarged scan and label match, the slider stays put, and moving to the next original frame switches the single preview. Check a long label and both edges above the controls. Verify Tab, Escape, click, reduced motion and touch scrolling without a sticky preview.

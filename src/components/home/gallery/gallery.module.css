@@ -155,11 +155,25 @@
   visibility: hidden;
   padding: 0;
   cursor: zoom-in;
-  transition: filter 0.24s;
+  transform: var(--pose);
+  z-index: var(--order);
   will-change: transform;
 }
-.painting:hover {
-  filter: brightness(1.06);
+.painting[data-peek] {
+  z-index: 2200;
+  opacity: 1 !important;
+  transform: var(--peek-pose);
+  transition: transform 230ms cubic-bezier(0.18, 0.76, 0.26, 1);
+}
+.painting[data-peek] .artwork {
+  box-shadow:
+    0 0 0 1px var(--wood),
+    2px 4px 0 #94623d,
+    0 17px 38px #3d211c45,
+    0 3px 12px #371f1733;
+}
+.painting[data-peek] .label {
+  visibility: hidden;
 }
 .painting > * {
   pointer-events: none;
@@ -284,25 +298,57 @@
   font-style: italic;
   margin-bottom: 4px;
 }
-.tooltip {
-  position: fixed;
-  z-index: 8;
-  pointer-events: none;
-  background: var(--navy);
-  color: var(--paper);
-  border-radius: 100px;
-  font: 11px/1.25 var(--mono);
-  left: 10px;
-  top: 14px;
-  padding: 7px 13px;
-  opacity: 0;
-  transition: opacity 0.18s;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
+.hoverHint {
+  display: none;
+}
+.placard {
+  visibility: hidden;
+  display: grid;
+  gap: 4px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 11px 14px 12px;
+  background: var(--panel-base);
+  color: var(--copy);
+  box-shadow: 0 12px 22px var(--shadow-tint);
+  border-top: 2px solid var(--wood);
+  font: 16px/1.2 var(--museum-type);
+  overflow-wrap: anywhere;
+}
+.painting[data-peek] .placard {
+  visibility: visible;
+  pointer-events: auto;
+  animation: fade 130ms 50ms both;
+}
+.gallery:has(.painting[data-peek]) .instructions p {
+  visibility: hidden;
+}
+.placard > span:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 19px;
+}
+.placard b,
+.placard small {
+  color: var(--brass);
+  font: 600 14px/1.3 var(--mono);
+}
+.placard b {
+  flex: none;
+  border: 1px solid var(--edge);
+  padding: 2px 5px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .scene:not([data-dragging]):has(.painting:hover) .tooltip {
-    opacity: 1;
+  .hoverHint {
+    display: inline;
+  }
+  .tapHint {
+    display: none;
   }
 }
 .arrows {
@@ -471,6 +517,11 @@
   display: grid;
   justify-items: end;
   gap: 18px;
+  pointer-events: none;
+}
+.instructions button,
+.instructions .switcher {
+  pointer-events: auto;
 }
 .instructions > div:first-child button {
   font-weight: bold;
@@ -625,8 +676,13 @@
   overflow-clip-margin: 18px;
   transition: transform 0.36s cubic-bezier(0.2, 0.72, 0.14, 1);
 }
-.grid > button:hover .artwork {
-  transform: translateY(-7px) rotate(-1.4deg);
+.grid > button:focus-visible .artwork {
+  transform: translateY(-8px) scale(1.08);
+}
+@media (hover: hover) and (pointer: fine) {
+  .grid > button:hover .artwork {
+    transform: translateY(-8px) scale(1.08);
+  }
 }
 .grid strong {
   margin-top: 20px;

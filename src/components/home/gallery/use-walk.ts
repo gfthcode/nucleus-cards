@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { firstSlot, project, stepAt } from "./projection";
+import { framePreview } from "./preview";
 
 type Camera = {
   move: (delta: number) => void;
@@ -44,8 +45,22 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
     let selected: number | null = null;
     let zoom = 0,
       aim = 0;
+    const preview = framePreview(
+      root,
+      frames,
+      () =>
+        selected === null &&
+        !root.dataset.dragging &&
+        (arriving || walk === target),
+      () => {
+        // Stop the entrance glide only if a visitor actually reaches a frame.
+        arriving = false;
+        target = walk;
+      },
+    );
     function draw() {
       if (!w || !h) return;
+      preview.invalidate();
       const next = stepAt(walk);
       if (shown !== next) {
         shown = next;
@@ -62,10 +77,13 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
       root.style.setProperty("--turn", String(1 - zoom));
       p.poses.forEach((pose, i) => {
         const node = frames[i];
-        node.style.transform = pose.transform;
+        node.style.setProperty("--pose", pose.transform);
         node.style.opacity = String(pose.opacity);
         node.style.setProperty("--caption", String(pose.caption));
-        node.style.zIndex = String(Math.round(2000 - pose.depth * 100));
+        node.style.setProperty(
+          "--order",
+          String(Math.round(2000 - pose.depth * 100)),
+        );
         node.style.visibility = pose.opacity > 0 ? "visible" : "hidden";
       });
     }
@@ -82,6 +100,7 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
       position.current = walk;
       draw();
       if (walk !== target || aim !== zoom) raf = requestAnimationFrame(tick);
+      else preview.settled();
     }
     function render() {
       if (!raf) {
@@ -92,6 +111,7 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
     const controls: Camera = {
       moved: false,
       seek(index) {
+        preview.reset();
         arriving = false;
         selected = null;
         aim = zoom = 0;
@@ -99,6 +119,7 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
         draw();
       },
       aim(slot) {
+        preview.reset();
         arriving = false;
         target = walk;
         if (slot != null) selected = slot;
@@ -106,6 +127,7 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
         render();
       },
       move(delta) {
+        preview.reset();
         arriving = false;
         if (aim) {
           onExit();
@@ -117,6 +139,7 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
     };
     camera.current = controls;
     const resize = () => {
+      preview.reset();
       w = root.clientWidth;
       h = root.clientHeight;
       draw();
@@ -147,6 +170,7 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
       capture: Element | null = null;
     function down(e: PointerEvent) {
       if (!e.isPrimary || e.button !== 0) return;
+      if (e.pointerType !== "mouse") preview.reset();
       controls.moved = false;
       arriving = false;
       capture = e.target as Element;
@@ -160,6 +184,7 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
       if (e.pointerId !== id) return;
       if (!controls.moved && Math.abs(e.clientX - x0) < 6) return;
       if (!controls.moved) {
+        preview.reset();
         controls.moved = true;
         capture?.setPointerCapture(e.pointerId);
         root.dataset.dragging = "true";
@@ -233,6 +258,7 @@ export function useWalk(active: boolean, onExit: () => void, start: number) {
     root.addEventListener("wheel", wheel, { passive: false });
     return () => {
       cancelAnimationFrame(raf);
+      preview.dispose();
       observer.disconnect();
       camera.current = null;
       root.removeEventListener("pointerdown", down);

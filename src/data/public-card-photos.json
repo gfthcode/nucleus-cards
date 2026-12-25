@@ -1,14 +1,21 @@
 {
-  "source": "Collector Crypt, CardPricer, Phygitals and HobbyScan public catalogues",
+  "source": "Collector Crypt, CardPricer, Phygitals, HobbyScan, Grumpy Dad Cards, Singlecards.eu, Tradenatics, Taliko, Cardora, Sammelgeist and Aloha Card Shop public catalogues",
   "sourceUrl": "https://docs.collectorcrypt.com/marketplace/api",
   "sourceDocs": [
     "https://docs.collectorcrypt.com/marketplace/api",
     "https://cardpricer.co/docs/api",
     "https://www.phygitals.com/docs/public-api",
-    "https://www.hobbyscan.com/cards"
+    "https://www.hobbyscan.com/cards",
+    "https://grumpydadcards.com/terms-and-conditions/",
+    "https://singlecards.eu/general-terms-conditions/",
+    "https://tradenatics.com/terms-and-conditions/",
+    "https://taliko.de/policies/terms-of-service",
+    "https://cardora.gr/en/oroi-xrisis",
+    "https://sammelgeist.de/rechtliches/agb",
+    "https://www.alohacardshop.com/policies/terms-of-service"
   ],
   "imageDocs": "https://docs.collectorcrypt.com/metadata",
-  "fetchedAt": "2026-12-20T06:17:55.605Z",
+  "fetchedAt": "2026-12-25T07:07:20.700Z",
   "records": [
     {
       "id": "2026092327C265753",
@@ -9744,74 +9751,1673 @@
       "width": 600,
       "height": 600,
       "checkedAt": "2026-12-20T06:17:55.605Z"
+    },
+    {
+      "id": "2026112436C368780",
+      "sourceId": "2026112436C368780",
+      "personId": "1629048",
+      "playerName": "Goga Bitadze",
+      "title": "2019 #32 Goga Bitadze PSA 9 Panini Select",
+      "year": 2019,
+      "set": "Panini Select",
+      "cardNumber": "32",
+      "parallel": "Silver Prizm",
+      "grade": "MINT 9",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/AuP45-U-PDMhcBzjYb69Jnfk3qMy_aHauGRe0i9NtLo",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/AuP45-U-PDMhcBzjYb69Jnfk3qMy_aHauGRe0i9NtLo",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/bZWoPu7wG43YCo3qCXyMGpvqzEsB8kBtw4D2uX9sz2U",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/5EhxboaTJBrs7LCVy1mbPEuMdQ6s9L293pQQPX28qWDb",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 677,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026111148C331588",
+      "sourceId": "2026111148C331588",
+      "personId": "1631321",
+      "playerName": "Sidy Cissoko",
+      "title": "2023 #143 Sidy Cissoko PSA 10 Panini Haunted Hoops",
+      "year": 2023,
+      "set": "Panini Haunted Hoops",
+      "cardNumber": "143",
+      "parallel": "Holo Candy",
+      "grade": "GEM-MT 10",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/CICjVN3xpZuS0eBuito8YFRu1v76UvTy-IGORN2BkQs",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/CICjVN3xpZuS0eBuito8YFRu1v76UvTy-IGORN2BkQs",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/i1afGTNF_PZMNwfYTD1zvVykvg1aCsGghadL6f-VQVE",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/bGwmrw7QdNqZuZBH332iehSY41mZw2zkmt2T1uMfQ2u",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 683,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026111148C331596",
+      "sourceId": "2026111148C331596",
+      "personId": "1630692",
+      "playerName": "Jordan Goodwin",
+      "title": "2022 #207 Jordan Goodwin PSA 10 Panini Mosaic",
+      "year": 2022,
+      "set": "Panini Mosaic",
+      "cardNumber": "207",
+      "parallel": "Green",
+      "grade": "GEM-MT 10",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/a5YAWOrywKNamZdtLTN9_lwsvk1FDlaTlXvyrpDzZA8",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/a5YAWOrywKNamZdtLTN9_lwsvk1FDlaTlXvyrpDzZA8",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/fcWGa_Oiwv4vMn038QzvCrkm46OtF5KoaktplRwrBHc",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/8BQe5yu55kXzpWQhVW5uvJwigMSUiBdKFuDP9oGgW4EL",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 677,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026111145C331503",
+      "sourceId": "2026111145C331503",
+      "personId": "1630538",
+      "playerName": "Bones Hyland",
+      "title": "2021 #79 Bones Hyland PSA 10 Panini Select",
+      "year": 2021,
+      "set": "Panini Select",
+      "cardNumber": "79",
+      "parallel": "Green/White/Purple Prizm",
+      "grade": "GEM-MT 10",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/tyzPfkOYnxSQoDgO7gHqvFgjnA6HQrEy8LQmlDxScVM",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/tyzPfkOYnxSQoDgO7gHqvFgjnA6HQrEy8LQmlDxScVM",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/E_lOkXgxUvYn5B-B6UGf3un2xFT9W5-69tiSjp_U0vc",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/GBApbBxZ5bqWZX2arQ5zjCELFvPSdC8euMJErbEF2eY2",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 675,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026120739C463107",
+      "sourceId": "2026120739C463107",
+      "personId": "1631218",
+      "playerName": "Trayce Jackson-Davis",
+      "title": "2023 #148 Trayce Jackson-Davis PSA 9 Panini Prizm",
+      "year": 2023,
+      "set": "Panini Prizm",
+      "cardNumber": "148",
+      "parallel": "Red Choice",
+      "grade": "MINT 9",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/jge74wqY5ZbAKlHVTxlAQ-jrXb-OrQYSzgK-mQfHnCY",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/jge74wqY5ZbAKlHVTxlAQ-jrXb-OrQYSzgK-mQfHnCY",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/BrXiMbRVsOKb0crgiNjjAI_OlhZtJnrKJbVCpdHJrbE",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/FGxkp35DpkSPyeGSdWjgQpLnneBZGHtjVpbXrKGsLJb3",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 677,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026101010C285787",
+      "sourceId": "2026101010C285787",
+      "personId": "1642404",
+      "playerName": "Chaz Lanier",
+      "title": "2025 #CM-CL Chaz Lanier PSA 10 Topps Contemporary Marks",
+      "year": 2025,
+      "set": "Topps Contemporary Marks",
+      "cardNumber": "CM-CL",
+      "parallel": "Green Rainbow",
+      "grade": "GEM-MT 10",
+      "gradingCompany": "PSA",
+      "autographed": true,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/Iv2v92wiBDMRKL3XJX3rOGMPDCYV6-5wFleYINYWe4I",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/Iv2v92wiBDMRKL3XJX3rOGMPDCYV6-5wFleYINYWe4I",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/C4HjRWid7hcOVDbQXO0-bgX686kt4rYOhovc4xcVsF4",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/H5kopZtnaLMfSqRFLRisExPPLFfvNzjFVGtcVY6kXiPu",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 680,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026112026C346663",
+      "sourceId": "2026112026C346663",
+      "personId": "1629611",
+      "playerName": "Terance Mann",
+      "title": "2024 #156 Terance Mann PSA 10 Panini Donruss Optic",
+      "year": 2024,
+      "set": "Panini Donruss Optic",
+      "cardNumber": "156",
+      "parallel": "Copper Glitter",
+      "grade": "GEM MT 10",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/CfdqiouM_xNhm36A4sa42rcYyhdCcqRwAtLidpBG1wI",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/CfdqiouM_xNhm36A4sa42rcYyhdCcqRwAtLidpBG1wI",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/PSXJklotspwbIIZUdC1BfjC8JneXld9wl-oF5KBJMTs",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/DSFcmgKeGFhUqL8yfWGFbHhoF19ZVtJwSuyTgouYqCGx",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 685,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026112733C393550",
+      "sourceId": "2026112733C393550",
+      "personId": "1642918",
+      "playerName": "Alijah Martin",
+      "title": "2025 #BCA-AM Alijah Martin PSA 9 Bowman Chrome Autographs",
+      "year": 2025,
+      "set": "Bowman Chrome Autographs",
+      "cardNumber": "BCA-AM",
+      "parallel": "Refractor",
+      "grade": "MINT 9",
+      "gradingCompany": "PSA",
+      "autographed": true,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/B_kLkHVvD6ReX_IRaO-6oPRp5LmTFSLWb_1zr4FEMOA",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/B_kLkHVvD6ReX_IRaO-6oPRp5LmTFSLWb_1zr4FEMOA",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/vXgcq0dWi0FeWqXJS8xluSre6nypunpuonhnAYUpFpA",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/Eptu1hkYrUnD2EPEkKpkiDJHdFieFw8F5yjapYSoeCe4",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 683,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026121513C545048",
+      "sourceId": "2026121513C545048",
+      "personId": "203468",
+      "playerName": "CJ McCollum",
+      "title": "2021 #IL-CJM CJ McCollum CGC 8 Panini Impeccable",
+      "year": 2021,
+      "set": "Panini Impeccable",
+      "cardNumber": "IL-CJM",
+      "parallel": null,
+      "grade": "NM/MINT 8",
+      "gradingCompany": "CGC",
+      "autographed": true,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/y2HstSa5BSu-t_gvFvU7Ar3Hrvm3gknRPCV8UtOhMzU",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/y2HstSa5BSu-t_gvFvU7Ar3Hrvm3gknRPCV8UtOhMzU",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/UtLY_tq3h2z6W47_z5y374iKsy_nhL5_IOVN0iTLHeI",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/CPRuduXYaH4DLuPLEc4QKGZ5YtjkR1Mi4Xb8J5mvAEuQ",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 699,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026112150C350514",
+      "sourceId": "2026112150C350514",
+      "personId": "1641757",
+      "playerName": "Jordan Miller",
+      "title": "2023 #FBSRLT Jordan Miller PSA 10 Panini Donruss Optic Fast Break Signatures",
+      "year": 2023,
+      "set": "Panini Donruss Optic Fast Break Signatures",
+      "cardNumber": "FBSRLT",
+      "parallel": "Base",
+      "grade": "GEM-MT 10",
+      "gradingCompany": "PSA",
+      "autographed": true,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/K7AoX4gjzodYomfB2HvsGnLcQ68ebhryIsYcIKZrbCE",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/K7AoX4gjzodYomfB2HvsGnLcQ68ebhryIsYcIKZrbCE",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/vJC-45SLdqArg3dxii11JJ-VONvIUKNvsmSl6cHO0y4",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/FyjN4TJxCrKwcBFWXGb863sqP5GTWrhXhVaLuviR8fUz",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 681,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "2026100833C279898",
+      "sourceId": "2026100833C279898",
+      "personId": "1642850",
+      "playerName": "Thomas Sorber",
+      "title": "2025 #D-13 Thomas Sorber PSA 9 Topps Chrome Destiny",
+      "year": 2025,
+      "set": "Topps Chrome Destiny",
+      "cardNumber": "D-13",
+      "parallel": "Orange Geometric",
+      "grade": "MINT 9",
+      "gradingCompany": "PSA",
+      "autographed": false,
+      "imageUrl": "https://d1xpxki1g4htqu.cloudfront.net/R2bwkqFUlxUKKThRuRxzSDJlZWQAFHjDxRtoN5erB84",
+      "fullImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/R2bwkqFUlxUKKThRuRxzSDJlZWQAFHjDxRtoN5erB84",
+      "backImageUrl": "https://d1xpxki1g4htqu.cloudfront.net/dHJnIxz8jupNxE7gqySeva8olPeSdwKgPnxkTy3Ot8k",
+      "sourceUrl": "https://collectorcrypt.com/assets/solana/8cEkt6G8vPcTcopeqTFxy5bta5kkfGcQtwF24C6KE91E",
+      "sourceName": "Collector Crypt",
+      "sourceDocs": "https://docs.collectorcrypt.com/marketplace/api",
+      "width": 671,
+      "height": 1136,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31084",
+      "sourceId": "gdc-31084",
+      "personId": "1642350",
+      "playerName": "Trevon Brazile",
+      "title": "Trevon Brazile 2026 Topps Flagship 1981-82 Topps Basketball #81BK-TB, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship 1981-82 Topps Basketball",
+      "cardNumber": "81BK-TB",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848473908-2.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848473908-2.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848473908-2.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/denver-nuggets/trevon-brazile/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 839,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31103",
+      "sourceId": "gdc-31103",
+      "personId": "1643530",
+      "playerName": "Aday Mara",
+      "title": "Aday Mara 2026 Topps Flagship Rookie Code #RC-12, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship Rookie Code",
+      "cardNumber": "RC-12",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848549128-1.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848549128-1.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848549128-1.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/oklahoma-city-thunder/aday-mara/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 784,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31113",
+      "sourceId": "gdc-31113",
+      "personId": "1643590",
+      "playerName": "Felix Okpara",
+      "title": "Felix Okpara 2026 Topps Flagship 1981-82 Topps Basketball #81BK-FO, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship 1981-82 Topps Basketball",
+      "cardNumber": "81BK-FO",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848584831-1.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848584831-1.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848584831-1.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/washington-wizards/felix-okpara/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 843,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-21323",
+      "sourceId": "gdc-21323",
+      "personId": "202699",
+      "playerName": "Tobias Harris",
+      "title": "Tobias Harris 2025 Topps Chrome Update #124",
+      "year": 2025,
+      "set": "Topps Chrome Update",
+      "cardNumber": "124",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1793194710326-1.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1793194710326-1.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1793194710326-1.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/detroit-pistons/tobias-harris/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 838,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31090",
+      "sourceId": "gdc-31090",
+      "personId": "1642394",
+      "playerName": "Baba Miller",
+      "title": "Baba Miller 2026 Topps Flagship Rookie Code #RC-32, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship Rookie Code",
+      "cardNumber": "RC-32",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848496405-4.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848496405-4.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848496405-4.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/los-angeles-clippers/baba-miller/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 858,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-30299",
+      "sourceId": "gdc-30299",
+      "personId": "1643547",
+      "playerName": "Sergio de Larrea",
+      "title": "Sergio De Larrea 2026 Topps Flagship 1981-82 Topps Basketball #81BK-SD, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship 1981-82 Topps Basketball",
+      "cardNumber": "81BK-SD",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794842996927-3.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794842996927-3.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794842996927-3.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/dallas-mavericks/sergio-de-larrea/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 839,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31028",
+      "sourceId": "gdc-31028",
+      "personId": "1643419",
+      "playerName": "Hannes Steinbach",
+      "title": "Hannes Steinbach 2026 Topps Flagship No Limit #NL-14, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship No Limit",
+      "cardNumber": "NL-14",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848247862-2.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848247862-2.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848247862-2.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/charlotte-hornets/hannes-steinbach/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 844,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31110",
+      "sourceId": "gdc-31110",
+      "personId": "1643413",
+      "playerName": "Keaton Wagler",
+      "title": "Keaton Wagler 2026 Topps Flagship 1981-82 Topps Basketball #81BK-KW, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship 1981-82 Topps Basketball",
+      "cardNumber": "81BK-KW",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848568784-0.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848568784-0.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848568784-0.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/los-angeles-clippers/keaton-wagler/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 844,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-30304",
+      "sourceId": "gdc-30304",
+      "personId": "1643512",
+      "playerName": "Allen Graves",
+      "title": "Allen Graves 2026 Topps Flagship Rookie Code #RC-19, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship Rookie Code",
+      "cardNumber": "RC-19",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843012076-1.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843012076-1.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843012076-1.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/toronto-raptors/allen-graves/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 791,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-30305",
+      "sourceId": "gdc-30305",
+      "personId": "1643538",
+      "playerName": "Joshua Jefferson",
+      "title": "Joshua Jefferson 2026 Topps Flagship Rookie Code #RC-28, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship Rookie Code",
+      "cardNumber": "RC-28",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843013368-4.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843013368-4.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843013368-4.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/brooklyn-nets/joshua-jefferson/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 838,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31054",
+      "sourceId": "gdc-31054",
+      "personId": "1643510",
+      "playerName": "Karim Lopez",
+      "title": "Karim Lopez 2026 Topps Flagship 1981-82 Topps Chrome Basketball Mojo #81BKC-81, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship 1981-82 Topps Chrome Basketball",
+      "cardNumber": "81BKC-81",
+      "parallel": "Mojo",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848339846-4.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848339846-4.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848339846-4.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/memphis-grizzlies/karim-lopez/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 832,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-30284",
+      "sourceId": "gdc-30284",
+      "personId": "1641759",
+      "playerName": "Dillon Mitchell",
+      "title": "Dillon Mitchell 2026 Topps Flagship No Limit #NL-39, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship No Limit",
+      "cardNumber": "NL-39",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794842947287-3.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794842947287-3.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794842947287-3.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/boston-celtics/dillon-mitchell/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 839,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-32138",
+      "sourceId": "gdc-32138",
+      "personId": "1630194",
+      "playerName": "Paul Reed",
+      "title": "Paul Reed 2025 Topps Stadium Club Base Cards II Autograph Variation #SCBA-PR, autograph",
+      "year": 2025,
+      "set": "Topps Stadium Club Base Cards II Autograph Variation",
+      "cardNumber": "SCBA-PR",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": true,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_stadium-club_unprocessed-1796692516952-0.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_stadium-club_unprocessed-1796692516952-0.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_stadium-club_unprocessed-1796692516952-0.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/detroit-pistons/paul-reed/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 842,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31076",
+      "sourceId": "gdc-31076",
+      "personId": "1643536",
+      "playerName": "Ebuka Okorie",
+      "title": "Ebuka Okorie 2026 Topps Flagship Generation NOW #GN-17, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship Generation NOW",
+      "cardNumber": "GN-17",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848438108-4.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848438108-4.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848438108-4.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/detroit-pistons/ebuka-okorie/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 1703,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-32468",
+      "sourceId": "gdc-32468",
+      "personId": "1643588",
+      "playerName": "Tobi Lawal",
+      "title": "Tobi Lawal 2026 Topps Flagship No Limit #NL-32, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship No Limit",
+      "cardNumber": "NL-32",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_flagship_unprocessed-1796693771698-4.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_flagship_unprocessed-1796693771698-4.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_flagship_unprocessed-1796693771698-4.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/dallas-mavericks/tobi-lawal/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 842,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-32087",
+      "sourceId": "gdc-32087",
+      "personId": "1626171",
+      "playerName": "Bobby Portis Jr.",
+      "title": "Bobby Portis 2025 Topps Stadium Club Lime Green #83",
+      "year": 2025,
+      "set": "Topps Stadium Club",
+      "cardNumber": "83",
+      "parallel": "Lime Green",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_stadium-club_unprocessed-1796692310169-0.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_stadium-club_unprocessed-1796692310169-0.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_topps_stadium-club_unprocessed-1796692310169-0.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/milwaukee-bucks/bobby-portis/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 815,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-31135",
+      "sourceId": "gdc-31135",
+      "personId": "1643418",
+      "playerName": "Cameron Carr",
+      "title": "Cameron Carr 2026 Topps Flagship No Limit #NL-24, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship No Limit",
+      "cardNumber": "NL-24",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848656129-2.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848656129-2.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/unprocessed-1794848656129-2.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/los-angeles-lakers/cameron-carr/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 845,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-11688",
+      "sourceId": "gdc-11688",
+      "personId": "1643018",
+      "playerName": "LJ Cryer",
+      "title": "L.J. Cryer 2025 Panini Donruss Optic Blue Cracked Ice #85, rookie card",
+      "year": 2025,
+      "set": "Panini Donruss Optic",
+      "cardNumber": "85",
+      "parallel": "Blue Cracked Ice",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_panini_donruss_unprocessed-1783477031270-4.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_panini_donruss_unprocessed-1783477031270-4.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_panini_donruss_unprocessed-1783477031270-4.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/golden-state-warriors/l-j-cryer/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 845,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-195699",
+      "sourceId": "sce-195699",
+      "personId": "1628370",
+      "playerName": "Malik Monk",
+      "title": "2019-20 Panini Donruss Basketball #27 Malik Monk",
+      "year": 2019,
+      "set": "Panini Donruss Basketball",
+      "cardNumber": "27",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2019/basketball/2019-20-panini-donruss-basketball/2019-20-panini-donruss-basketball-027-malik-monk-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2019/basketball/2019-20-panini-donruss-basketball/2019-20-panini-donruss-basketball-027-malik-monk-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2019-20-panini-donruss-basketball-027-malik-monk/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 250,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-188615",
+      "sourceId": "sce-188615",
+      "personId": "1641748",
+      "playerName": "Andre Jackson Jr.",
+      "title": "2023-24 Panini Donruss Basketball #210 Andre Jackson Jr",
+      "year": 2023,
+      "set": "Panini Donruss Basketball",
+      "cardNumber": "210",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2023/basketball/2023-24-panini-donruss-basketball/2023-24-panini-donruss-basketball-210-andre-jackson-jr-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2023/basketball/2023-24-panini-donruss-basketball/2023-24-panini-donruss-basketball-210-andre-jackson-jr-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2023-24-panini-donruss-basketball-210-andre-jackson-jr/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 247,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-229698",
+      "sourceId": "sce-229698",
+      "personId": "1630572",
+      "playerName": "Sandro Mamukelashvili",
+      "title": "2021-22 Panini Mosaic Basketball #236 Sandro Mamukelashvili",
+      "year": 2021,
+      "set": "Panini Mosaic Basketball",
+      "cardNumber": "236",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2021/basketball/2021-22-panini-mosaic-basketball/2021-22-panini-mosaic-basketball-236-sandro-mamukelashvili-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2021/basketball/2021-22-panini-mosaic-basketball/2021-22-panini-mosaic-basketball-236-sandro-mamukelashvili-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2021-22-panini-mosaic-basketball-236-sandro-mamukelashvili/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 250,
+      "height": 352,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-199005",
+      "sourceId": "sce-199005",
+      "personId": "1626209",
+      "playerName": "Mario Hezonja",
+      "title": "2015-16 Panini Donruss Basketball #249 Mario Hezonja",
+      "year": 2015,
+      "set": "Panini Donruss Basketball",
+      "cardNumber": "249",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2015/basketball/2015-16-panini-donruss-basketball/2015-16-panini-donruss-basketball-249-mario-hezonja-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2015/basketball/2015-16-panini-donruss-basketball/2015-16-panini-donruss-basketball-249-mario-hezonja-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2015-16-panini-donruss-basketball-249-mario-hezonja/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 250,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-195289",
+      "sourceId": "sce-195289",
+      "personId": "201599",
+      "playerName": "DeAndre Jordan",
+      "title": "2016-17 Panini Donruss Basketball #26 DeAndre Jordan",
+      "year": 2016,
+      "set": "Panini Donruss Basketball",
+      "cardNumber": "26",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2016/basketball/2016-17-panini-donruss-basketball/2016-17-panini-donruss-basketball-026-deandre-jordan-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2016/basketball/2016-17-panini-donruss-basketball/2016-17-panini-donruss-basketball-026-deandre-jordan-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2016-17-panini-donruss-basketball-026-deandre-jordan/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 251,
+      "height": 347,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-164492",
+      "sourceId": "sce-164492",
+      "personId": "1629006",
+      "playerName": "Josh Okogie",
+      "title": "2020-21 Panini Mosaic Basketball #12 Josh Okogie",
+      "year": 2020,
+      "set": "Panini Mosaic Basketball",
+      "cardNumber": "12",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2020/basketball/2020-21-panini-mosaic-basketball/2020-21-panini-mosaic-basketball-012-josh-okogie-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2020/basketball/2020-21-panini-mosaic-basketball/2020-21-panini-mosaic-basketball-012-josh-okogie-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2020-21-panini-mosaic-basketball-012-josh-okogie/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 250,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-164600",
+      "sourceId": "sce-164600",
+      "personId": "1626204",
+      "playerName": "Larry Nance Jr.",
+      "title": "2020-21 Panini Mosaic Basketball #91 Larry Nance Jr",
+      "year": 2020,
+      "set": "Panini Mosaic Basketball",
+      "cardNumber": "91",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2020/basketball/2020-21-panini-mosaic-basketball/2020-21-panini-mosaic-basketball-091-larry-nance-jr-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2020/basketball/2020-21-panini-mosaic-basketball/2020-21-panini-mosaic-basketball-091-larry-nance-jr-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2020-21-panini-mosaic-basketball-091-larry-nance-jr/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 251,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-164578",
+      "sourceId": "sce-164578",
+      "personId": "1626220",
+      "playerName": "Royce O'Neale",
+      "title": "2020-21 Panini Mosaic Basketball #78 Royce O'Neale",
+      "year": 2020,
+      "set": "Panini Mosaic Basketball",
+      "cardNumber": "78",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2020/basketball/2020-21-panini-mosaic-basketball/2020-21-panini-mosaic-basketball-078-royce-oneale-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2020/basketball/2020-21-panini-mosaic-basketball/2020-21-panini-mosaic-basketball-078-royce-oneale-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2020-21-panini-mosaic-basketball-078-royce-oneale/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 248,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-198931",
+      "sourceId": "sce-198931",
+      "personId": "1626168",
+      "playerName": "Trey Lyles",
+      "title": "2015-16 Panini Donruss Basketball #212 Trey Lyles",
+      "year": 2015,
+      "set": "Panini Donruss Basketball",
+      "cardNumber": "212",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2015/basketball/2015-16-panini-donruss-basketball/2015-16-panini-donruss-basketball-212-trey-lyles-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2015/basketball/2015-16-panini-donruss-basketball/2015-16-panini-donruss-basketball-212-trey-lyles-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2015-16-panini-donruss-basketball-212-trey-lyles/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 243,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-198933",
+      "sourceId": "sce-198933",
+      "personId": "204456",
+      "playerName": "T.J. McConnell",
+      "title": "2015-16 Panini Donruss Basketball #213 TJ McConnell",
+      "year": 2015,
+      "set": "Panini Donruss Basketball",
+      "cardNumber": "213",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2015/basketball/2015-16-panini-donruss-basketball/2015-16-panini-donruss-basketball-213-tj-mcconnell-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2015/basketball/2015-16-panini-donruss-basketball/2015-16-panini-donruss-basketball-213-tj-mcconnell-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2015-16-panini-donruss-basketball-213-tj-mcconnell/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 250,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-226386",
+      "sourceId": "sce-226386",
+      "personId": "1630174",
+      "playerName": "Aaron Nesmith",
+      "title": "2022-23 Panini Prizm Basketball #111 Ruby Wave Aaron Nesmith",
+      "year": 2022,
+      "set": "Panini Prizm Basketball",
+      "cardNumber": "111",
+      "parallel": "Ruby Wave",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2022/basketball/2022-23-panini-prizm-basketball/2022-23-panini-prizm-basketball-111-ruby-wave-aaron-nesmith-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2022/basketball/2022-23-panini-prizm-basketball/2022-23-panini-prizm-basketball-111-ruby-wave-aaron-nesmith-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2022-23-panini-prizm-basketball-111-ruby-wave-aaron-nesmith/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 251,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-204771",
+      "sourceId": "sce-204771",
+      "personId": "1631217",
+      "playerName": "Moussa Diabaté",
+      "title": "2022-23 Panini Mosaic Basketball #224 Moussa Diabate",
+      "year": 2022,
+      "set": "Panini Mosaic Basketball",
+      "cardNumber": "224",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2022/basketball/2022-23-panini-mosaic-basketball/2022-23-panini-mosaic-basketball-224-moussa-diabate-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2022/basketball/2022-23-panini-mosaic-basketball/2022-23-panini-mosaic-basketball-224-moussa-diabate-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2022-23-panini-mosaic-basketball-224-moussa-diabate/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 249,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-204731",
+      "sourceId": "sce-204731",
+      "personId": "1631222",
+      "playerName": "Jake LaRavia",
+      "title": "2022-23 Panini Mosaic Basketball #204 Jake LaRavia",
+      "year": 2022,
+      "set": "Panini Mosaic Basketball",
+      "cardNumber": "204",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2022/basketball/2022-23-panini-mosaic-basketball/2022-23-panini-mosaic-basketball-204-jake-laravia-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2022/basketball/2022-23-panini-mosaic-basketball/2022-23-panini-mosaic-basketball-204-jake-laravia-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2022-23-panini-mosaic-basketball-204-jake-laravia/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 248,
+      "height": 348,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-184269",
+      "sourceId": "sce-184269",
+      "personId": "1629234",
+      "playerName": "Drew Eubanks",
+      "title": "2022-23 Panini Hoops Basketball #212 Drew Eubanks",
+      "year": 2022,
+      "set": "Panini Hoops Basketball",
+      "cardNumber": "212",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2022/basketball/2022-23-panini-hoops-basketball/2022-23-panini-hoops-basketball-212-drew-eubanks-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2022/basketball/2022-23-panini-hoops-basketball/2022-23-panini-hoops-basketball-212-drew-eubanks-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2022-23-panini-hoops-basketball-212-drew-eubanks/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 251,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-169770",
+      "sourceId": "sce-169770",
+      "personId": "1629162",
+      "playerName": "Jordan McLaughlin",
+      "title": "2019-20 Panini Chronicles Basketball #130 Jordan McLaughlin",
+      "year": 2019,
+      "set": "Panini Chronicles Basketball",
+      "cardNumber": "130",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2019/basketball/2019-20-panini-chronicles-basketball/2019-20-panini-chronicles-basketball-130-jordan-mclaughlin-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2019/basketball/2019-20-panini-chronicles-basketball/2019-20-panini-chronicles-basketball-130-jordan-mclaughlin-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2019-20-panini-chronicles-basketball-130-jordan-mclaughlin/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 249,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sce-194065",
+      "sourceId": "sce-194065",
+      "personId": "1629004",
+      "playerName": "Svi Mykhailiuk",
+      "title": "2018-19 Panini Donruss Basketball #193 Svi Mykhailiuk",
+      "year": 2018,
+      "set": "Panini Donruss Basketball",
+      "cardNumber": "193",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://singlecards.eu/wp-content/uploads/2018/basketball/2018-19-panini-donruss-basketball/2018-19-panini-donruss-basketball-193-svi-mykhailiuk-front.jpg",
+      "fullImageUrl": "https://singlecards.eu/wp-content/uploads/2018/basketball/2018-19-panini-donruss-basketball/2018-19-panini-donruss-basketball-193-svi-mykhailiuk-front.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://singlecards.eu/product/2018-19-panini-donruss-basketball-193-svi-mykhailiuk/",
+      "sourceName": "Singlecards.eu",
+      "sourceDocs": "https://singlecards.eu/general-terms-conditions/",
+      "width": 253,
+      "height": 350,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "tn-9910",
+      "sourceId": "tn-9910",
+      "personId": "1631127",
+      "playerName": "Harrison Ingram",
+      "title": "Harrison Ingram 2025 Topps Notch Signatures AUTO Signed #TNS-HI Spurs NM-MT",
+      "year": 2025,
+      "set": "Topps Notch Signatures",
+      "cardNumber": "TNS-HI",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": true,
+      "imageUrl": "https://tradenatics.com/wp-content/uploads/2026/06/ebay-608.jpg",
+      "fullImageUrl": "https://tradenatics.com/wp-content/uploads/2026/06/ebay-608.jpg",
+      "backImageUrl": "https://tradenatics.com/wp-content/uploads/2026/06/ebay-609.jpg",
+      "sourceUrl": "https://tradenatics.com/shop/basketball-nba-trading-cards-jersey-memorabilia/san-antonio-spurs-nba-tradenatics/harrison-ingram-2025-topps-notch-signatures-auto-signed-tns-hi-spurs-nm-mt/",
+      "sourceName": "Tradenatics",
+      "sourceDocs": "https://tradenatics.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 1600,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "gdc-11573",
+      "sourceId": "gdc-11573",
+      "personId": "1642884",
+      "playerName": "Vladislav Goldin",
+      "title": "Vlad Goldin 2025 Panini Donruss #100, rookie card",
+      "year": 2025,
+      "set": "Panini Donruss",
+      "cardNumber": "100",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_panini_donruss_unprocessed-1783304741918-4.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_panini_donruss_unprocessed-1783304741918-4.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2025_panini_donruss_unprocessed-1783304741918-4.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/miami-heat/vlad-goldin/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 840,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "taliko-16353230651724",
+      "sourceId": "taliko-16353230651724",
+      "personId": "1630311",
+      "playerName": "Pat Spencer",
+      "title": "Basketball NBA Pat Spencer - 2025-26 Topps NBA Flagship 2026 - Golden State Warriors #196 Trading Card Original",
+      "year": 2026,
+      "set": "Topps NBA Flagship",
+      "cardNumber": "196",
+      "parallel": "Base",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0978/9856/1868/files/AA66-040-rgl-F.png",
+      "fullImageUrl": "https://cdn.shopify.com/s/files/1/0978/9856/1868/files/AA66-040-rgl-F.png",
+      "backImageUrl": "https://cdn.shopify.com/s/files/1/0978/9856/1868/files/AA66-040-rgl-B.png",
+      "sourceUrl": "https://taliko.de/products/basketball-nba-pat-spencer-2025-26-topps-nba-flagship-2026-golden-state-warriors-196-trading-card-original",
+      "sourceName": "Taliko",
+      "sourceDocs": "https://taliko.de/policies/terms-of-service",
+      "width": 1589,
+      "height": 2193,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "taliko-16422743966028",
+      "sourceId": "taliko-16422743966028",
+      "personId": "1630574",
+      "playerName": "Ariel Hukporti",
+      "title": "Basketball NBA Ariel Hukporti Rookie - 2024-25 Panini Prizm Basketball - Rookie Signatures - New York Knicks #RSI-AHK Trading Card Original",
+      "year": 2024,
+      "set": "Panini Prizm Basketball Rookie Signatures",
+      "cardNumber": "RSI-AHK",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": true,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0978/9856/1868/files/AA92-008-rgl-F.png",
+      "fullImageUrl": "https://cdn.shopify.com/s/files/1/0978/9856/1868/files/AA92-008-rgl-F.png",
+      "backImageUrl": "https://cdn.shopify.com/s/files/1/0978/9856/1868/files/AA92-008-rgl-B.png",
+      "sourceUrl": "https://taliko.de/products/basketball-nba-ariel-hukporti-rookie-2024-25-panini-prizm-basketball-rookie-signatures-new-york-knicks-rsi-ahk-trading-card-original",
+      "sourceName": "Taliko",
+      "sourceDocs": "https://taliko.de/policies/terms-of-service",
+      "width": 1597,
+      "height": 2208,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "cardora-190",
+      "sourceId": "cardora-190",
+      "personId": "1643813",
+      "playerName": "Alpha Diallo",
+      "title": "Alpha Diallo 2024-25 Panini Prizm EuroLeague #13 Orange Prizms #/49",
+      "year": 2024,
+      "set": "Panini Prizm EuroLeague",
+      "cardNumber": "13",
+      "parallel": "Orange Prizms /49",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://cardora.gr/storage/uploads/listings/2026/04/GJxxUU1PTbm8s6zsGVECuErfcXXdlLp0Kc7qnBUb.webp",
+      "fullImageUrl": "https://cardora.gr/storage/uploads/listings/2026/04/GJxxUU1PTbm8s6zsGVECuErfcXXdlLp0Kc7qnBUb.webp",
+      "backImageUrl": "https://cardora.gr/storage/uploads/listings/2026/04/zXhgooRPyTHIEtWmso3RPmYy6LaaVJxdO3tRUIks.webp",
+      "sourceUrl": "https://cardora.gr/en/proion/alpha-diallo-2024-25-panini-prizm-euroleague-13-orange-prizms-49",
+      "sourceName": "Cardora",
+      "sourceDocs": "https://cardora.gr/en/oroi-xrisis",
+      "width": 600,
+      "height": 800,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sg106094",
+      "sourceId": "sg106094",
+      "personId": "1631230",
+      "playerName": "Dominick Barlow",
+      "title": "Dominick Barlow - Topps Chrome OTE 2022 #18 – Rookie Card",
+      "year": 2022,
+      "set": "Topps Chrome OTE",
+      "cardNumber": "18",
+      "parallel": "Base",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://sammelgeist.de/thumbnail/35/c6/fc/1794462808/2026-09-02_202139-card_0015-front_579x800.jpg",
+      "fullImageUrl": "https://sammelgeist.de/thumbnail/35/c6/fc/1794462808/2026-09-02_202139-card_0015-front_579x800.jpg",
+      "backImageUrl": "https://sammelgeist.de/thumbnail/44/4a/16/1794420508/2026-09-02_202139-card_0015-back_571x800.jpg",
+      "sourceUrl": "https://sammelgeist.de/dominick-barlow-topps-chrome-ote-base-set-2022-nr.-18-rookie-card/SG106094",
+      "sourceName": "Sammelgeist",
+      "sourceDocs": "https://sammelgeist.de/rechtliches/agb",
+      "width": 579,
+      "height": 800,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sg111063",
+      "sourceId": "sg111063",
+      "personId": "1631123",
+      "playerName": "Jamaree Bouyea",
+      "title": "Jamaree Bouyea - Topps G League 2024-25 #1",
+      "year": 2024,
+      "set": "Topps G League",
+      "cardNumber": "1",
+      "parallel": "Base",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://sammelgeist.de/thumbnail/68/40/a2/1792412918/sg111063-jamaree-bouyea-topps-g-league-base-set-2024-25-nr-1-front_577x800.jpg",
+      "fullImageUrl": "https://sammelgeist.de/thumbnail/68/40/a2/1792412918/sg111063-jamaree-bouyea-topps-g-league-base-set-2024-25-nr-1-front_577x800.jpg",
+      "backImageUrl": "https://sammelgeist.de/thumbnail/80/b9/66/1792412919/sg111063-jamaree-bouyea-topps-g-league-base-set-2024-25-nr-1-back_571x800.jpg",
+      "sourceUrl": "https://sammelgeist.de/jamaree-bouyea-topps-g-league-base-set-2024-25-nr.-1/SG111063",
+      "sourceName": "Sammelgeist",
+      "sourceDocs": "https://sammelgeist.de/rechtliches/agb",
+      "width": 577,
+      "height": 800,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sg111070",
+      "sourceId": "sg111070",
+      "personId": "1642357",
+      "playerName": "David Jones Garcia",
+      "title": "David Jones García - Topps G League 2024-25 #54",
+      "year": 2024,
+      "set": "Topps G League",
+      "cardNumber": "54",
+      "parallel": "Base",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://sammelgeist.de/thumbnail/2c/18/c3/1792412959/sg111070-david-jones-garcia-topps-g-league-base-set-2024-25-nr-54-front_572x800.jpg",
+      "fullImageUrl": "https://sammelgeist.de/thumbnail/2c/18/c3/1792412959/sg111070-david-jones-garcia-topps-g-league-base-set-2024-25-nr-54-front_572x800.jpg",
+      "backImageUrl": "https://sammelgeist.de/thumbnail/35/ee/c3/1792412959/sg111070-david-jones-garcia-topps-g-league-base-set-2024-25-nr-54-back_575x800.jpg",
+      "sourceUrl": "https://sammelgeist.de/david-jones-garcia-topps-g-league-base-set-2024-25-nr.-54/SG111070",
+      "sourceName": "Sammelgeist",
+      "sourceDocs": "https://sammelgeist.de/rechtliches/agb",
+      "width": 572,
+      "height": 800,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sg111072",
+      "sourceId": "sg111072",
+      "personId": "1642484",
+      "playerName": "RayJ Dennis",
+      "title": "RayJ Dennis - Topps G League 2024-25 #74",
+      "year": 2024,
+      "set": "Topps G League",
+      "cardNumber": "74",
+      "parallel": "Base",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://sammelgeist.de/thumbnail/fd/f5/2d/1792412968/sg111072-rayj-dennis-topps-g-league-base-set-2024-25-nr-74-front_575x800.jpg",
+      "fullImageUrl": "https://sammelgeist.de/thumbnail/fd/f5/2d/1792412968/sg111072-rayj-dennis-topps-g-league-base-set-2024-25-nr-74-front_575x800.jpg",
+      "backImageUrl": "https://sammelgeist.de/thumbnail/38/67/47/1792412968/sg111072-rayj-dennis-topps-g-league-base-set-2024-25-nr-74-back_577x800.jpg",
+      "sourceUrl": "https://sammelgeist.de/rayj-dennis-topps-g-league-base-set-2024-25-nr.-74/SG111072",
+      "sourceName": "Sammelgeist",
+      "sourceDocs": "https://sammelgeist.de/rechtliches/agb",
+      "width": 575,
+      "height": 800,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sg111078",
+      "sourceId": "sg111078",
+      "personId": "1642440",
+      "playerName": "Gabe McGlothan",
+      "title": "Gabe McGlothan - Topps G League 2024-25 #33",
+      "year": 2024,
+      "set": "Topps G League",
+      "cardNumber": "33",
+      "parallel": "Base",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://sammelgeist.de/thumbnail/15/16/36/1792412992/sg111078-gabe-mcglothan-topps-g-league-base-set-2024-25-nr-33-front_571x800.jpg",
+      "fullImageUrl": "https://sammelgeist.de/thumbnail/15/16/36/1792412992/sg111078-gabe-mcglothan-topps-g-league-base-set-2024-25-nr-33-front_571x800.jpg",
+      "backImageUrl": "https://sammelgeist.de/thumbnail/e4/89/72/1792412993/sg111078-gabe-mcglothan-topps-g-league-base-set-2024-25-nr-33-back_572x800.jpg",
+      "sourceUrl": "https://sammelgeist.de/gabe-mcglothan-topps-g-league-base-set-2024-25-nr.-33/SG111078",
+      "sourceName": "Sammelgeist",
+      "sourceDocs": "https://sammelgeist.de/rechtliches/agb",
+      "width": 571,
+      "height": 800,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "sg111082",
+      "sourceId": "sg111082",
+      "personId": "1642066",
+      "playerName": "Myron Gardner",
+      "title": "Myron Gardner - Topps G League 2024-25 #61",
+      "year": 2024,
+      "set": "Topps G League",
+      "cardNumber": "61",
+      "parallel": "Base",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://sammelgeist.de/thumbnail/d4/35/ff/1792413176/sg111082-myron-gardner-topps-g-league-base-set-2024-25-nr-61-front_573x800.jpg",
+      "fullImageUrl": "https://sammelgeist.de/thumbnail/d4/35/ff/1792413176/sg111082-myron-gardner-topps-g-league-base-set-2024-25-nr-61-front_573x800.jpg",
+      "backImageUrl": "https://sammelgeist.de/thumbnail/58/c2/a2/1792413177/sg111082-myron-gardner-topps-g-league-base-set-2024-25-nr-61-back_572x800.jpg",
+      "sourceUrl": "https://sammelgeist.de/myron-gardner-topps-g-league-base-set-2024-25-nr.-61/SG111082",
+      "sourceName": "Sammelgeist",
+      "sourceDocs": "https://sammelgeist.de/rechtliches/agb",
+      "width": 573,
+      "height": 800,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
+    },
+    {
+      "id": "aloha-8251097120943",
+      "sourceId": "aloha-8251097120943",
+      "personId": "1641747",
+      "playerName": "DaRon Holmes II",
+      "title": "2024-25 Panini Revolution #RA-HOL DaRon Holmes II Auto",
+      "year": 2024,
+      "set": "Panini Revolution Rookie Autographs",
+      "cardNumber": "RA-HOL",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": true,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0570/4820/3439/files/27691763-front.jpg",
+      "fullImageUrl": "https://cdn.shopify.com/s/files/1/0570/4820/3439/files/27691763-front.jpg",
+      "backImageUrl": "https://cdn.shopify.com/s/files/1/0570/4820/3439/files/27691763-back.jpg",
+      "sourceUrl": "https://www.alohacardshop.com/products/2024-25-panini-revolution-ra-hol-daron-holmes-ii-auto10012725-ghj3n",
+      "sourceName": "Aloha Card Shop",
+      "sourceDocs": "https://www.alohacardshop.com/policies/terms-of-service",
+      "width": 966,
+      "height": 1168,
+      "checkedAt": "2026-12-25T07:07:20.700Z"
     }
   ],
   "intakeReport": {
-    "checkedAt": "2026-12-20T06:17:55.605Z",
-    "previous": 432,
-    "candidateCount": 9,
-    "added": 9,
+    "checkedAt": "2026-12-25T07:07:20.700Z",
+    "previous": 441,
+    "candidateCount": 57,
+    "added": 57,
     "rejected": 0,
     "skipped": 0,
-    "total": 441,
+    "total": 498,
     "rosterPlayers": 594,
-    "coveredPlayers": 441,
-    "missing": 153,
+    "coveredPlayers": 498,
+    "missing": 96,
     "stoppedSources": [],
     "additions": [
       {
-        "personId": "203994",
-        "sourceId": "0a0d9cec-c4d6-4fcf-ba0a-7963b25d5114",
-        "playerName": "Jusuf Nurkić",
-        "sourceName": "CardPricer"
+        "personId": "1629048",
+        "sourceId": "2026112436C368780",
+        "playerName": "Goga Bitadze",
+        "sourceName": "Collector Crypt"
       },
       {
-        "personId": "1627742",
-        "sourceId": "0991cb22-4b94-4dda-b7d2-9d1e773a03c5",
-        "playerName": "Brandon Ingram",
-        "sourceName": "CardPricer"
+        "personId": "1631321",
+        "sourceId": "2026111148C331588",
+        "playerName": "Sidy Cissoko",
+        "sourceName": "Collector Crypt"
       },
       {
-        "personId": "1628374",
-        "sourceId": "3b11e7c3-9cfe-452f-9f90-f44ebbe5555a",
-        "playerName": "Lauri Markkanen",
-        "sourceName": "CardPricer"
+        "personId": "1630692",
+        "sourceId": "2026111148C331596",
+        "playerName": "Jordan Goodwin",
+        "sourceName": "Collector Crypt"
       },
       {
-        "personId": "1629605",
-        "sourceId": "790b1313-d50f-4de2-9e73-277adc25c9d7",
-        "playerName": "Tacko Fall",
-        "sourceName": "CardPricer"
+        "personId": "1630538",
+        "sourceId": "2026111145C331503",
+        "playerName": "Bones Hyland",
+        "sourceName": "Collector Crypt"
       },
       {
-        "personId": "1630171",
-        "sourceId": "06672538-ee99-4f5c-a942-bea403695a19",
-        "playerName": "Isaac Okoro",
-        "sourceName": "CardPricer"
+        "personId": "1631218",
+        "sourceId": "2026120739C463107",
+        "playerName": "Trayce Jackson-Davis",
+        "sourceName": "Collector Crypt"
       },
       {
-        "personId": "1631117",
-        "sourceId": "35c77b0d-a195-4df9-81c1-bf15be4e418a",
-        "playerName": "Walker Kessler",
-        "sourceName": "CardPricer"
+        "personId": "1642404",
+        "sourceId": "2026101010C285787",
+        "playerName": "Chaz Lanier",
+        "sourceName": "Collector Crypt"
       },
       {
-        "personId": "1631121",
-        "sourceId": "20572092-15b7-4fa7-a526-1fae317e0c25",
-        "playerName": "Bryce McGowens",
-        "sourceName": "CardPricer"
+        "personId": "1629611",
+        "sourceId": "2026112026C346663",
+        "playerName": "Terance Mann",
+        "sourceName": "Collector Crypt"
       },
       {
-        "personId": "1641716",
-        "sourceId": "e7610339-bba4-4092-a795-35c123637e88",
-        "playerName": "Jarace Walker",
-        "sourceName": "CardPricer"
+        "personId": "1642918",
+        "sourceId": "2026112733C393550",
+        "playerName": "Alijah Martin",
+        "sourceName": "Collector Crypt"
       },
       {
-        "personId": "1642284",
-        "sourceId": "68ed4cce-ae07-4f9d-993e-7949030b085c",
-        "playerName": "Alex Karaban",
-        "sourceName": "CardPricer"
+        "personId": "203468",
+        "sourceId": "2026121513C545048",
+        "playerName": "CJ McCollum",
+        "sourceName": "Collector Crypt"
+      },
+      {
+        "personId": "1641757",
+        "sourceId": "2026112150C350514",
+        "playerName": "Jordan Miller",
+        "sourceName": "Collector Crypt"
+      },
+      {
+        "personId": "1642850",
+        "sourceId": "2026100833C279898",
+        "playerName": "Thomas Sorber",
+        "sourceName": "Collector Crypt"
+      },
+      {
+        "personId": "1642350",
+        "sourceId": "gdc-31084",
+        "playerName": "Trevon Brazile",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643530",
+        "sourceId": "gdc-31103",
+        "playerName": "Aday Mara",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643590",
+        "sourceId": "gdc-31113",
+        "playerName": "Felix Okpara",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "202699",
+        "sourceId": "gdc-21323",
+        "playerName": "Tobias Harris",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1642394",
+        "sourceId": "gdc-31090",
+        "playerName": "Baba Miller",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643547",
+        "sourceId": "gdc-30299",
+        "playerName": "Sergio de Larrea",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643419",
+        "sourceId": "gdc-31028",
+        "playerName": "Hannes Steinbach",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643413",
+        "sourceId": "gdc-31110",
+        "playerName": "Keaton Wagler",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643512",
+        "sourceId": "gdc-30304",
+        "playerName": "Allen Graves",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643538",
+        "sourceId": "gdc-30305",
+        "playerName": "Joshua Jefferson",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643510",
+        "sourceId": "gdc-31054",
+        "playerName": "Karim Lopez",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1641759",
+        "sourceId": "gdc-30284",
+        "playerName": "Dillon Mitchell",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1630194",
+        "sourceId": "gdc-32138",
+        "playerName": "Paul Reed",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643536",
+        "sourceId": "gdc-31076",
+        "playerName": "Ebuka Okorie",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643588",
+        "sourceId": "gdc-32468",
+        "playerName": "Tobi Lawal",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1626171",
+        "sourceId": "gdc-32087",
+        "playerName": "Bobby Portis Jr.",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643418",
+        "sourceId": "gdc-31135",
+        "playerName": "Cameron Carr",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1643018",
+        "sourceId": "gdc-11688",
+        "playerName": "LJ Cryer",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1628370",
+        "sourceId": "sce-195699",
+        "playerName": "Malik Monk",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1641748",
+        "sourceId": "sce-188615",
+        "playerName": "Andre Jackson Jr.",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1630572",
+        "sourceId": "sce-229698",
+        "playerName": "Sandro Mamukelashvili",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1626209",
+        "sourceId": "sce-199005",
+        "playerName": "Mario Hezonja",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "201599",
+        "sourceId": "sce-195289",
+        "playerName": "DeAndre Jordan",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1629006",
+        "sourceId": "sce-164492",
+        "playerName": "Josh Okogie",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1626204",
+        "sourceId": "sce-164600",
+        "playerName": "Larry Nance Jr.",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1626220",
+        "sourceId": "sce-164578",
+        "playerName": "Royce O'Neale",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1626168",
+        "sourceId": "sce-198931",
+        "playerName": "Trey Lyles",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "204456",
+        "sourceId": "sce-198933",
+        "playerName": "T.J. McConnell",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1630174",
+        "sourceId": "sce-226386",
+        "playerName": "Aaron Nesmith",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1631217",
+        "sourceId": "sce-204771",
+        "playerName": "Moussa Diabaté",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1631222",
+        "sourceId": "sce-204731",
+        "playerName": "Jake LaRavia",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1629234",
+        "sourceId": "sce-184269",
+        "playerName": "Drew Eubanks",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1629162",
+        "sourceId": "sce-169770",
+        "playerName": "Jordan McLaughlin",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1629004",
+        "sourceId": "sce-194065",
+        "playerName": "Svi Mykhailiuk",
+        "sourceName": "Singlecards.eu"
+      },
+      {
+        "personId": "1631127",
+        "sourceId": "tn-9910",
+        "playerName": "Harrison Ingram",
+        "sourceName": "Tradenatics"
+      },
+      {
+        "personId": "1642884",
+        "sourceId": "gdc-11573",
+        "playerName": "Vladislav Goldin",
+        "sourceName": "Grumpy Dad Cards"
+      },
+      {
+        "personId": "1630311",
+        "sourceId": "taliko-16353230651724",
+        "playerName": "Pat Spencer",
+        "sourceName": "Taliko"
+      },
+      {
+        "personId": "1630574",
+        "sourceId": "taliko-16422743966028",
+        "playerName": "Ariel Hukporti",
+        "sourceName": "Taliko"
+      },
+      {
+        "personId": "1643813",
+        "sourceId": "cardora-190",
+        "playerName": "Alpha Diallo",
+        "sourceName": "Cardora"
+      },
+      {
+        "personId": "1631230",
+        "sourceId": "sg106094",
+        "playerName": "Dominick Barlow",
+        "sourceName": "Sammelgeist"
+      },
+      {
+        "personId": "1631123",
+        "sourceId": "sg111063",
+        "playerName": "Jamaree Bouyea",
+        "sourceName": "Sammelgeist"
+      },
+      {
+        "personId": "1642357",
+        "sourceId": "sg111070",
+        "playerName": "David Jones Garcia",
+        "sourceName": "Sammelgeist"
+      },
+      {
+        "personId": "1642484",
+        "sourceId": "sg111072",
+        "playerName": "RayJ Dennis",
+        "sourceName": "Sammelgeist"
+      },
+      {
+        "personId": "1642440",
+        "sourceId": "sg111078",
+        "playerName": "Gabe McGlothan",
+        "sourceName": "Sammelgeist"
+      },
+      {
+        "personId": "1642066",
+        "sourceId": "sg111082",
+        "playerName": "Myron Gardner",
+        "sourceName": "Sammelgeist"
+      },
+      {
+        "personId": "1641747",
+        "sourceId": "aloha-8251097120943",
+        "playerName": "DaRon Holmes II",
+        "sourceName": "Aloha Card Shop"
       }
     ],
     "failures": [],
@@ -9834,10 +11440,6 @@
         "name": "Ace Baldwin"
       },
       {
-        "personId": "1631230",
-        "name": "Dominick Barlow"
-      },
-      {
         "personId": "1643709",
         "name": "Miles Barnstable"
       },
@@ -9850,20 +11452,8 @@
         "name": "Tyler Bilodeau"
       },
       {
-        "personId": "1629048",
-        "name": "Goga Bitadze"
-      },
-      {
         "personId": "1643394",
         "name": "Keylan Boone"
-      },
-      {
-        "personId": "1631123",
-        "name": "Jamaree Bouyea"
-      },
-      {
-        "personId": "1642350",
-        "name": "Trevon Brazile"
       },
       {
         "personId": "1643576",
@@ -9886,10 +11476,6 @@
         "name": "Dylan Cardwell"
       },
       {
-        "personId": "1643418",
-        "name": "Cameron Carr"
-      },
-      {
         "personId": "1643572",
         "name": "Rafael Castro"
       },
@@ -9898,20 +11484,12 @@
         "name": "Moussa Cisse"
       },
       {
-        "personId": "1631321",
-        "name": "Sidy Cissoko"
-      },
-      {
         "personId": "1643595",
         "name": "Quadir Copeland"
       },
       {
         "personId": "1642384",
         "name": "Isaiah Crawford"
-      },
-      {
-        "personId": "1643018",
-        "name": "LJ Cryer"
       },
       {
         "personId": "1629600",
@@ -9926,28 +11504,12 @@
         "name": "JD Davison"
       },
       {
-        "personId": "1643547",
-        "name": "Sergio de Larrea"
-      },
-      {
-        "personId": "1642484",
-        "name": "RayJ Dennis"
-      },
-      {
         "personId": "1643620",
         "name": "Tucker DeVries"
       },
       {
         "personId": "1643738",
         "name": "Malik Dia"
-      },
-      {
-        "personId": "1631217",
-        "name": "Moussa Diabaté"
-      },
-      {
-        "personId": "1643813",
-        "name": "Alpha Diallo"
       },
       {
         "personId": "1642496",
@@ -9974,28 +11536,8 @@
         "name": "Tristan Enaruna"
       },
       {
-        "personId": "1629234",
-        "name": "Drew Eubanks"
-      },
-      {
-        "personId": "1642066",
-        "name": "Myron Gardner"
-      },
-      {
         "personId": "1630264",
         "name": "Anthony Gill"
-      },
-      {
-        "personId": "1642884",
-        "name": "Vladislav Goldin"
-      },
-      {
-        "personId": "1630692",
-        "name": "Jordan Goodwin"
-      },
-      {
-        "personId": "1643512",
-        "name": "Allen Graves"
       },
       {
         "personId": "1643060",
@@ -10014,16 +11556,8 @@
         "name": "Elijah Harkless"
       },
       {
-        "personId": "202699",
-        "name": "Tobias Harris"
-      },
-      {
         "personId": "1642935",
         "name": "Chucky Hepburn"
-      },
-      {
-        "personId": "1626209",
-        "name": "Mario Hezonja"
       },
       {
         "personId": "1629312",
@@ -10038,16 +11572,8 @@
         "name": "Samuel Hoiberg"
       },
       {
-        "personId": "1641747",
-        "name": "DaRon Holmes II"
-      },
-      {
         "personId": "1643624",
         "name": "Bryce Hopkins"
-      },
-      {
-        "personId": "1630574",
-        "name": "Ariel Hukporti"
       },
       {
         "personId": "1643750",
@@ -10058,32 +11584,12 @@
         "name": "CJ Huntley"
       },
       {
-        "personId": "1630538",
-        "name": "Bones Hyland"
-      },
-      {
         "personId": "1643633",
         "name": "Graham Ike"
       },
       {
-        "personId": "1631127",
-        "name": "Harrison Ingram"
-      },
-      {
         "personId": "1631245",
         "name": "Quenton Jackson"
-      },
-      {
-        "personId": "1641748",
-        "name": "Andre Jackson Jr."
-      },
-      {
-        "personId": "1631218",
-        "name": "Trayce Jackson-Davis"
-      },
-      {
-        "personId": "1643538",
-        "name": "Joshua Jefferson"
       },
       {
         "personId": "1641998",
@@ -10114,14 +11620,6 @@
         "name": "Spencer Jones"
       },
       {
-        "personId": "1642357",
-        "name": "David Jones Garcia"
-      },
-      {
-        "personId": "201599",
-        "name": "DeAndre Jordan"
-      },
-      {
         "personId": "1641751",
         "name": "Arthur Kaluma"
       },
@@ -10146,52 +11644,16 @@
         "name": "Jock Landale"
       },
       {
-        "personId": "1642404",
-        "name": "Chaz Lanier"
-      },
-      {
-        "personId": "1631222",
-        "name": "Jake LaRavia"
-      },
-      {
-        "personId": "1643588",
-        "name": "Tobi Lawal"
-      },
-      {
         "personId": "1642502",
         "name": "Malevy Leons"
-      },
-      {
-        "personId": "1643510",
-        "name": "Karim Lopez"
-      },
-      {
-        "personId": "1626168",
-        "name": "Trey Lyles"
       },
       {
         "personId": "1643744",
         "name": "Houston Mallette"
       },
       {
-        "personId": "1630572",
-        "name": "Sandro Mamukelashvili"
-      },
-      {
-        "personId": "1629611",
-        "name": "Terance Mann"
-      },
-      {
         "personId": "1643024",
         "name": "Chris Mañon"
-      },
-      {
-        "personId": "1643530",
-        "name": "Aday Mara"
-      },
-      {
-        "personId": "1642918",
-        "name": "Alijah Martin"
       },
       {
         "personId": "1643568",
@@ -10210,44 +11672,12 @@
         "name": "Bez Mbeng"
       },
       {
-        "personId": "203468",
-        "name": "CJ McCollum"
-      },
-      {
-        "personId": "204456",
-        "name": "T.J. McConnell"
-      },
-      {
-        "personId": "1642440",
-        "name": "Gabe McGlothan"
-      },
-      {
-        "personId": "1629162",
-        "name": "Jordan McLaughlin"
-      },
-      {
         "personId": "1643575",
         "name": "Duke Miles"
       },
       {
-        "personId": "1642394",
-        "name": "Baba Miller"
-      },
-      {
-        "personId": "1641757",
-        "name": "Jordan Miller"
-      },
-      {
         "personId": "1642434",
         "name": "Riley Minix"
-      },
-      {
-        "personId": "1641759",
-        "name": "Dillon Mitchell"
-      },
-      {
-        "personId": "1628370",
-        "name": "Malik Monk"
       },
       {
         "personId": "1631457",
@@ -10258,14 +11688,6 @@
         "name": "KeShawn Murphy"
       },
       {
-        "personId": "1629004",
-        "name": "Svi Mykhailiuk"
-      },
-      {
-        "personId": "1626204",
-        "name": "Larry Nance Jr."
-      },
-      {
         "personId": "1641761",
         "name": "Grant Nelson"
       },
@@ -10274,28 +11696,8 @@
         "name": "Izaiyah Nelson"
       },
       {
-        "personId": "1630174",
-        "name": "Aaron Nesmith"
-      },
-      {
         "personId": "1643758",
         "name": "AK Okereke"
-      },
-      {
-        "personId": "1629006",
-        "name": "Josh Okogie"
-      },
-      {
-        "personId": "1643536",
-        "name": "Ebuka Okorie"
-      },
-      {
-        "personId": "1643590",
-        "name": "Felix Okpara"
-      },
-      {
-        "personId": "1626220",
-        "name": "Royce O'Neale"
       },
       {
         "personId": "1642391",
@@ -10314,20 +11716,12 @@
         "name": "Daeqwon Plowden"
       },
       {
-        "personId": "1626171",
-        "name": "Bobby Portis Jr."
-      },
-      {
         "personId": "1642967",
         "name": "John Poulakidas"
       },
       {
         "personId": "1643761",
         "name": "Nick Pringle"
-      },
-      {
-        "personId": "1630194",
-        "name": "Paul Reed"
       },
       {
         "personId": "1642955",
@@ -10370,18 +11764,6 @@
         "name": "Tolu Smith"
       },
       {
-        "personId": "1642850",
-        "name": "Thomas Sorber"
-      },
-      {
-        "personId": "1630311",
-        "name": "Pat Spencer"
-      },
-      {
-        "personId": "1643419",
-        "name": "Hannes Steinbach"
-      },
-      {
         "personId": "1641868",
         "name": "Jake Stephens"
       },
@@ -10420,10 +11802,6 @@
       {
         "personId": "1629731",
         "name": "Dean Wade"
-      },
-      {
-        "personId": "1643413",
-        "name": "Keaton Wagler"
       },
       {
         "personId": "1642959",

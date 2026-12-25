@@ -10,6 +10,8 @@ const NAME_GROUPS = [
   ["Nicolas Batum", "Nic Batum"],
   ["GG Jackson", "GG Jackson II"],
   ["Bronny James", "Bronny James Jr."],
+  ["Bobby Portis Jr.", "Bobby Portis"],
+  ["Vladislav Goldin", "Vlad Goldin"],
   ["Jimmy Butler III", "Jimmy Butler"],
   ["Tre Johnson", "Tre Johnson III"],
   ["P.J. Washington", "PJ Washington Jr."],

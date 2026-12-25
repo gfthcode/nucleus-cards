@@ -291,11 +291,11 @@
 .product[data-selected="true"] {
   border-color: var(--focus);
 }
-.product[data-evidence="photo"] > a img {
+.product[data-evidence="photo"] > a :is(img, [data-spread]):not([data-spread] img) {
   transition: transform 0.35s ease;
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .product[data-evidence="photo"] > a:hover img {
+  .product[data-evidence="photo"] > a:hover :is(img, [data-spread]):not([data-spread] img) {
     transform: translateY(-2px);
   }
 }

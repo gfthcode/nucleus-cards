@@ -48,3 +48,7 @@ Use a keyboard to flip, then visit the record and return to /?exhibit= using its
 ## Proximity preview
 
 Approach a distant frame from 10 px outside its edge. Confirm the enlarged scan and label match, the slider stays put, and moving to the next original frame switches the single preview. Check a long label and both edges above the controls. Verify Tab, Escape, click, reduced motion and touch scrolling without a sticky preview.
+
+## Incoming physical scans
+
+Compare the previous manifest by person ID and check each new card number against its source. For a combined front and back, inspect the original panel order, flip in the detail viewer and verify the whole card edge on desktop and phone. Scroll each new gallery entry into view separately before checking its image URL, decode and nonzero dimensions. Match the same card ID on the home catalogue and the player's directory row. Record source timeouts, identity conflicts and missing scans separately.

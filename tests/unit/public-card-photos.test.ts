@@ -14,18 +14,18 @@ import {
 import { getFeaturedCards } from "@/lib/featured-cards";
 import { buildPublicPhotoCards, photoCatalogSnapshot } from "@/lib/public-card-catalog";
 
-const PHOTO_HOSTS = new Set(["d1xpxki1g4htqu.cloudfront.net", "collectorcrypt-prod.s3.us-west-2.amazonaws.com", "voscmualbmrysptjnbhd.supabase.co", "arweave.net", "i2c.seadn.io", "img.phygitals.com", "hobbyscan-images-prod.s3.us-east-2.amazonaws.com"]);
+const PHOTO_HOSTS = new Set(["d1xpxki1g4htqu.cloudfront.net", "collectorcrypt-prod.s3.us-west-2.amazonaws.com", "voscmualbmrysptjnbhd.supabase.co", "arweave.net", "i2c.seadn.io", "img.phygitals.com", "hobbyscan-images-prod.s3.us-east-2.amazonaws.com", "pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev", "singlecards.eu", "tradenatics.com", "cdn.shopify.com", "cardora.gr", "sammelgeist.de"]);
 const ARCHIVE_HOSTS = new Set([...PHOTO_HOSTS]);
-const SOURCE_NAME_ALIASES: Record<string, string> = { "Alex Sarr": "Alexandre Sarr" };
+const SOURCE_NAME_ALIASES: Record<string, string> = { "Alex Sarr": "Alexandre Sarr", "Vladislav Goldin": "Vlad Goldin" };
 
 function normalizeName(value: string) {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 describe("public card photograph catalogue", () => {
-  it("retains at least 441 independently decoded photos and unique source, card and player identities", () => {
+  it("retains at least 498 independently decoded photos and unique source, card and player identities", () => {
     const records = photoCatalogSnapshot.records;
-    expect(records.length).toBeGreaterThanOrEqual(441);
+    expect(records.length).toBeGreaterThanOrEqual(498);
     const currentRosterIds = new Set(officialRosterRecords.map((player) => player.personId));
     const currentRecords = records.filter((record) => currentRosterIds.has(record.personId));
     expect(publicPhotoCards).toHaveLength(currentRecords.length);
@@ -70,6 +70,40 @@ describe("public card photograph catalogue", () => {
         expect(source.hostname).toBe("www.hobbyscan.com");
         expect(source.pathname).toMatch(/^\/card\/\d+$/);
         expect(new URL(record.imageUrl).hostname).toBe("hobbyscan-images-prod.s3.us-east-2.amazonaws.com");
+      } else if (record.sourceName === "Grumpy Dad Cards") {
+        expect(source.hostname).toBe("grumpydadcards.com");
+        expect(record.id).toMatch(/^gdc-\d+$/);
+        expect(record.backImageUrl).toBe(record.imageUrl);
+        expect(new URL(record.imageUrl).hostname).toBe("pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev");
+      } else if (record.sourceName === "Tradenatics") {
+        expect(source.hostname).toBe("tradenatics.com");
+        expect(record.sourceId).toBe("tn-9910");
+        expect(record.cardNumber).toBe("TNS-HI");
+        expect(new URL(record.imageUrl).hostname).toBe(source.hostname);
+        expect(record.backImageUrl).not.toBe(record.imageUrl);
+      } else if (record.sourceName === "Aloha Card Shop") {
+        expect(source.hostname).toBe("www.alohacardshop.com");
+        expect(record.imageUrl).toMatch(/^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0570\/4820\/3439\/files\/\d+-front\.jpg$/);
+        expect(record.backImageUrl).toBe(record.imageUrl.replace("-front.jpg", "-back.jpg"));
+      } else if (record.sourceName === "Taliko") {
+        expect(source.hostname).toBe("taliko.de");
+        expect(record.imageUrl).toMatch(/^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0978\/9856\/1868\/files\/AA\d{2}-\d{3}-rgl-F\.png$/);
+        expect(record.backImageUrl).toBe(record.imageUrl.replace("-F.png", "-B.png"));
+      } else if (record.sourceName === "Sammelgeist") {
+        expect(source.hostname).toBe("sammelgeist.de");
+        expect(source.pathname.split("/").at(-1)?.toLowerCase()).toBe(record.sourceId);
+        expect(record.imageUrl).toMatch(/-front_\d+x800\.jpg$/);
+        expect(record.backImageUrl).toMatch(/-back_\d+x800\.jpg$/);
+      } else if (record.sourceName === "Cardora") {
+        expect(source.hostname).toBe("cardora.gr");
+        expect(new URL(record.imageUrl).hostname).toBe(source.hostname);
+        expect(record.backImageUrl).toBeTruthy();
+        expect(record.backImageUrl).not.toBe(record.imageUrl);
+      } else if (record.sourceName === "Singlecards.eu") {
+        expect(source.hostname).toBe("singlecards.eu");
+        expect(record.id).toMatch(/^sce-\d+$/);
+        expect(new URL(record.imageUrl).hostname).toBe(source.hostname);
+        expect(record.imageUrl.split("/").at(-1)).toBe(source.pathname.split("/").at(-2) + "-front.jpg");
       } else {
         expect(source.hostname).toBe("collectorcrypt.com");
         expect(source.pathname).toMatch(/^\/assets\/solana\/[1-9A-HJ-NP-Za-km-z]+$/);
@@ -96,6 +130,7 @@ describe("public card photograph catalogue", () => {
       expect(card.productLine).toBe(record.set);
       expect(card.cardNumber).toBe(record.cardNumber);
       expect(card.parallel).toBe(record.parallel || "Unspecified");
+      if (record.parallel === "Base" && !card.autograph) expect(card.type).toBe("Base");
       expect(card.printedTeamId).toBeUndefined();
       for (const key of ["latestSaleCny", "latestListingCny", "insuredValue", "insured_value", "sourcePrice", "price", "purchasePrice", "change30d", "change90d", "change1y"]) {
         expect(card).not.toHaveProperty(key);
@@ -176,7 +211,13 @@ describe("public card photograph catalogue", () => {
     expect(coverage.playersWithPhotos + coverage.missingPlayers.length).toBe(officialRosterRecords.length);
     expect(coverage.generatedImagesCountedAsPhotos).toBe(0);
     expect(coverage.photosBySource.CardPricer).toBeGreaterThanOrEqual(10);
-    expect(coverage.sourceDocs).toHaveLength(4);
+    expect(coverage.sourceDocs).toHaveLength(11);
+    expect(coverage.photosBySource["Aloha Card Shop"]).toBeGreaterThanOrEqual(1);
+    expect(coverage.photosBySource.Sammelgeist).toBeGreaterThanOrEqual(6);
+    expect(coverage.photosBySource.Taliko).toBeGreaterThanOrEqual(2);
+    expect(coverage.photosBySource.Cardora).toBeGreaterThanOrEqual(1);
+    expect(coverage.photosBySource["Grumpy Dad Cards"]).toBeGreaterThanOrEqual(19);
+    expect(coverage.photosBySource["Singlecards.eu"]).toBeGreaterThanOrEqual(16);
     expect(Object.values<number>(coverage.photosBySource).reduce((a,b)=>a+b,0)).toBe(coverage.photos);
     expect(coverage.backPhotos).toBe(publicPhotoCards.filter(card=>card.image?.backUrl).length);
     expect(coverage.missingPlayers.map((player: { personId: string }) => player.personId).sort()).toEqual(

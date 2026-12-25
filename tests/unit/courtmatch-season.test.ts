@@ -192,10 +192,10 @@ describe("CourtMatch snapshot integrity", () => {
     const contexts = publicPhotoCards.map((c) =>
       lookup(getPlayer(c.playerId)!.name, c.playerId),
     );
-    expect(contexts.filter((c) => c?.status === "snapshot")).toHaveLength(389);
-    expect(contexts.filter((c) => c?.boxScore)).toHaveLength(387);
-    expect(contexts.filter((c) => c?.status === "stale")).toHaveLength(29);
-    expect(contexts.filter((c) => !c)).toHaveLength(23);
+    expect(contexts.filter((c) => c?.status === "snapshot")).toHaveLength(439);
+    expect(contexts.filter((c) => c?.boxScore)).toHaveLength(436);
+    expect(contexts.filter((c) => c?.status === "stale")).toHaveLength(33);
+    expect(contexts.filter((c) => !c)).toHaveLength(26);
   });
   it("keeps dated, independently computed performance separate from price evidence", async () => {
     const card = publicPhotoCards.find((c) => c.playerId === "nba-1641705")!;

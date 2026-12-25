@@ -5,14 +5,14 @@
 | 快照 | 范围 | 截止时间（UTC） |
 | --- | --- | --- |
 | [NBA 公开球员目录](https://www.nba.com/players) | 30 队，594 条球员记录，未区分合同类型 | 2026-09-24 |
-| 实物卡图 | 441 名球员各一张正面图，其中 7 张另有背图链接 | 2026-12-20 |
+| 实物卡图 | 498 名球员各一张正面图，其中 48 张可翻看背面 | 2026-12-25 |
 | [CourtMatch 对位](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/manifest.json) | 2026–27 常规赛，NBA Stats 经 SportsDataverse 汇总，499 名球员 | 2026-12-18 |
 | [CourtMatch 场均](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/player-stats.json) | 2026–27 常规赛，PBPStats，491 名球员 | 2026-12-08 |
 | [CourtMatch 历史档案](https://gfthcode.github.io/courtmatch-analytics/) | 2025–26 赛季对位，500 名球员 | 2026-09-22 |
 
-441 名有图球员中，389 名匹配本赛季对位，其中 387 名另有本赛季场均。29 名仅有历史对位，23 名暂无明确匹配。按球员 ID 和姓名共同核对，历史记录单独标注，不跨赛季拼接。每百回合按总得分和对位总回合计算，共使用 61,501 条有效记录，排除 851 条零回合记录。赛场表现不参与成交价计算。
+498 名有图球员中，439 名匹配本赛季对位，其中 436 名另有本赛季场均。33 名仅有历史对位，26 名暂无明确匹配。按球员 ID 和姓名共同核对，历史记录单独标注，不跨赛季拼接。每百回合按总得分和对位总回合计算，共使用 61,501 条有效记录，排除 851 条零回合记录。赛场表现不参与成交价计算。
 
-目录中另有 153 名球员暂无匹配卡图，可在球队名录或覆盖接口查看。不要把目录总数解读成当日正式合同人数。21 张演示卡保留其原有详情地址，单独筛选，排除在以上实物统计之外。
+目录中另有 96 名球员暂无匹配卡图，可在球队名录或覆盖接口查看。不要把目录总数解读成当日正式合同人数。21 张演示卡保留其原有详情地址，单独筛选，排除在以上实物统计之外。
 
 中文姓名使用站内译名和音译，可能与其他媒体的译法不同。[译名表](../src/i18n/player-names-zh.ts) 按 NBA 球员 ID 关联。英文原名保留在球员目录和单卡详情中，切换语言不会修改卡号、原始来源或球员身份。
 
@@ -21,9 +21,20 @@
 | 原始目录 | 记录数 |
 | --- | ---: |
 | [HobbyScan](https://www.hobbyscan.com/cards) | 220 |
-| [Collector Crypt](https://docs.collectorcrypt.com/marketplace/api) | 206 |
+| [Collector Crypt](https://docs.collectorcrypt.com/marketplace/api) | 217 |
 | [Phygitals](https://www.phygitals.com/docs/public-api) | 5 |
 | [CardPricer](https://cardpricer.co/docs/api) | 10 |
+| [Grumpy Dad Cards](https://grumpydadcards.com/basketball/miami-heat/vlad-goldin/) | 19 |
+| [Singlecards.eu](https://singlecards.eu/product-category/sports-cards/basketball-cards/) | 16 |
+| [Sammelgeist](https://sammelgeist.de/jamaree-bouyea-topps-g-league-base-set-2024-25-nr.-1/SG111063) | 6 |
+| [Taliko](https://taliko.de/products/basketball-nba-pat-spencer-2025-26-topps-nba-flagship-2026-golden-state-warriors-196-trading-card-original) | 2 |
+| [Tradenatics](https://tradenatics.com/shop/basketball-nba-trading-cards-jersey-memorabilia/san-antonio-spurs-nba-tradenatics/harrison-ingram-2025-topps-notch-signatures-auto-signed-tns-hi-spurs-nm-mt/) | 1 |
+| [Cardora](https://cardora.gr/en/proion/alpha-diallo-2024-25-panini-prizm-euroleague-13-orange-prizms-49) | 1 |
+| [Aloha Card Shop](https://www.alohacardshop.com/products/2024-25-panini-revolution-ra-hol-daron-holmes-ii-auto10012725-ghj3n) | 1 |
+
+2026-12-25 对照原缺图名单补录了 57 位球员，原有 441 条记录保持不变。41 张新增卡有背图。其中 19 张是原站将正反面排在同一张图上的实拍，按左右或上下分区显示。其余 22 张使用独立背图。只保存来源链接和卡片信息。
+
+球员可对应早期的大学、OTE、发展联盟或欧洲联赛卡。保留实物系列，勿将现队写入历史卡。Pat Spencer 的商店标题混用了两个年份，卡背和[金州勇士发行清单](https://www.breakninja.com/basketball/26-27-Topps-Flagship-Basketball-Checklist-Golden-State-Warriors.php)均对应 2026 年 Topps 旗舰基础卡 #196。Vladislav Goldin 的卡面使用 Vlad Goldin，保留 [NBA 球员编号](https://www.nba.com/player/1642884/bio)。
 
 2026-12-20 在 10 月 1 日的 432 人清单基础上，按姓名查询当时缺图的 162 人，12 人有候选。新增 9 人，另 3 人的图片直连未通过浏览器复验。霍福德沿用原编号，更新到能解码的同卡照片。10 条 CardPricer 记录都保留精确的 `/api/v1/cards/{id}` 链接，避免普通网页自动跳转到球员页或同号的不同版本。展示名称由原始字段和照片上可核对的信息组成。
 

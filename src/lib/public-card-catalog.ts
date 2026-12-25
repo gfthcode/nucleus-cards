@@ -31,7 +31,7 @@ export function buildPublicPhotoCards(rosterPlayers: Player[]): Card[] {
       id, identityKey: [sourceKey, record.sourceId].join(":"), playerId: player.id,
       releaseYear: record.year, draftYear: player.draftYear, brand, productLine: record.set,
       cardNumber: record.cardNumber, rookie: /\brookie\b|\bRC\b/i.test(record.title),
-      type: autograph ? "Auto" : record.parallel ? "Parallel" : "Base",
+      type: autograph ? "Auto" : record.parallel && !/^base$/i.test(record.parallel) ? "Parallel" : "Base",
       parallel: record.parallel || "Unspecified", autograph,
       memorabilia: /patch|jersey|relic|memorabilia/i.test(record.title), condition,
       gradingCompany, grade,
@@ -47,7 +47,7 @@ export function buildPublicPhotoCards(rosterPlayers: Player[]): Card[] {
         aspectRatio: record.width / record.height, isSlabbed: condition === "graded",
         gradingCompany, grade,
         imageVerified: true, matchConfidence: 100, verificationStatus: "verified",
-        lastCheckedAt: record.checkedAt, attribution: `${sourceName} public image API · rights belong to the original owners`,
+        lastCheckedAt: record.checkedAt, attribution: `${sourceName} public catalogue · rights belong to the original owners`,
         licenseStatus: "unknown", notes: "Full card photo decoded successfully. Catalogue metadata is source-reported, not independently certified. Not sold-price evidence.",
       },
     } satisfies Card];

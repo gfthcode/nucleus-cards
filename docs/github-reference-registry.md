@@ -83,3 +83,7 @@ Reviewed the [Art Institute of Chicago artwork block](https://github.com/art-ins
 ## 2026-12-24 — Approaching a framed card
 
 Reviewed [React Aria useHover](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/interactions/useHover.ts) (Apache-2.0, 93/100) for input handling. Separate mouse proximity from touch navigation. Use the camera's original frame positions for hit testing, keep the existing click path and offer keyboard focus previews. No code or dependencies imported. A tilt component would compete with the camera's perspective transforms.
+
+## 2026-12-25 — Physical card photos
+
+Checked [sports-cards](https://github.com/gzervop/sports-cards#card-images) for a photo archive and [cardscraper-spider](https://github.com/Jonshish/cardscraper-spider/blob/14f9f9e7e34fa3177930e05f05e836ae104a1f69/setup.py) for a reusable catalogue. Neither supplied verified scans for this batch. Kept the project's reviewed-photo importer and original public listing links. No external code or catalogue dump imported.

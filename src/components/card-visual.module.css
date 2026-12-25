@@ -9,6 +9,7 @@
   position: relative;
 }
 .imageWrap {
+  --photo-inset: 9px;
   aspect-ratio: 5/7;
   position: relative;
   isolation: isolate;
@@ -24,12 +25,44 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
-  padding: 9px;
+  padding: var(--photo-inset);
+}
+.spread {
+  position: absolute;
+  inset: var(--photo-inset);
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.face {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--face-ratio)));
+  aspect-ratio: var(--face-ratio);
+  overflow: hidden;
+}
+.face img {
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  inset: 0 auto auto 0;
+}
+[data-spread="horizontal"] .face img {
+  width: 200%;
+}
+.sideBack [data-spread="horizontal"] img {
+  left: -100%;
+}
+[data-spread="vertical"] .face img {
+  height: 200%;
+}
+.sideBack [data-spread="vertical"] img {
+  top: -100%;
 }
 .sideBack .imageWrap {
   background: #111c2d;
 }
 :global([data-museum]) .compact .imageWrap {
+  --photo-inset: clamp(9px, 1.1vw, 17px);
   background: radial-gradient(
     ellipse at 45% 26%,
     var(--panel-base) 4%,
@@ -38,8 +71,8 @@
   );
   border-bottom: 1px solid var(--edge);
 }
-:global([data-museum]) .compact .imageWrap img {
-  padding: clamp(9px, 1.1vw, 17px);
+:global([data-museum]) .compact .imageWrap > img,
+:global([data-museum]) .compact .face {
   filter: drop-shadow(2px 4px 4px var(--shadow-tint));
 }
 :global([data-museum]) .compact .player {
@@ -55,10 +88,8 @@
   height: auto;
 }
 .imageOnly .imageWrap {
+  --photo-inset: 0px;
   background: transparent;
-}
-.imageOnly .imageWrap img {
-  padding: 0;
 }
 .placeholder {
   display: grid;
@@ -142,8 +173,8 @@
   .identity {
     font-size: 11px;
   }
-  .imageWrap img {
-    padding: 5px;
+  .imageWrap {
+    --photo-inset: 5px;
   }
   .nameRow {
     gap: 3px;

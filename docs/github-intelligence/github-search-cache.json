@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-24",
+  "reviewed": "2026-12-25",
   "cacheDays": 14,
   "refreshOn": [
     "API or version change",
@@ -18,7 +18,8 @@
     "SKILL.md React animation choreography, trading card gallery, curved gallery ScrollControls",
     "React virtual gallery, Swiper virtual slides, stable IDs, SKILL.md rendering-content-visibility",
     "Museum collection Next.js, sports card collection gallery, artwork caption, SKILL.md frontend design",
-    "React hover input modalities, projected card preview, SKILL.md reduced motion"
+    "React hover input modalities, projected card preview, SKILL.md reduced motion",
+    "NBA basketball card images, sports cards API, SKILL.md browser automation"
   ],
   "scoreDimensions": {
     "taskFit": 25,

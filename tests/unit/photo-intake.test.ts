@@ -3,6 +3,8 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import directory from "@/data/nba-official-roster.json";
+import photos from "@/data/public-card-photos.json";
 import {
   decodeImageBytes,
   main,
@@ -62,6 +64,43 @@ afterEach(async () => {
 });
 
 describe("reviewed photo intake identity and provenance", () => {
+  it("revalidates the reviewed batch, including the original source and both sides", () => {
+    const additions = new Set(photos.intakeReport.additions.map((entry) => entry.sourceId));
+    const batch = photos.records.filter((card) => additions.has(card.sourceId));
+    expect(batch).toHaveLength(photos.intakeReport.added);
+    expect(photos.intakeReport.previous + batch.length).toBe(photos.records.length);
+    for (const record of batch) {
+      expect(record).toMatchObject(validateCandidate(record, directory, photos.fetchedAt));
+    }
+  });
+
+  it("rejects another player's product, mismatched scans and unrelated R2 buckets", () => {
+    const spread = photos.records.find((row) => row.sourceId === "gdc-32087")!;
+    const front = photos.records.find((row) => row.sourceId === "sce-164600")!;
+    const pair = photos.records.find((row) => row.sourceId === "tn-9910")!;
+    const spencer = photos.records.find((row) => row.sourceId === "taliko-16353230651724")!;
+    const hukporti = photos.records.find((row) => row.sourceId === "taliko-16422743966028")!;
+    const diallo = photos.records.find((row) => row.sourceId === "cardora-190")!;
+    const bouyea = photos.records.find((row) => row.sourceId === "sg111063")!;
+    for (const row of [
+      { ...bouyea, backImageUrl: bouyea.backImageUrl?.replace("sg111063", "sg111070") },
+      { ...bouyea, sourceUrl: bouyea.sourceUrl.replace("SG111063", "SG111070") },
+      { ...spencer, year: 2025 },
+      { ...spencer, backImageUrl: hukporti.backImageUrl },
+      { ...hukporti, imageUrl: hukporti.imageUrl.replace("/1868/", "/2000/") },
+      { ...diallo, backImageUrl: diallo.imageUrl },
+      { ...spread, sourceUrl: spread.sourceUrl.replace("bobby-portis", "paul-reed") },
+      { ...spread, backImageUrl: null },
+      { ...spread, sourceId: "gdc-31084", id: "gdc-31084" },
+      { ...spread, imageUrl: spread.imageUrl.replace(/pub-\w+/, "pub-unrelated") },
+      { ...front, sourceUrl: front.sourceUrl.replace("-091-", "-092-") },
+      { ...front, imageUrl: front.imageUrl.replace("larry-nance-jr", "larry-nance") },
+      { ...pair, backImageUrl: pair.imageUrl },
+    ]) {
+      expect(() => validateCandidate(row, directory, photos.fetchedAt)).toThrow(PhotoIntakeError);
+    }
+  });
+
   it("accepts reviewed metadata without claiming a manual visual inspection or importing prices", () => {
     const clean = validateCandidate(candidate({ price: 120, insuredValue: 80, fmv: 70, sourcePrice: 90, owner: "not-public", manual: false }), roster, NOW);
     expect(clean).toMatchObject({ personId: "1", sourceName: "HobbyScan", sourceDocs: "https://www.hobbyscan.com/cards", cardNumber: "111" });

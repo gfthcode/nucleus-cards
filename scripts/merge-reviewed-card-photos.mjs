@@ -54,7 +54,112 @@ export const SOURCE_POLICIES = Object.freeze({
     imagePath: /^\/scans\/[a-zA-Z0-9_.-]+\.jpg$/i,
     id: /^hobbyscan-\d+$/,
   }),
+  "Grumpy Dad Cards": Object.freeze({
+    docs: "https://grumpydadcards.com/terms-and-conditions/",
+    sourceHost: "grumpydadcards.com",
+    sourcePath: /^\/basketball\/[a-z0-9-]+\/[a-z0-9-]+\/$/,
+    imageHosts: Object.freeze(["pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev"]),
+    imagePath: /^\/cards\/(?:[a-z0-9_-]+_)?unprocessed-\d+-\d+\.webp$/,
+    id: /^gdc-\d+$/,
+  }),
+  "Singlecards.eu": Object.freeze({
+    docs: "https://singlecards.eu/general-terms-conditions/",
+    sourceHost: "singlecards.eu",
+    sourcePath: /^\/product\/\d{4}-\d{2}-[a-z0-9-]+-basketball-\d+-[a-z0-9-]+\/$/,
+    imageHosts: Object.freeze(["singlecards.eu"]),
+    imagePath: /^\/wp-content\/uploads\/\d{4}\/basketball\/[a-z0-9-]+\/[a-z0-9-]+-front\.jpg$/,
+    id: /^sce-\d+$/,
+  }),
+  Tradenatics: Object.freeze({
+    docs: "https://tradenatics.com/terms-and-conditions/",
+    sourceHost: "tradenatics.com",
+    sourcePath: /^\/shop\/basketball-nba-trading-cards-jersey-memorabilia\/[a-z0-9-]+\/[a-z0-9-]+\/$/,
+    imageHosts: Object.freeze(["tradenatics.com"]),
+    imagePath: /^\/wp-content\/uploads\/\d{4}\/\d{2}\/ebay-\d+\.jpg$/,
+    id: /^tn-\d+$/,
+  }),
+  Taliko: Object.freeze({
+    docs: "https://taliko.de/policies/terms-of-service",
+    sourceHost: "taliko.de",
+    sourcePath: /^\/products\/basketball-nba-[a-z0-9-]+-trading-card-original$/,
+    imageHosts: Object.freeze(["cdn.shopify.com"]),
+    imagePath: /^\/s\/files\/1\/0978\/9856\/1868\/files\/AA\d{2}-\d{3}-rgl-[FB]\.png$/,
+    id: /^taliko-\d{14}$/,
+  }),
+  Cardora: Object.freeze({
+    docs: "https://cardora.gr/en/oroi-xrisis",
+    sourceHost: "cardora.gr",
+    sourcePath: /^\/en\/proion\/[a-z0-9-]+$/,
+    imageHosts: Object.freeze(["cardora.gr"]),
+    imagePath: /^\/storage\/uploads\/listings\/\d{4}\/\d{2}\/[a-zA-Z0-9]{40}\.webp$/,
+    id: /^cardora-\d+$/,
+  }),
+  Sammelgeist: Object.freeze({
+    docs: "https://sammelgeist.de/rechtliches/agb",
+    sourceHost: "sammelgeist.de",
+    sourcePath: /^\/[a-z0-9-]+-topps-(?:chrome-ote|g-league)-base-set-\d{4}(?:-\d{2})?-nr\.-\d+(?:-rookie-card)?\/SG\d{6}$/,
+    imageHosts: Object.freeze(["sammelgeist.de"]),
+    imagePath: /^\/thumbnail\/(?:[a-f0-9]{2}\/){3}\d{10}\/[a-z0-9_-]+-(?:front|back)_\d{3}x800\.jpg$/,
+    id: /^sg\d{6}$/,
+  }),
+  "Aloha Card Shop": Object.freeze({
+    docs: "https://www.alohacardshop.com/policies/terms-of-service",
+    sourceHost: "www.alohacardshop.com",
+    sourcePath: /^\/products\/[a-z0-9-]+$/,
+    imageHosts: Object.freeze(["cdn.shopify.com"]),
+    imagePath: /^\/s\/files\/1\/0570\/4820\/3439\/files\/\d+-(?:front|back)\.jpg$/,
+    id: /^aloha-\d{13}$/,
+  }),
 });
+
+// These stores use opaque image names unrelated to their product IDs.
+// Bind the front and back to the inspected listing, including the printed number.
+const reviewedPairs = new Map([
+  ["aloha-8251097120943", ["1641747", 2024, "RA-HOL",
+    "/products/2024-25-panini-revolution-ra-hol-daron-holmes-ii-auto10012725-ghj3n",
+    "/s/files/1/0570/4820/3439/files/27691763-front.jpg",
+    "/s/files/1/0570/4820/3439/files/27691763-back.jpg"]],
+  ["sg106094", ["1631230", 2022, "18",
+    "/dominick-barlow-topps-chrome-ote-base-set-2022-nr.-18-rookie-card/SG106094",
+    "/thumbnail/35/c6/fc/1794462808/2026-09-02_202139-card_0015-front_579x800.jpg",
+    "/thumbnail/44/4a/16/1794420508/2026-09-02_202139-card_0015-back_571x800.jpg"]],
+  ["tn-9910", ["1631127", 2025, "TNS-HI",
+    "/shop/basketball-nba-trading-cards-jersey-memorabilia/san-antonio-spurs-nba-tradenatics/harrison-ingram-2025-topps-notch-signatures-auto-signed-tns-hi-spurs-nm-mt/",
+    "/wp-content/uploads/2026/06/ebay-608.jpg", "/wp-content/uploads/2026/06/ebay-609.jpg"]],
+  ["taliko-16353230651724", ["1630311", 2026, "196",
+    "/products/basketball-nba-pat-spencer-2025-26-topps-nba-flagship-2026-golden-state-warriors-196-trading-card-original",
+    "/s/files/1/0978/9856/1868/files/AA66-040-rgl-F.png", "/s/files/1/0978/9856/1868/files/AA66-040-rgl-B.png"]],
+  ["taliko-16422743966028", ["1630574", 2024, "RSI-AHK",
+    "/products/basketball-nba-ariel-hukporti-rookie-2024-25-panini-prizm-basketball-rookie-signatures-new-york-knicks-rsi-ahk-trading-card-original",
+    "/s/files/1/0978/9856/1868/files/AA92-008-rgl-F.png", "/s/files/1/0978/9856/1868/files/AA92-008-rgl-B.png"]],
+  ["cardora-190", ["1643813", 2024, "13",
+    "/en/proion/alpha-diallo-2024-25-panini-prizm-euroleague-13-orange-prizms-49",
+    "/storage/uploads/listings/2026/04/GJxxUU1PTbm8s6zsGVECuErfcXXdlLp0Kc7qnBUb.webp",
+    "/storage/uploads/listings/2026/04/zXhgooRPyTHIEtWmso3RPmYy6LaaVJxdO3tRUIks.webp"]],
+]);
+
+// Player pages can contain several prints. Only display the inspected spread.
+const reviewedSpreads = new Map([
+  ["gdc-31084", ["1642350", "81BK-TB", "unprocessed-1794848473908-2.webp"]],
+  ["gdc-31103", ["1643530", "RC-12", "unprocessed-1794848549128-1.webp"]],
+  ["gdc-31113", ["1643590", "81BK-FO", "unprocessed-1794848584831-1.webp"]],
+  ["gdc-21323", ["202699", "124", "unprocessed-1793194710326-1.webp"]],
+  ["gdc-31090", ["1642394", "RC-32", "unprocessed-1794848496405-4.webp"]],
+  ["gdc-30299", ["1643547", "81BK-SD", "2026_topps_flagship_unprocessed-1794842996927-3.webp"]],
+  ["gdc-31028", ["1643419", "NL-14", "unprocessed-1794848247862-2.webp"]],
+  ["gdc-31110", ["1643413", "81BK-KW", "unprocessed-1794848568784-0.webp"]],
+  ["gdc-30304", ["1643512", "RC-19", "2026_topps_flagship_unprocessed-1794843012076-1.webp"]],
+  ["gdc-30305", ["1643538", "RC-28", "2026_topps_flagship_unprocessed-1794843013368-4.webp"]],
+  ["gdc-31054", ["1643510", "81BKC-81", "unprocessed-1794848339846-4.webp"]],
+  ["gdc-30284", ["1641759", "NL-39", "2026_topps_flagship_unprocessed-1794842947287-3.webp"]],
+  ["gdc-32138", ["1630194", "SCBA-PR", "2025_topps_stadium-club_unprocessed-1796692516952-0.webp"]],
+  ["gdc-31076", ["1643536", "GN-17", "unprocessed-1794848438108-4.webp"]],
+  ["gdc-32468", ["1643588", "NL-32", "2025_topps_flagship_unprocessed-1796693771698-4.webp"]],
+  ["gdc-32087", ["1626171", "83", "2025_topps_stadium-club_unprocessed-1796692310169-0.webp"]],
+  ["gdc-31135", ["1643418", "NL-24", "unprocessed-1794848656129-2.webp"]],
+  ["gdc-11688", ["1643018", "85", "2025_panini_donruss_unprocessed-1783477031270-4.webp"]],
+  ["gdc-11573", ["1642884", "100", "2025_panini_donruss_unprocessed-1783304741918-4.webp"]],
+]);
 
 export class PhotoIntakeError extends Error {
   /** @param {string} code @param {string} message @param {number | null} status */
@@ -139,6 +244,48 @@ export function validateCandidate(row, roster, now = new Date().toISOString()) {
   if (row.id != null && row.id !== sourceId) reject("source-id-mismatch", "Record and source IDs disagree");
   if (row.sourceDocs != null && row.sourceDocs !== policy.docs) reject("source-docs-mismatch", "Unrecognized source documentation");
   const imageUrl = validateImageUrl(row.imageUrl, sourceName);
+  if (reviewedPairs.has(sourceId) || ["Tradenatics", "Taliko", "Cardora", "Aloha Card Shop"].includes(sourceName)) {
+    const expected = reviewedPairs.get(sourceId);
+    const pair = [personId, year, cardNumber, sourceUrl.pathname, new URL(imageUrl).pathname,
+      row.backImageUrl && new URL(validateImageUrl(row.backImageUrl, sourceName)).pathname];
+    if (!expected || pair.some((value, i) => value !== expected[i]) || (row.fullImageUrl ?? imageUrl) !== imageUrl) {
+      reject("source-id-mismatch", "Unreviewed scan pair");
+    }
+  }
+  if (sourceName === "Sammelgeist" && !reviewedPairs.has(sourceId)) {
+    const [, slug, sku] = sourceUrl.pathname.split("/");
+    const playerSlug = normalizeName(player.name).replaceAll(" ", "-");
+    const file = sourceId + "-" + slug.replace("nr.-", "nr-");
+    const matchesSide = (url, side) => url && new URL(validateImageUrl(url, sourceName))
+      .pathname.split("/").at(-1).replace(/_\d{3}x800\.jpg$/, "") === file + "-" + side;
+    if (sourceId !== sku.toLowerCase() || !slug.startsWith(playerSlug + "-topps-") ||
+        !slug.includes("-base-set-" + year) || !slug.endsWith("-nr.-" + cardNumber) ||
+        !matchesSide(imageUrl, "front") || !matchesSide(row.backImageUrl, "back") ||
+        (row.fullImageUrl ?? imageUrl) !== imageUrl) {
+      reject("source-id-mismatch", "Sammelgeist SKU, player and both card sides must agree");
+    }
+  }
+  if (sourceName === "Grumpy Dad Cards") {
+    // Each reviewed original is a single spread. Its two halves must stay paired.
+    const slug = sourceUrl.pathname.split("/").at(-2);
+    const compact = (value) => normalizeName(value).replaceAll(" ", "");
+    const [owner, number, filename] = reviewedSpreads.get(sourceId) ?? [];
+    if (personId !== owner || cardNumber !== number || new URL(imageUrl).pathname !== "/cards/" + filename ||
+        !compact(title).startsWith(compact(slug) + year) ||
+        row.backImageUrl !== imageUrl || (row.fullImageUrl ?? imageUrl) !== imageUrl) {
+      reject("source-id-mismatch", "Expected the player's original two-sided scan");
+    }
+  }
+  if (sourceName === "Singlecards.eu") {
+    const slug = sourceUrl.pathname.split("/").at(-2);
+    const [series, identity] = slug.split("-basketball-");
+    const expectedPath = "/wp-content/uploads/" + year + "/basketball/" + series + "-basketball/" + slug + "-front.jpg";
+    if (!series.startsWith(year + "-") || identity.split("-")[0].replace(/^0+(?=\d)/, "") !== cardNumber ||
+        !normalizeName(title).replaceAll(" ", "").endsWith(identity.slice(identity.indexOf("-") + 1).replaceAll("-", "")) ||
+        new URL(imageUrl).pathname !== expectedPath || (row.fullImageUrl ?? imageUrl) !== imageUrl || row.backImageUrl != null) {
+      reject("source-id-mismatch", "Singlecards product and original front must agree");
+    }
+  }
   return {
     id: sourceId, sourceId, personId, playerName: player.name, title, year,
     set: text(row.set, "set", 250), cardNumber,

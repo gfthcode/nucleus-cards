@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import {
   buildGeneratedCardArt,
   getDisplayPhoto,
@@ -103,6 +103,33 @@ export function CardVisual({
   const isReferenceListing =
     card.latestSaleCny == null && card.latestListingCny != null;
   const change = card.change30d;
+  // These reviewed originals contain two equal panels, front first.
+  const spread =
+    card.id.startsWith("photo-gdc-") &&
+    image?.width && image.height &&
+    image.frontUrl === image.backUrl
+      ? image.width > image.height
+        ? { axis: "horizontal", ratio: image.width / (2 * image.height) }
+        : { axis: "vertical", ratio: (2 * image.width) / image.height }
+      : null;
+  const photo = hasPhoto && imageUrl ? (
+    <img
+      key={retrying ? "retry:" + imageUrl : imageUrl}
+      ref={checkLoaded}
+      src={imageUrl}
+      alt={`${playerName} ${cardIdentity} · ${side === "front" ? t("market.front") : t("market.back")}`}
+      width={image?.width || 500}
+      height={image?.height || 700}
+      loading={priority || immediate ? "eager" : "lazy"}
+      fetchPriority={
+        priority ? "high" : density === "compact" ? "low" : "auto"
+      }
+      referrerPolicy="no-referrer"
+      decoding={immediate ? "sync" : "async"}
+      onLoad={trackLoad ? (e) => checkLoaded(e.currentTarget) : undefined}
+      onError={failPhoto}
+    />
+  ) : null;
 
   return (
     <div
@@ -112,23 +139,17 @@ export function CardVisual({
       data-card-photo={hasPhoto ? "true" : "false"}
     >
       <div className={styles.imageWrap}>
-        {hasPhoto && imageUrl ? (
-          <img
-            key={retrying ? "retry:" + imageUrl : imageUrl}
-            ref={checkLoaded}
-            src={imageUrl}
-            alt={`${playerName} ${cardIdentity} · ${side === "front" ? t("market.front") : t("market.back")}`}
-            width={image?.width || 500}
-            height={image?.height || 700}
-            loading={priority || immediate ? "eager" : "lazy"}
-            fetchPriority={
-              priority ? "high" : density === "compact" ? "low" : "auto"
-            }
-            referrerPolicy="no-referrer"
-            decoding={immediate ? "sync" : "async"}
-            onLoad={trackLoad ? (e) => checkLoaded(e.currentTarget) : undefined}
-            onError={failPhoto}
-          />
+        {photo && spread ? (
+          <div className={styles.spread} data-spread={spread.axis}>
+            <div
+              className={styles.face}
+              style={{ "--face-ratio": spread.ratio } as CSSProperties}
+            >
+              {photo}
+            </div>
+          </div>
+        ) : photo ? (
+          photo
         ) : illustration ? (
           <img
             src={illustration.frontUrl}

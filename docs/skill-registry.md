@@ -55,3 +55,7 @@ Reviewed [Frontend Design](https://github.com/anthropics/skills/blob/main/skills
 ## 2026-12-24 — Gallery previews
 
 Reused the [Animate guidance](https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md) (MIT, 93/100) from the review cache. Limit movement to the approached frame and respect reduced motion. Playwright covers pointer, keyboard and touch in [collector validation](../skills/collector-market-validation/SKILL.md). No new package or external runtime.
+
+## 2026-12-25 — Card scan review
+
+Reviewed [Playwright CLI](https://github.com/microsoft/playwright-cli/blob/e21cc1fbaaff0f57dedc4e1a07f174978f729403/skillCheck.js). Reused the installed tooling and extended [collector validation](../skills/collector-market-validation/SKILL.md) to check the displayed file, decoded dimensions and both scan orientations. No new dependency.

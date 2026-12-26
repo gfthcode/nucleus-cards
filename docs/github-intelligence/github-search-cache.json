@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-25",
+  "reviewed": "2026-12-26",
   "cacheDays": 14,
   "refreshOn": [
     "API or version change",
@@ -19,7 +19,8 @@
     "React virtual gallery, Swiper virtual slides, stable IDs, SKILL.md rendering-content-visibility",
     "Museum collection Next.js, sports card collection gallery, artwork caption, SKILL.md frontend design",
     "React hover input modalities, projected card preview, SKILL.md reduced motion",
-    "NBA basketball card images, sports cards API, SKILL.md browser automation"
+    "NBA basketball card images, sports cards API, SKILL.md browser automation",
+    "PSA certificate card scans, paired photographs, Playwright CLI skill verification"
   ],
   "scoreDimensions": {
     "taskFit": 25,
@@ -33,6 +34,78 @@
   },
   "notes": "Engineering estimates only. Scores follow scoreDimensions order. Blobs identify reviewed files. No external code installed.",
   "references": [
+    {
+      "repo": "brad-newman/fetch-psa-api",
+      "file": "app.py",
+      "ref": "b234bc11b9b1b3305724b352b910319cde0ef043",
+      "blob": "a34531e094da0da72d9447a199507f9ac3f9ae5f",
+      "category": "Certificate lookup",
+      "pattern": "Look up an individual certificate.",
+      "limits": "Requires credentials and a known certificate. No publication rights verified.",
+      "scores": [
+        12,
+        10,
+        5,
+        7,
+        6,
+        0,
+        4,
+        3
+      ],
+      "total": 47,
+      "license": "Unconfirmed",
+      "reviewed": "2026-12-26",
+      "decision": "rejected",
+      "url": "https://github.com/brad-newman/fetch-psa-api/blob/b234bc11b9b1b3305724b352b910319cde0ef043/app.py"
+    },
+    {
+      "repo": "denvermullets/basketball-cards-api",
+      "file": "routes/players.js",
+      "ref": "6a6c1e7116ba0f81f35019d61163156ddb0cfeb5",
+      "blob": "beff966c4bdad37c1b2d44c9be0a24d49e22ac14",
+      "category": "Basketball game assets",
+      "pattern": "Resolve individual player assets.",
+      "limits": "Signed URLs for game assets do not establish a physical card identity.",
+      "scores": [
+        4,
+        7,
+        4,
+        4,
+        3,
+        5,
+        3,
+        2
+      ],
+      "total": 32,
+      "license": "ISC",
+      "reviewed": "2026-12-26",
+      "decision": "rejected",
+      "url": "https://github.com/denvermullets/basketball-cards-api/blob/6a6c1e7116ba0f81f35019d61163156ddb0cfeb5/routes/players.js"
+    },
+    {
+      "repo": "microsoft/playwright-cli",
+      "file": "skillCheck.js",
+      "ref": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+      "blob": "868c007779ab0e3c77b3d7bf293987da79ba2d5c",
+      "category": "Browser validation",
+      "pattern": "Check local browser automation tooling before verifying each image.",
+      "limits": "Browser checks still require a visually reviewed pair.",
+      "scores": [
+        23,
+        18,
+        14,
+        14,
+        10,
+        5,
+        5,
+        5
+      ],
+      "total": 94,
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-26",
+      "decision": "reused installed tooling",
+      "url": "https://github.com/microsoft/playwright-cli/blob/e21cc1fbaaff0f57dedc4e1a07f174978f729403/skillCheck.js"
+    },
     {
       "repo": "adobe/react-spectrum",
       "file": "packages/react-aria/src/interactions/useHover.ts",

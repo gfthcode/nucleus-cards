@@ -274,6 +274,7 @@
   grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
 }
 .product {
+  container-type: inline-size;
   min-width: 0;
   border-radius: 3px;
   background: var(--panel-base);
@@ -310,21 +311,22 @@
   outline-offset: -3px;
 }
 .product > footer {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 3px;
+  gap: 2px;
   margin: 0 10px;
   min-height: 0;
   background: none;
   border-top: 1px solid var(--edge);
-  padding: 7px 0;
+  padding: 6px 0 4px;
   color: var(--subtle);
 }
 .productTools {
   gap: 2px;
   flex-wrap: nowrap;
+  justify-content: flex-end;
 }
 .productTools button {
   background: transparent;
@@ -332,22 +334,56 @@
   width: 32px;
   height: 34px;
 }
+.productTools .flip {
+  color: var(--brass, var(--focus));
+  width: auto;
+  padding: 0 5px;
+  gap: 4px;
+  font-size: 12px;
+  margin-right: auto;
+}
+.backError {
+  grid-column: 1 / -1;
+  font-size: 11px;
+}
 .evidence {
   color: var(--subtle);
-  display: grid;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   line-height: 1.4;
   gap: 2px;
   min-width: 0;
-  justify-items: start;
   font-size: 11px;
 }
 .evidence a {
   font-size: 12px;
   gap: 4px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 24px;
+}
+.evidence a svg {
+  flex: none;
 }
 .evidence > span:first-child:not(:only-child) {
   font-size: 11px;
-  max-width: 120px;
+}
+@container (max-width: 250px) {
+  .evidence > span:first-child:not(:only-child) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+@container (max-width: 155px) {
+  .productTools .flip {
+    padding: 0 2px;
+    font-size: 11px;
+  }
 }
 .demo {
   margin: 0;
@@ -724,13 +760,6 @@
     margin: 0 8px;
     align-items: center;
   }
-  .evidence > span:first-child:not(:only-child) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    overflow: hidden;
-  }
   .evidence a,
   .evidence {
     font-size: 10px;
@@ -738,9 +767,8 @@
   .productTools {
     gap: 0;
   }
-  .productTools button {
+  .productTools button:not(.flip) {
     width: 32px;
-    height: 36px;
   }
   .results {
     gap: 6px;
@@ -806,7 +834,6 @@
     padding: 0 4px;
   }
   .product > footer {
-    flex-wrap: nowrap;
     gap: 1px;
   }
   .evidence a {
@@ -838,9 +865,6 @@
   }
   .sort select {
     width: 69px;
-  }
-  .productTools button {
-    width: 27px;
   }
   .results strong {
     font-size: 16px;

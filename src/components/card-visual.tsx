@@ -103,6 +103,13 @@ export function CardVisual({
   const isReferenceListing =
     card.latestSaleCny == null && card.latestListingCny != null;
   const change = card.change30d;
+  // The two shop photos are 1024×768 with white side gutters. The widest
+  // portrait spans x=234…789. Keep x=224…799 and the entire original height.
+  // Edwards' reverse is a full-width landscape, so it needs no framing.
+  const paddedPortrait =
+    image?.width === 1024 && image.height === 768 &&
+    (card.id === "photo-cncz-10211" ||
+      (card.id === "photo-cehu-13829" && side === "front"));
   // These reviewed originals contain two equal panels, front first.
   const spread =
     card.id.startsWith("photo-gdc-") &&
@@ -111,7 +118,11 @@ export function CardVisual({
       ? image.width > image.height
         ? { axis: "horizontal", ratio: image.width / (2 * image.height) }
         : { axis: "vertical", ratio: (2 * image.width) / image.height }
-      : null;
+      : paddedPortrait
+        ? { axis: "centered", ratio: 576 / 768 }
+        : card.id === "photo-bac-diawara-c14" && side === "back"
+          ? { axis: "sideways", ratio: 1393 / 1000 }
+          : null;
   const photo = hasPhoto && imageUrl ? (
     <img
       key={retrying ? "retry:" + imageUrl : imageUrl}
@@ -136,6 +147,7 @@ export function CardVisual({
       className={`${styles.card} ${side === "back" ? styles.sideBack : ""} ${density === "compact" ? styles.compact : ""} ${imageOnly ? styles.imageOnly : ""}`}
       aria-label={`${playerName} ${side === "front" ? t("market.front") : t("market.back")}`}
       data-card-id={card.id}
+      data-card-side={side}
       data-card-photo={hasPhoto ? "true" : "false"}
     >
       <div className={styles.imageWrap}>

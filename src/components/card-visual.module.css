@@ -58,6 +58,18 @@
 .sideBack [data-spread="vertical"] img {
   top: -100%;
 }
+[data-spread="centered"] .face img {
+  width: calc(100% * 1024 / 576);
+  left: calc(-100% * 224 / 576);
+}
+/* Keep the entire landscape reverse readable inside the same portrait frame. */
+[data-spread="sideways"] .face img {
+  width: calc(100% / var(--face-ratio));
+  height: calc(100% * var(--face-ratio));
+  top: 100%;
+  transform-origin: top left;
+  transform: rotate(-90deg);
+}
 .sideBack .imageWrap {
   background: #111c2d;
 }
@@ -85,11 +97,12 @@
 .imageOnly {
   background: none;
   width: 100%;
-  height: auto;
+  height: var(--viewer-photo-height, auto);
 }
 .imageOnly .imageWrap {
   --photo-inset: 0px;
   background: transparent;
+  height: var(--viewer-photo-height, auto);
 }
 .placeholder {
   display: grid;

@@ -143,8 +143,33 @@
   font-size: 13px;
 }
 .enlarged {
+  --viewer-photo-height: 100%;
   margin: 8px auto;
-  width: min(calc(100vw - 46px), calc((100dvh - 116px) * 0.714), 840px);
+  width: min(calc(100vw - 46px), calc((100dvh - 116px) * 1.4), 1176px);
+  height: min(calc(100dvh - 116px), calc((100vw - 46px) * 1.4), 1176px);
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+}
+/* Rotate the entire selected face, including any crop of a two-panel original. */
+.enlarged > [data-card-id] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--rotation, 0deg));
+}
+.enlarged:is([data-turns="1"], [data-turns="3"]) > [data-card-id] {
+  width: 100cqh;
+  height: 100cqw;
+}
+.enlarged[data-turns="1"] {
+  --rotation: 90deg;
+}
+.enlarged[data-turns="2"] {
+  --rotation: 180deg;
+}
+.enlarged[data-turns="3"] {
+  --rotation: 270deg;
 }
 .copy {
   min-width: 0;
@@ -308,7 +333,17 @@
   .proof small {
     margin-right: 10px;
   }
-  .enlarged {
-    width: calc(100vw - 46px);
+}
+@media (max-width: 540px) {
+  .zoomHeader {
+    gap: 5px;
+    padding: 7px;
+  }
+  .zoomHeader b {
+    width: 100%;
+  }
+  .zoomHeader button {
+    padding: 5px 8px;
+    min-width: 36px;
   }
 }

@@ -14,7 +14,14 @@ import {
 import { getFeaturedCards } from "@/lib/featured-cards";
 import { buildPublicPhotoCards, photoCatalogSnapshot } from "@/lib/public-card-catalog";
 
-const PHOTO_HOSTS = new Set(["d1xpxki1g4htqu.cloudfront.net", "collectorcrypt-prod.s3.us-west-2.amazonaws.com", "voscmualbmrysptjnbhd.supabase.co", "arweave.net", "i2c.seadn.io", "img.phygitals.com", "hobbyscan-images-prod.s3.us-east-2.amazonaws.com", "pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev", "singlecards.eu", "tradenatics.com", "cdn.shopify.com", "cardora.gr", "sammelgeist.de"]);
+const PHOTO_HOSTS = new Set([
+  "d1xpxki1g4htqu.cloudfront.net", "collectorcrypt-prod.s3.us-west-2.amazonaws.com",
+  "voscmualbmrysptjnbhd.supabase.co", "arweave.net", "i2c.seadn.io", "img.phygitals.com",
+  "hobbyscan-images-prod.s3.us-east-2.amazonaws.com", "pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev",
+  "singlecards.eu", "tradenatics.com", "cdn.shopify.com", "cardora.gr", "sammelgeist.de",
+  "www.cardsnation.cz", "www.cardempire.hu", "cdn.bigapplecollects.com",
+  "hobbyhouselondon.com", "images.squarespace-cdn.com",
+]);
 const ARCHIVE_HOSTS = new Set([...PHOTO_HOSTS]);
 const SOURCE_NAME_ALIASES: Record<string, string> = { "Alex Sarr": "Alexandre Sarr", "Vladislav Goldin": "Vlad Goldin" };
 
@@ -23,9 +30,16 @@ function normalizeName(value: string) {
 }
 
 describe("public card photograph catalogue", () => {
-  it("retains at least 498 independently decoded photos and unique source, card and player identities", () => {
+  it("retains independently decoded photos and unique source, card and player identities", () => {
     const records = photoCatalogSnapshot.records;
-    expect(records.length).toBeGreaterThanOrEqual(498);
+    expect(records.length).toBeGreaterThanOrEqual(505);
+    const backs = records.filter((row) => row.backImageUrl);
+    expect(backs.length).toBeGreaterThanOrEqual(254);
+    expect(new Set(backs.map((row) => row.backImageUrl)).size).toBe(backs.length);
+    const fronts = new Set(records.flatMap((row) => [row.imageUrl, row.fullImageUrl]));
+    for (const row of backs) {
+      if (row.sourceName !== "Grumpy Dad Cards") expect(fronts.has(row.backImageUrl!)).toBe(false);
+    }
     const currentRosterIds = new Set(officialRosterRecords.map((player) => player.personId));
     const currentRecords = records.filter((record) => currentRosterIds.has(record.personId));
     expect(publicPhotoCards).toHaveLength(currentRecords.length);
@@ -99,6 +113,27 @@ describe("public card photograph catalogue", () => {
         expect(new URL(record.imageUrl).hostname).toBe(source.hostname);
         expect(record.backImageUrl).toBeTruthy();
         expect(record.backImageUrl).not.toBe(record.imageUrl);
+      } else if (record.sourceName === "Hobby House London") {
+        expect(source.hostname).toBe("hobbyhouselondon.com");
+        expect(source.pathname.endsWith("-" + record.sourceId.slice(4))).toBe(true);
+        for (const url of [record.imageUrl, record.backImageUrl]) {
+          expect(url).toMatch(/^https:\/\/hobbyhouselondon\.com\/uploads\/[0-9a-f]{20}\.jpg$/);
+        }
+      } else if (record.sourceName === "Card Hunter Collectibles") {
+        expect(source.hostname).toBe("cardhuntercollect.com");
+        const sku = record.sourceId.slice(4);
+        expect(record.imageUrl.endsWith("/" + sku + "_0.jpg")).toBe(true);
+        expect(record.backImageUrl?.endsWith("/" + sku + "_1.jpg")).toBe(true);
+      } else if (record.sourceName === "Big Apple Collects") {
+        expect(source.hostname).toBe("www.bigapplecollects.com");
+        const stem = "https://cdn.bigapplecollects.com" + source.pathname.replace(/^\/nba/, "");
+        expect(record.imageUrl).toBe(stem + "-front.webp");
+        expect(record.backImageUrl).toBe(stem + "-back.webp");
+      } else if (record.sourceName === "Cardsnation.cz" || record.sourceName === "CardEmpire") {
+        expect(source.hostname).toBe(record.sourceName === "Cardsnation.cz" ? "www.cardsnation.cz" : "www.cardempire.hu");
+        const sku = record.sourceId.split("-")[1];
+        expect(record.imageUrl).toContain(source.origin + "/user/shop/big/" + sku + "_");
+        expect(record.backImageUrl).toContain(source.origin + "/user/shop/big/" + sku + "-1_");
       } else if (record.sourceName === "Singlecards.eu") {
         expect(source.hostname).toBe("singlecards.eu");
         expect(record.id).toMatch(/^sce-\d+$/);
@@ -211,7 +246,9 @@ describe("public card photograph catalogue", () => {
     expect(coverage.playersWithPhotos + coverage.missingPlayers.length).toBe(officialRosterRecords.length);
     expect(coverage.generatedImagesCountedAsPhotos).toBe(0);
     expect(coverage.photosBySource.CardPricer).toBeGreaterThanOrEqual(10);
-    expect(coverage.sourceDocs).toHaveLength(11);
+    expect(coverage.sourceDocs).toHaveLength(Object.keys(coverage.photosBySource).length);
+    expect(coverage.photosBySource["Cardsnation.cz"]).toBeGreaterThanOrEqual(1);
+    expect(coverage.photosBySource.CardEmpire).toBeGreaterThanOrEqual(1);
     expect(coverage.photosBySource["Aloha Card Shop"]).toBeGreaterThanOrEqual(1);
     expect(coverage.photosBySource.Sammelgeist).toBeGreaterThanOrEqual(6);
     expect(coverage.photosBySource.Taliko).toBeGreaterThanOrEqual(2);

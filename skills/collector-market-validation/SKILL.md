@@ -52,3 +52,7 @@ Approach a distant frame from 10 px outside its edge. Confirm the enlarged scan 
 ## Incoming physical scans
 
 Compare the previous manifest by person ID and check each new card number against its source. For a combined front and back, inspect the original panel order, flip in the detail viewer and verify the whole card edge on desktop and phone. Scroll each new gallery entry into view separately before checking its image URL, decode and nonzero dimensions. Match the same card ID on the home catalogue and the player's directory row. Record source timeouts, identity conflicts and missing scans separately.
+
+## Same-card reverses
+
+Match the exact asset, set, year, parallel and printed card number before adding a reverse. Confirm that both sides decode. In the market, verify that only paired cards have a flip button and that returning to the front preserves URL, filters and keyboard focus. Fail the reverse load and check that the original front and a retry remain accessible. In the enlarged photo dialog check four quarter turns, both edges, and reset on side change and reopen.

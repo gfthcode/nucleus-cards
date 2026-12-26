@@ -59,3 +59,7 @@ Reused the [Animate guidance](https://github.com/emilkowalski/skills/blob/main/s
 ## 2026-12-25 — Card scan review
 
 Reviewed [Playwright CLI](https://github.com/microsoft/playwright-cli/blob/e21cc1fbaaff0f57dedc4e1a07f174978f729403/skillCheck.js). Reused the installed tooling and extended [collector validation](../skills/collector-market-validation/SKILL.md) to check the displayed file, decoded dimensions and both scan orientations. No new dependency.
+
+## 2026-12-26 — Verifying both sides
+
+Rechecked [Playwright CLI](https://github.com/microsoft/playwright-cli/blob/e21cc1fbaaff0f57dedc4e1a07f174978f729403/skillCheck.js) (Apache-2.0). Used the installed browser tooling to check decoding, flip state and rotation in desktop and phone layouts. Kept the procedure in the local [market checklist](../skills/collector-market-validation/SKILL.md).

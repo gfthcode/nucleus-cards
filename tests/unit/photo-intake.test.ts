@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import directory from "@/data/nba-official-roster.json";
 import photos from "@/data/public-card-photos.json";
 import {
+  attachCollectorBack,
   decodeImageBytes,
   main,
   mergeReviewedPhotos,
@@ -69,9 +70,38 @@ describe("reviewed photo intake identity and provenance", () => {
     const batch = photos.records.filter((card) => additions.has(card.sourceId));
     expect(batch).toHaveLength(photos.intakeReport.added);
     expect(photos.intakeReport.previous + batch.length).toBe(photos.records.length);
-    for (const record of batch) {
+    // Recheck earlier reviewed store batches even after a new intake replaces the report.
+    for (const record of photos.records.slice(441)) {
       expect(record).toMatchObject(validateCandidate(record, directory, photos.fetchedAt));
     }
+  });
+
+  it("binds Collector Crypt reverses to the same original and decodes both sides before updating", async () => {
+    const row = photos.records.find((r) => r.sourceId === "2026092327C265753")!;
+    const original = { ...row, backImageUrl: null };
+    const card = {
+      type: "Card", category: "Basketball", id: row.id, nftAddress: row.sourceUrl.split("/").at(-1),
+      itemName: row.title, set: row.set, parallel: row.parallel, year: row.year, serial: row.cardNumber,
+      images: { cardId: row.id, frontM: row.imageUrl, backM: row.backImageUrl }, price: 12,
+    };
+    const verifyImage = vi.fn(async () => ({ width: row.width, height: row.height }));
+    const opts = { verifyImage, now: row.checkedAt };
+    for (const invalid of [
+      { ...card, serial: "42" }, { ...card, nftAddress: "other" }, { ...card, category: "Baseball" },
+      { ...card, images: { ...card.images, cardId: "wrong" } },
+      { ...card, images: { ...card.images, frontM: row.fullImageUrl } },
+      { ...card, images: { ...card.images, backM: row.imageUrl } },
+      { ...card, images: { ...card.images, backM: "https://example.org/card.jpg" } },
+    ]) {
+      await expect(attachCollectorBack(original, invalid, opts)).rejects.toThrow(PhotoIntakeError);
+    }
+    await expect(attachCollectorBack(row, card, opts)).rejects.toThrow(PhotoIntakeError);
+    expect(verifyImage).not.toHaveBeenCalled();
+    await expect(attachCollectorBack(original, card, opts)).resolves.toEqual(row);
+    expect(verifyImage.mock.calls).toEqual([[row.imageUrl, "Collector Crypt"], [row.backImageUrl, "Collector Crypt"]]);
+    verifyImage.mockResolvedValueOnce(row).mockRejectedValueOnce(new Error("truncated"));
+    await expect(attachCollectorBack(original, card, opts)).rejects.toThrow("truncated");
+    expect(original.backImageUrl).toBeNull();
   });
 
   it("rejects another player's product, mismatched scans and unrelated R2 buckets", () => {
@@ -82,7 +112,20 @@ describe("reviewed photo intake identity and provenance", () => {
     const hukporti = photos.records.find((row) => row.sourceId === "taliko-16422743966028")!;
     const diallo = photos.records.find((row) => row.sourceId === "cardora-190")!;
     const bouyea = photos.records.find((row) => row.sourceId === "sg111063")!;
+    const landale = photos.records.find((row) => row.sourceId === "cncz-10211")!;
+    const edwards = photos.records.find((row) => row.sourceId === "cehu-13829")!;
+    const nelson = photos.records.find((row) => row.sourceId === "hhl-84685ede0ce93003")!;
+    const konchar = photos.records.find((row) => row.sourceId === "hhl-97aa6435c6c70e00")!;
+    const thornton = photos.records.find((row) => row.sourceId === "chc-6b04c9edd31e6936ab0b0bff")!;
     for (const row of [
+      { ...nelson, title: nelson.title + " & John Konchar" },
+      { ...nelson, backImageUrl: konchar.backImageUrl },
+      { ...konchar, title: konchar.title + " Dual Autograph" },
+      { ...thornton, backImageUrl: thornton.imageUrl },
+      { ...thornton, sourceUrl: thornton.sourceUrl.replace("81bkc-91", "81bkc-92") },
+      { ...landale, backImageUrl: landale.imageUrl },
+      { ...edwards, cardNumber: "088", title: edwards.title.replace("#161", "#088") },
+      { ...edwards, backImageUrl: edwards.backImageUrl?.replace("13829", "13828") },
       { ...bouyea, backImageUrl: bouyea.backImageUrl?.replace("sg111063", "sg111070") },
       { ...bouyea, sourceUrl: bouyea.sourceUrl.replace("SG111063", "SG111070") },
       { ...spencer, year: 2025 },

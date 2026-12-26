@@ -14,6 +14,7 @@ import {
   ArrowUp,
   Columns2,
   ExternalLink,
+  FlipHorizontal2,
   Grid2X2,
   List,
   Search,
@@ -132,6 +133,12 @@ const Product = memo(function Product({
   const en = locale === "en";
   const name = displayPlayerName(row.player, locale);
   const source = row.photoEvidence;
+  const [side, setSide] = useState<"front" | "back" | "unavailable">("front");
+  const canFlip =
+    view !== "table" && !row.demo && source &&
+    row.image?.imageVerified && row.image.backUrl;
+  const back = side === "back";
+  const flipLabel = back ? t("market.front") : t("market.back");
   const compareLabel = selected
     ? en
       ? "Remove from comparison"
@@ -156,6 +163,22 @@ const Product = memo(function Product({
     row.cardNumber.replace(/^#+/, "");
   const controls = (
     <div className={styles.productTools}>
+      {canFlip && (
+        <button
+          type="button"
+          className={styles.flip}
+          aria-label={(en ? "Flip card" : "翻面") + " · " + identity}
+          aria-pressed={back}
+          title={flipLabel}
+          disabled={!ready}
+          onClick={() => setSide(back ? "front" : "back")}
+        >
+          <svg width="16" height="16" aria-hidden>
+            <use href="#market-flip" />
+          </svg>
+          <span>{en ? "Flip" : "翻面"}</span>
+        </button>
+      )}
       <button
         type="button"
         aria-label={compareLabel + " · " + identity}
@@ -271,10 +294,14 @@ const Product = memo(function Product({
         data-analytics-label={row.player.name}
       >
         <CardVisual
+          key={back ? "back" : "front"}
           card={row}
           player={row.player}
           density="compact"
           priority={priority}
+          side={back ? "back" : "front"}
+          immediate={back}
+          onPhotoError={back ? () => setSide("unavailable") : undefined}
         />
       </Link>
       <footer>
@@ -287,6 +314,11 @@ const Product = memo(function Product({
           {evidence}
         </div>
         {controls}
+        {side === "unavailable" && (
+          <small className={styles.backError} role="status">
+            {en ? "Back unavailable. Flip to retry." : "背面暂时无法加载，可再次翻面重试。"}
+          </small>
+        )}
       </footer>
     </article>
   );
@@ -479,6 +511,7 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
       >
         <defs>
           <Columns2 id="market-columns" size={16} />
+          <FlipHorizontal2 id="market-flip" size={16} />
           <Star id="market-star" size={16} fill="inherit" />
           <ExternalLink id="market-out" size={11} />
         </defs>

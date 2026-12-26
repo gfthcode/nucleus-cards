@@ -87,3 +87,7 @@ Reviewed [React Aria useHover](https://github.com/adobe/react-spectrum/blob/5b5b
 ## 2026-12-25 — Physical card photos
 
 Checked [sports-cards](https://github.com/gzervop/sports-cards#card-images) for a photo archive and [cardscraper-spider](https://github.com/Jonshish/cardscraper-spider/blob/14f9f9e7e34fa3177930e05f05e836ae104a1f69/setup.py) for a reusable catalogue. Neither supplied verified scans for this batch. Kept the project's reviewed-photo importer and original public listing links. No external code or catalogue dump imported.
+
+## 2026-12-26 — Same-card reverses
+
+Reviewed [fetch-psa-api](https://github.com/brad-newman/fetch-psa-api/blob/b234bc11b9b1b3305724b352b910319cde0ef043/app.py) (47/100, no license confirmed) and [basketball-cards-api](https://github.com/denvermullets/basketball-cards-api/blob/6a6c1e7116ba0f81f35019d61163156ddb0cfeb5/routes/players.js) (32/100, ISC). The former requires PSA access and a certificate number. The latter serves game assets through signed storage URLs. Neither supplied licensed photographs for this list. Kept the existing public source links and checked each reverse against the exact asset, front and printed card number. No external code imported.

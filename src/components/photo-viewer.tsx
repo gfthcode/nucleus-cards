@@ -3,7 +3,7 @@
 import { useInteractive } from "@/components/use-interactive";
 
 import { useRef, useState } from "react";
-import { Expand, RefreshCcw, X } from "lucide-react";
+import { Expand, RefreshCcw, RotateCw, X } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { CardVisual } from "@/components/card-visual";
 import type { Card, Player } from "@/types/domain";
@@ -17,6 +17,7 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
   const [revision, retry] = useState(0);
   const [failed, setFailed] = useState(false);
   const [zoomed, zoom] = useState(false);
+  const [turns, setTurns] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
   const expand = en ? "Enlarge photo" : "放大卡图";
   const photo = (
@@ -41,6 +42,7 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
             aria-pressed={side === s}
             onClick={() => {
               if (s !== side) {
+                setTurns(0);
                 setFailed(false);
                 setSide(s);
               }
@@ -71,6 +73,7 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
         disabled={!interactive}
         aria-label={expand}
         onClick={() => {
+          setTurns(0);
           zoom(true);
           modal.current?.showModal();
         }}
@@ -94,15 +97,26 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
         <div className={styles.zoomHeader}>
           <b>{player.name}</b>
           {controls}
-          <button
-            type="button"
-            onClick={() => modal.current?.close()}
-            aria-label={en ? "Close photo" : "关闭卡图"}
-          >
-            <X size={19} />
-          </button>
+          <div className={styles.viewerTools}>
+            <button
+              type="button"
+              aria-label={en ? "Rotate clockwise 90 degrees" : "顺时针旋转 90 度"}
+              title={en ? "Rotate clockwise 90°" : "顺时针旋转 90°"}
+              onClick={() => setTurns((n) => (n + 1) % 4)}
+              disabled={failed}
+            >
+              <RotateCw size={17} aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => modal.current?.close()}
+              aria-label={en ? "Close photo" : "关闭卡图"}
+            >
+              <X size={19} />
+            </button>
+          </div>
         </div>
-        {zoomed && <div className={styles.enlarged}>{photo}</div>}
+        {zoomed && <div className={styles.enlarged} data-turns={turns}>{photo}</div>}
       </dialog>
     </div>
   );

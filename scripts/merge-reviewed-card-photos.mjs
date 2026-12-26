@@ -110,11 +110,80 @@ export const SOURCE_POLICIES = Object.freeze({
     imagePath: /^\/s\/files\/1\/0570\/4820\/3439\/files\/\d+-(?:front|back)\.jpg$/,
     id: /^aloha-\d{13}$/,
   }),
+  "Cardsnation.cz": Object.freeze({
+    docs: "https://www.cardsnation.cz/obchodni-podminky/",
+    sourceHost: "www.cardsnation.cz",
+    sourcePath: /^\/[a-z0-9-]+\/$/,
+    imageHosts: Object.freeze(["www.cardsnation.cz"]),
+    imagePath: /^\/user\/shop\/big\/\d+(?:-1)?_[a-z0-9-]+\.jpg$/,
+    id: /^cncz-\d+$/,
+  }),
+  CardEmpire: Object.freeze({
+    docs: "https://www.cardempire.hu/altalanos-szerzodesi-feltetelek/",
+    sourceHost: "www.cardempire.hu",
+    sourcePath: /^\/[a-z0-9-]+\/$/,
+    imageHosts: Object.freeze(["www.cardempire.hu"]),
+    imagePath: /^\/user\/shop\/big\/\d+(?:-1)?_[a-z0-9-]+\.jpg$/,
+    id: /^cehu-\d+$/,
+  }),
+  "Hobby House London": Object.freeze({
+    docs: "https://hobbyhouselondon.com/about",
+    sourceHost: "hobbyhouselondon.com",
+    sourcePath: /^\/card\/[a-z0-9-]+-[0-9a-f]{16}$/,
+    imageHosts: Object.freeze(["hobbyhouselondon.com"]),
+    imagePath: /^\/uploads\/[0-9a-f]{20}\.jpg$/,
+    id: /^hhl-[a-f0-9]{16}$/,
+  }),
+  "Card Hunter Collectibles": Object.freeze({
+    docs: "https://cardhuntercollect.com/terms-of-service",
+    sourceHost: "cardhuntercollect.com",
+    sourcePath: /^\/shop\/p\/[a-z0-9-]+$/,
+    imageHosts: Object.freeze(["images.squarespace-cdn.com"]),
+    imagePath: /^\/content\/v1\/6a3ff65af5d99e4efb29ecc6\/\d{13}-[A-Z0-9]{20}\/[0-9a-f]{24}_[01]\.jpg$/,
+    id: /^chc-[a-f0-9]{24}$/,
+  }),
+  "Big Apple Collects": Object.freeze({
+    docs: "https://www.bigapplecollects.com/about",
+    sourceHost: "www.bigapplecollects.com",
+    sourcePath: /^\/nba\/cards\/[a-z0-9-]+$/,
+    imageHosts: Object.freeze(["cdn.bigapplecollects.com"]),
+    imagePath: /^\/cards\/[a-z0-9-]+-(?:front|back)\.webp$/,
+    id: /^bac-[a-z0-9-]+$/,
+  }),
 });
 
 // These stores use opaque image names unrelated to their product IDs.
 // Bind the front and back to the inspected listing, including the printed number.
 const reviewedPairs = new Map([
+  ["hhl-84685ede0ce93003", ["1641761", 2024, "PDRA-GN",
+    "/card/2024-25-topps-bowman-university-s-best-prospect-dual-relic-autograph-grant-nelson-pdra-gn--84685ede0ce93003",
+    "/uploads/7c2177cb0005226fa844.jpg",
+    "/uploads/7a86d6cf79ad182e83f2.jpg"]],
+  ["hhl-c8b2a2dbfd2eabb7", ["1631255", 2024, "248",
+    "/card/2024-25-panini-prizm-black-karlo-matkovic-248-red-236-299-rc-c8b2a2dbfd2eabb7",
+    "/uploads/1bc89050eafe792ce96e.jpg",
+    "/uploads/c790e714373f98a908c9.jpg"]],
+  ["hhl-97aa6435c6c70e00", ["1629723", 2023, "MS-KON",
+    "/card/2023-24-panini-mosaic-scripts-john-konchar-ms-kon-silver-mosaic-prizm-auto-97aa6435c6c70e00",
+    "/uploads/4f2fe4e1a1782323eb75.jpg",
+    "/uploads/fbcbd9700da31aeadb4b.jpg"]],
+  ["chc-6b04c9edd31e6936ab0b0bff", ["1643570", 2026, "81BKC-91",
+    "/shop/p/2026-27-topps-flagship-bruce-thornton-81bkc-91-1981-chrome-rc",
+    "/content/v1/6a3ff65af5d99e4efb29ecc6/1795475953965-B8EBNBN8NFSVUV1YRGQ9/6b04c9edd31e6936ab0b0bff_0.jpg",
+    "/content/v1/6a3ff65af5d99e4efb29ecc6/1795475961293-RLNDNJEGGR7FKLQHFB5G/6b04c9edd31e6936ab0b0bff_1.jpg"]],
+  ["bac-diawara-c14", ["1642885", 2026, "C14",
+    "/nba/cards/mohamed-diawara-2026-topps-now-basketball-c14-nba-finals",
+    "/cards/mohamed-diawara-2026-topps-now-basketball-c14-nba-finals-front.webp",
+    "/cards/mohamed-diawara-2026-topps-now-basketball-c14-nba-finals-back.webp"]],
+  ["cncz-10211", ["1629111", 2021, "149",
+    "/2021-22-panini-spectra-jock-landale-san-antonio-spurs-rc-asia-red-parallel--149/",
+    "/user/shop/big/10211_0018cardsnation-copy0137.jpg",
+    "/user/shop/big/10211-1_0018cardsnation-copy0138.jpg"]],
+  // The back reads #161. 088/129 on the front is the limited print serial.
+  ["cehu-13829", ["1642348", 2024, "161",
+    "/topps-chrome-justin-edwards-limit-088-129-rookie-geometric/",
+    "/user/shop/big/13829_13829-topps-chrome-justin-edwards-limit-088-129-rookie-geometric.jpg",
+    "/user/shop/big/13829-1_13829-1-topps-chrome-justin-edwards-limit-088-129-rookie-geometric.jpg"]],
   ["aloha-8251097120943", ["1641747", 2024, "RA-HOL",
     "/products/2024-25-panini-revolution-ra-hol-daron-holmes-ii-auto10012725-ghj3n",
     "/s/files/1/0570/4820/3439/files/27691763-front.jpg",
@@ -216,7 +285,11 @@ export function validateCandidate(row, roster, now = new Date().toISOString()) {
   const year = row.year;
   if (!Number.isInteger(year) || year < 1900 || year > new Date(timestamp(now)).getUTCFullYear()) reject("invalid-year", "Invalid or future card year");
   if (!new RegExp(`\\b${year}(?:\\b|-)`).test(title)) reject("year-mismatch", "Card year is absent from the source title");
-  const matched = matchPlayer({ title, year }, players);
+  // PDRA-GN has two fabric swatches from one athlete. Keep all other multi-player guards.
+  const identityTitle = row.sourceId === "hhl-84685ede0ce93003"
+    ? title.replace("Prospect Dual Relic Autograph", "Prospect Relic Autograph")
+    : title;
+  const matched = matchPlayer({ title: identityTitle, year }, players);
   if (!matched || String(matched.personId) !== personId) reject("title-mismatch", "Source title does not uniquely identify this player and era");
   if (row.category != null && !/^basketball$/i.test(row.category)) reject("not-basketball", "Source category is not Basketball");
   if (row.cardType != null && !/^card$/i.test(row.cardType)) reject("not-card", "Source item is not a trading card");
@@ -244,7 +317,10 @@ export function validateCandidate(row, roster, now = new Date().toISOString()) {
   if (row.id != null && row.id !== sourceId) reject("source-id-mismatch", "Record and source IDs disagree");
   if (row.sourceDocs != null && row.sourceDocs !== policy.docs) reject("source-docs-mismatch", "Unrecognized source documentation");
   const imageUrl = validateImageUrl(row.imageUrl, sourceName);
-  if (reviewedPairs.has(sourceId) || ["Tradenatics", "Taliko", "Cardora", "Aloha Card Shop"].includes(sourceName)) {
+  if (reviewedPairs.has(sourceId) || [
+    "Tradenatics", "Taliko", "Cardora", "Aloha Card Shop", "Cardsnation.cz", "CardEmpire",
+    "Big Apple Collects", "Hobby House London", "Card Hunter Collectibles",
+  ].includes(sourceName)) {
     const expected = reviewedPairs.get(sourceId);
     const pair = [personId, year, cardNumber, sourceUrl.pathname, new URL(imageUrl).pathname,
       row.backImageUrl && new URL(validateImageUrl(row.backImageUrl, sourceName)).pathname];
@@ -335,6 +411,36 @@ export async function verifyRemoteImage(url, sourceName, { fetchImpl = globalThi
     }
   } finally { reader.releaseLock(); }
   return decode(Buffer.concat(chunks));
+}
+
+/**
+ * Attach a reverse only to the exact physical card already on display.
+ * Pass the publicNft card object, never pick a reverse by player or set alone.
+ * A changed front requires a separate review and an explicit front update first.
+ */
+export async function attachCollectorBack(record, card, {
+  verifyImage = verifyRemoteImage, now = new Date().toISOString(),
+} = {}) {
+  const source = "Collector Crypt";
+  const { frontM, backM, cardId } = card?.images ?? {};
+  if ((record.sourceName ?? source) !== source || record.backImageUrl ||
+      !record.sourceId || record.id !== record.sourceId || cardId !== record.id || card?.id !== record.id ||
+      card.type !== "Card" || card.category !== "Basketball" ||
+      record.sourceUrl !== "https://collectorcrypt.com/assets/solana/" + card.nftAddress ||
+      record.cardNumber !== card.serial || record.year !== card.year || record.title !== card.itemName ||
+      record.set !== card.set || record.parallel !== card.parallel || frontM !== record.imageUrl) {
+    reject("source-id-mismatch", "The public card must match the existing single-sided scan");
+  }
+  for (const url of [frontM, backM]) {
+    if (!/^https:\/\/d1xpxki1g4htqu\.cloudfront\.net\/[\w-]{43}$/.test(url) || validateImageUrl(url, source) !== url) {
+      reject("invalid-url", "Expected a Collector Crypt medium scan");
+    }
+  }
+  if (frontM === backM || record.fullImageUrl === backM) reject("duplicate-side", "Back cannot repeat a front");
+  const front = await verifyImage(frontM, source);
+  if (front.width !== record.width || front.height !== record.height) reject("front-changed", "Review changed front dimensions");
+  await verifyImage(backM, source);
+  return { ...record, backImageUrl: backM, checkedAt: timestamp(now) };
 }
 
 /** In-memory merge, with an injected verifier for deterministic offline tests. */

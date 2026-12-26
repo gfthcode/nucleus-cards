@@ -150,6 +150,14 @@ export const SOURCE_POLICIES = Object.freeze({
     imagePath: /^\/cards\/[a-z0-9-]+-(?:front|back)\.webp$/,
     id: /^bac-[a-z0-9-]+$/,
   }),
+  "Hoops Hobby": Object.freeze({
+    docs: "https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/",
+    sourceHost: "hoopshobby.com",
+    sourcePath: /^\/2024\/07\/28\/pacers-autographs-by-the-letter-j-part-1\/$/,
+    imageHosts: Object.freeze(["hoopshobby.com"]),
+    imagePath: /^\/wp-content\/uploads\/2024\/07\/quenton_jackson_01\.jpg$/,
+    id: /^hh-4641$/,
+  }),
 });
 
 // These stores use opaque image names unrelated to their product IDs.
@@ -209,6 +217,7 @@ const reviewedPairs = new Map([
 
 // Player pages can contain several prints. Only display the inspected spread.
 const reviewedSpreads = new Map([
+  ["gdc-30379", ["1643539", "299", "2026_topps_flagship_unprocessed-1794843254433-2.webp"]],
   ["gdc-31084", ["1642350", "81BK-TB", "unprocessed-1794848473908-2.webp"]],
   ["gdc-31103", ["1643530", "RC-12", "unprocessed-1794848549128-1.webp"]],
   ["gdc-31113", ["1643590", "81BK-FO", "unprocessed-1794848584831-1.webp"]],
@@ -317,6 +326,15 @@ export function validateCandidate(row, roster, now = new Date().toISOString()) {
   if (row.id != null && row.id !== sourceId) reject("source-id-mismatch", "Record and source IDs disagree");
   if (row.sourceDocs != null && row.sourceDocs !== policy.docs) reject("source-docs-mismatch", "Unrecognized source documentation");
   const imageUrl = validateImageUrl(row.imageUrl, sourceName);
+  // The article shows other Jacksons. Attachment 4641 is Quenton's Texas A&M
+  // Silver Prizm. Only its front was published. 2024 is the article date.
+  if (sourceName === "Hoops Hobby" &&
+      (personId !== "1631245" || year !== 2022 || cardNumber !== "CP-QJA" ||
+       row.set !== "Panini Prizm Draft Picks College Penmanship" || row.parallel !== "Silver Prizm" ||
+       row.autographed !== true || row.grade != null || row.gradingCompany != null ||
+       row.backImageUrl != null || (row.fullImageUrl ?? imageUrl) !== imageUrl)) {
+    reject("source-id-mismatch", "Unexpected identity or reverse for the Hoops Hobby front");
+  }
   if (reviewedPairs.has(sourceId) || [
     "Tradenatics", "Taliko", "Cardora", "Aloha Card Shop", "Cardsnation.cz", "CardEmpire",
     "Big Apple Collects", "Hobby House London", "Card Hunter Collectibles",

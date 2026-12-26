@@ -203,6 +203,10 @@ export function CardGallery({
               {slots.map((i, slot) => {
                 if (i < 0) return <span key={slot} data-slot={slot} hidden />;
                 const row = rows[i];
+                // Before projection, all frames occupy the same viewport
+                // position. Native lazy loading would still fetch all nine.
+                const priority =
+                  slot === firstSlot(step) || slot === 2 || slot === 3;
                 const name = displayPlayerName(row.player, locale);
                 return (
                   <button
@@ -228,10 +232,9 @@ export function CardGallery({
                       open(i, e.currentTarget);
                     }}
                   >
-                    <Artwork
-                      row={row}
-                      priority={slot === 0 || slot === 2 || slot === 3}
-                    />
+                    {(priority || interactive) && (
+                      <Artwork row={row} priority={priority} />
+                    )}
                     <span className={styles.label}>
                       <strong>{row.player.name}</strong>
                       <i>{row.card.productLine}</i>

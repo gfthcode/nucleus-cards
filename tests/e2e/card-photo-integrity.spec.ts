@@ -1,6 +1,102 @@
 import { expect, test } from "@playwright/test";
 import photos from "../../src/data/public-card-photos.json";
 
+test("a delayed scan keeps the current market face, permits cancellation and cannot commit late", async ({ page }) => {
+  const card = photos.records.find((r) => r.sourceId === "cehu-13829")!;
+  const fixture = {
+    contentType: "image/svg+xml",
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768"/>',
+    headers: { "cache-control": "no-store" },
+  };
+  let unblock!: () => void;
+  const waiting = new Promise<void>((resolve) => { unblock = resolve; });
+  let requested = 0;
+  await page.route(card.imageUrl, (route) => route.fulfill(fixture));
+  await page.route(card.backImageUrl!, async (route) => {
+    requested++;
+    await waiting;
+    await route.fulfill(fixture);
+  });
+  await page.goto("/market?q=Justin+Edwards", { waitUntil: "domcontentloaded" });
+  const article = page.locator('article:has([data-card-id="photo-cehu-13829"])');
+  const face = article.locator("[data-card-id]");
+  const flip = article.getByRole("button", { name: /翻面|Flip card/i });
+  await expect(flip).toBeEnabled();
+  await article.scrollIntoViewIfNeeded();
+  const front = face.locator('img:visible');
+  await expect.poll(() => front.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1024);
+  expect(requested).toBe(0);
+  const url = page.url();
+  const height = await article.evaluate((el) => el.getBoundingClientRect().height);
+  await flip.press("Enter");
+  await expect.poll(() => requested).toBe(1);
+  await expect(face).toHaveAttribute("aria-busy", "true");
+  await expect(face).toHaveAttribute("data-card-side", "front");
+  await expect(front).toHaveAttribute("src", card.imageUrl);
+  await expect(article.getByRole("status")).toContainText(/正在加载背面|Loading back/);
+  expect(await article.evaluate((el) => el.getBoundingClientRect().height)).toBe(height);
+  const cancel = article.getByRole("button", { name: /取消翻面|Cancel flip/ });
+  await expect(cancel).toBeFocused();
+  await cancel.press("Enter");
+  await expect(face).not.toHaveAttribute("aria-busy", "true");
+  await expect(article.getByRole("status")).toHaveCount(0);
+  await expect(flip).toBeFocused();
+  unblock();
+  await page.evaluate(() => new Promise<void>((done) =>
+    requestAnimationFrame(() => requestAnimationFrame(() => done())),
+  ));
+  await expect(face.locator("img")).toHaveAttribute("src", card.imageUrl);
+  await flip.click();
+  await expect(face).toHaveAttribute("data-card-side", "back");
+  await expect(face.locator("img")).toHaveAttribute("src", card.backImageUrl!);
+  expect(requested).toBeLessThanOrEqual(2);
+  expect(page.url()).toBe(url);
+});
+
+test("an undecoded back times out in the reader, preserves the rotated front and can be retried", async ({ page }) => {
+  const card = photos.records.find((r) => r.sourceId === "bac-diawara-c14")!;
+  await page.clock.install();
+  await page.addInitScript((back) => {
+    const decode = HTMLImageElement.prototype.decode;
+    let delay = true;
+    HTMLImageElement.prototype.decode = function () {
+      if (this.src === back && delay) {
+        delay = false;
+        this.dataset.waiting = "true";
+        return new Promise<void>(() => {});
+      }
+      return decode.call(this);
+    };
+  }, card.backImageUrl);
+  for (const url of [card.imageUrl, card.backImageUrl!]) {
+    await page.route(url, (route) => route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1393"/>',
+    }));
+  }
+  await page.goto("/cards/photo-bac-diawara-c14", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: /放大卡图|Enlarge photo/i }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: /顺时针旋转|Rotate clockwise/i }).click();
+  const back = dialog.getByRole("button", { name: /卡片背面|Card back/i });
+  await back.click();
+  const view = dialog.locator("[data-turns]");
+  await expect(view.locator("img[data-waiting]")).toHaveCount(1);
+  await expect(view.locator("img:visible")).toHaveAttribute("src", card.imageUrl);
+  await expect(view).toHaveAttribute("data-turns", "1");
+  await expect(dialog.getByRole("button", { name: /取消加载|Cancel/ })).toBeVisible();
+  await page.clock.fastForward(46_000);
+  await expect(dialog.getByRole("status")).toContainText(/背面暂时无法加载|Back unavailable/);
+  await expect(view.locator("img")).toHaveAttribute("src", card.imageUrl);
+  await expect(view).toHaveAttribute("data-turns", "1");
+  await back.click();
+  await expect(view).toHaveAttribute("data-turns", "0");
+  await expect(view.locator("img")).toHaveAttribute("src", card.backImageUrl!);
+  await expect(dialog.getByRole("status")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.locator('[data-card-id="photo-bac-diawara-c14"]').first()).toHaveAttribute("data-card-side", "back");
+});
+
 test("market flips an individual scan in place, keeps its edges visible and recovers a failed reverse", async ({ page }) => {
   const card = photos.records.find((r) => r.sourceId === "cehu-13829")!;
   // Fail before the browser can keep a successful reverse in its image cache.
@@ -43,13 +139,14 @@ test("market flips an individual scan in place, keeps its edges visible and reco
   await expect(button).toHaveAttribute("aria-pressed", "false");
   rejectBack = false;
   await button.press("Enter");
-  await expect(article.getByRole("status")).toHaveCount(0);
   await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expect(article.getByRole("status")).toHaveCount(0);
   await expect(img).toHaveAttribute("src", card.backImageUrl!);
   await expect.poll(() => img.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1024);
   await expect(article.locator("[data-spread]")).toHaveCount(0);
   await expect(article.locator('a[data-analytics-label]')).toHaveAttribute("href", "/cards/photo-cehu-13829");
   await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
   await expect(img).toHaveAttribute("src", card.imageUrl);
   expect(page.url()).toBe(url);
   expect(await article.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
@@ -85,6 +182,7 @@ test("the photo reader fits all four rotations and resets when flipping or reope
   await rotate.click();
   await expect(frame).toHaveAttribute("data-turns", "1");
   await dialog.getByRole("button", { name: /卡片背面|Card back/i }).click();
+  await expect(frame.locator("[data-card-id]")).toHaveAttribute("data-card-side", "back");
   await expect(frame.locator("img")).toHaveAttribute("src", card.backImageUrl!);
   for (const turn of [0, 1, 2, 3, 0]) {
     await expect(frame).toHaveAttribute("data-turns", String(turn));
@@ -110,8 +208,14 @@ test("the photo reader fits all four rotations and resets when flipping or reope
   await expect(frame).toHaveAttribute("data-turns", "0");
 });
 
-for (const [id, axis] of [["gdc-31084", "horizontal"], ["gdc-31076", "vertical"]]) {
-  test("shows each side of a " + axis + " scan in full", async ({ page }) => {
+for (const [id, axis, direction] of [
+  ["gdc-31084", "horizontal", "left"],
+  ["gdc-30379", "horizontal", "left"],
+  ["gdc-11688", "horizontal", "right"],
+  ["gdc-31103", "horizontal", null],
+  ["gdc-31076", "vertical", null],
+] as const) {
+  test("shows both sides of " + id + " in full and upright", async ({ page }) => {
     const card = photos.records.find((record) => record.id === id)!;
     // The layout check is independent of availability of the upstream CDN.
     await page.route(card.imageUrl, (route) => route.fulfill({
@@ -124,21 +228,30 @@ for (const [id, axis] of [["gdc-31084", "horizontal"], ["gdc-31076", "vertical"]
     await expect(flip).toBeEnabled();
     for (const back of [false, true]) {
       if (back) await flip.click();
+      await expect(flip).toHaveAttribute("aria-pressed", String(back));
       await expect(target).toBeVisible();
       const box = await target.evaluate((img: HTMLImageElement) => {
         const frame = img.parentElement!.getBoundingClientRect();
         const original = img.getBoundingClientRect();
+        const bounds = img.closest("[data-spread]")!.getBoundingClientRect();
+        const matrix = new DOMMatrix(getComputedStyle(img.parentElement!).transform);
         return {
           width: original.width / frame.width, height: original.height / frame.height,
           left: (frame.left - original.left) / frame.width, top: (frame.top - original.top) / frame.height,
           ratio: original.width / original.height,
+          turn: matrix.b,
+          inBounds: frame.left >= bounds.left - 1 && frame.right <= bounds.right + 1 &&
+            frame.top >= bounds.top - 1 && frame.bottom <= bounds.bottom + 1,
         };
       });
-      expect(box.width).toBeCloseTo(axis === "horizontal" ? 2 : 1);
-      expect(box.height).toBeCloseTo(axis === "vertical" ? 2 : 1);
-      expect(box.left).toBeCloseTo(back && axis === "horizontal" ? 1 : 0);
-      expect(box.top).toBeCloseTo(back && axis === "vertical" ? 1 : 0);
-      expect(box.ratio).toBeCloseTo(card.width / card.height);
+      const turned = back && direction;
+      expect(box.inBounds).toBe(true);
+      expect(box.turn).toBe(!turned ? 0 : direction === "left" ? -1 : 1);
+      expect(box.width).toBeCloseTo(!turned && axis === "horizontal" ? 2 : 1);
+      expect(box.height).toBeCloseTo(turned || axis === "vertical" ? 2 : 1);
+      expect(box.left).toBeCloseTo(back && !turned && axis === "horizontal" ? 1 : 0);
+      expect(box.top).toBeCloseTo(back && (axis === "vertical" || direction === "right") ? 1 : 0);
+      expect(box.ratio).toBeCloseTo(turned ? card.height / card.width : card.width / card.height);
     }
   });
 }

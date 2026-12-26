@@ -43,6 +43,7 @@ import {
   type View,
 } from "@/lib/market-browser";
 import { CardVisual } from "./card-visual";
+import { useCardTurn } from "./use-card-turn";
 import { DisplayedAmount, useCurrency } from "./currency-switcher";
 import { MarketComparison, ShareView } from "./market-comparison";
 import { readStars, starsKey, viewsKey, viewLimit } from "@/lib/market-backup";
@@ -133,12 +134,15 @@ const Product = memo(function Product({
   const en = locale === "en";
   const name = displayPlayerName(row.player, locale);
   const source = row.photoEvidence;
-  const [side, setSide] = useState<"front" | "back" | "unavailable">("front");
+  const { side, next, unavailable, select } = useCardTurn();
   const canFlip =
     view !== "table" && !row.demo && source &&
-    row.image?.imageVerified && row.image.backUrl;
+    row.image?.cardId === row.id && row.image.imageVerified && row.image.backUrl;
   const back = side === "back";
   const flipLabel = back ? t("market.front") : t("market.back");
+  const flipAction = next
+    ? en ? "Cancel flip" : "取消翻面"
+    : en ? "Flip card" : "翻面";
   const compareLabel = selected
     ? en
       ? "Remove from comparison"
@@ -167,16 +171,19 @@ const Product = memo(function Product({
         <button
           type="button"
           className={styles.flip}
-          aria-label={(en ? "Flip card" : "翻面") + " · " + identity}
+          aria-label={flipAction + " · " + identity}
+          data-pending={next ? true : undefined}
           aria-pressed={back}
-          title={flipLabel}
+          title={next ? flipAction : flipLabel}
           disabled={!ready}
-          onClick={() => setSide(back ? "front" : "back")}
+          onClick={() => select(back ? "front" : "back")}
         >
-          <svg width="16" height="16" aria-hidden>
-            <use href="#market-flip" />
-          </svg>
-          <span>{en ? "Flip" : "翻面"}</span>
+          {next ? <span className={styles.loadingRing} aria-hidden /> : (
+            <svg width="16" height="16" aria-hidden>
+              <use href="#market-flip" />
+            </svg>
+          )}
+          <span>{next ? en ? "Cancel" : "取消" : en ? "Flip" : "翻面"}</span>
         </button>
       )}
       <button
@@ -294,19 +301,23 @@ const Product = memo(function Product({
         data-analytics-label={row.player.name}
       >
         <CardVisual
-          key={back ? "back" : "front"}
           card={row}
           player={row.player}
           density="compact"
           priority={priority}
-          side={back ? "back" : "front"}
-          immediate={back}
-          onPhotoError={back ? () => setSide("unavailable") : undefined}
+          side={side}
+          next={next}
         />
       </Link>
       <footer>
         <div className={styles.evidence}>
-          {source && (
+          {next ? (
+            <span className={styles.turnPending} role="status">
+              {back
+                ? en ? "Loading front…" : "正在加载正面…"
+                : en ? "Loading back…" : "正在加载背面…"}
+            </span>
+          ) : source && (
             <span>
               {en ? "Card details & photo source" : "卡片资料与图片来源"}
             </span>
@@ -314,9 +325,11 @@ const Product = memo(function Product({
           {evidence}
         </div>
         {controls}
-        {side === "unavailable" && (
+        {unavailable && (
           <small className={styles.backError} role="status">
-            {en ? "Back unavailable. Flip to retry." : "背面暂时无法加载，可再次翻面重试。"}
+            {unavailable === "back"
+              ? en ? "Back unavailable. Flip to retry." : "背面暂时无法加载，可再次翻面重试。"
+              : en ? "Front unavailable. Flip to retry." : "正面暂时无法加载，可再次翻面重试。"}
           </small>
         )}
       </footer>

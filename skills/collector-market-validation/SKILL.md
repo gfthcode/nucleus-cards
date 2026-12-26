@@ -56,3 +56,5 @@ Compare the previous manifest by person ID and check each new card number agains
 ## Same-card reverses
 
 Match the exact asset, set, year, parallel and printed card number before adding a reverse. Confirm that both sides decode. In the market, verify that only paired cards have a flip button and that returning to the front preserves URL, filters and keyboard focus. Fail the reverse load and check that the original front and a retry remain accessible. In the enlarged photo dialog check four quarter turns, both edges, and reset on side change and reopen.
+
+Throttle or hold a reverse request. Check that it starts on demand, preserves the visible scan, card height and keyboard focus, and can be cancelled. Release the late response and confirm the active side stays unchanged. Try failure, timeout and retry, including a rotated photo in the enlarged viewer. Check both panel edges and the printed text direction on combined originals at narrow and wide widths.

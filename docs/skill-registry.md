@@ -63,3 +63,5 @@ Reviewed [Playwright CLI](https://github.com/microsoft/playwright-cli/blob/e21cc
 ## 2026-12-26 — Verifying both sides
 
 Rechecked [Playwright CLI](https://github.com/microsoft/playwright-cli/blob/e21cc1fbaaff0f57dedc4e1a07f174978f729403/skillCheck.js) (Apache-2.0). Used the installed browser tooling to check decoding, flip state and rotation in desktop and phone layouts. Kept the procedure in the local [market checklist](../skills/collector-market-validation/SKILL.md).
+
+Revisited [React rendering guidance](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/rules/rendering-hoist-jsx.md) in the Vercel React Best Practices skill. Keep static scan orientation rules outside the render path. Only mount a pending image when a visitor asks to turn the card. Used Playwright to check slow and interrupted responses and to read the corrected backs.

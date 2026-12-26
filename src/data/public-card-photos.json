@@ -1,5 +1,5 @@
 {
-  "source": "Collector Crypt, CardPricer, Phygitals, HobbyScan, Grumpy Dad Cards, Singlecards.eu, Tradenatics, Taliko, Cardora, Sammelgeist, Aloha Card Shop, Cardsnation.cz, CardEmpire, Big Apple Collects, Hobby House London and Card Hunter Collectibles public catalogues",
+  "source": "Collector Crypt, CardPricer, Phygitals, HobbyScan, Grumpy Dad Cards, Singlecards.eu, Tradenatics, Taliko, Cardora, Sammelgeist, Aloha Card Shop, Cardsnation.cz, CardEmpire, Big Apple Collects, Hobby House London, Card Hunter Collectibles and Hoops Hobby public sources",
   "sourceUrl": "https://docs.collectorcrypt.com/marketplace/api",
   "sourceDocs": [
     "https://docs.collectorcrypt.com/marketplace/api",
@@ -17,10 +17,11 @@
     "https://www.cardempire.hu/altalanos-szerzodesi-feltetelek/",
     "https://www.bigapplecollects.com/about",
     "https://hobbyhouselondon.com/about",
-    "https://cardhuntercollect.com/terms-of-service"
+    "https://cardhuntercollect.com/terms-of-service",
+    "https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/"
   ],
   "imageDocs": "https://docs.collectorcrypt.com/metadata",
-  "fetchedAt": "2026-12-26T02:44:32.166Z",
+  "fetchedAt": "2026-12-26T09:33:05.438Z",
   "records": [
     {
       "id": "2026092327C265753",
@@ -11228,62 +11229,78 @@
       "width": 1066,
       "height": 1600,
       "checkedAt": "2026-12-26T02:44:32.166Z"
+    },
+    {
+      "id": "gdc-30379",
+      "sourceId": "gdc-30379",
+      "personId": "1643539",
+      "playerName": "Henri Veesaar",
+      "title": "Henri Veesaar 2026 Topps Flagship #299, rookie card",
+      "year": 2026,
+      "set": "Topps Flagship",
+      "cardNumber": "299",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843254433-2.webp",
+      "fullImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843254433-2.webp",
+      "backImageUrl": "https://pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev/cards/2026_topps_flagship_unprocessed-1794843254433-2.webp",
+      "sourceUrl": "https://grumpydadcards.com/basketball/atlanta-hawks/henri-veesaar/",
+      "sourceName": "Grumpy Dad Cards",
+      "sourceDocs": "https://grumpydadcards.com/terms-and-conditions/",
+      "width": 1200,
+      "height": 839,
+      "checkedAt": "2026-12-26T09:33:05.438Z"
+    },
+    {
+      "id": "hh-4641",
+      "sourceId": "hh-4641",
+      "personId": "1631245",
+      "playerName": "Quenton Jackson",
+      "title": "2022-23 Panini Prizm Draft Picks College Penmanship #CP-QJA Quenton Jackson Texas A&M Silver Prizm Autograph",
+      "year": 2022,
+      "set": "Panini Prizm Draft Picks College Penmanship",
+      "cardNumber": "CP-QJA",
+      "parallel": "Silver Prizm",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": true,
+      "imageUrl": "https://hoopshobby.com/wp-content/uploads/2024/07/quenton_jackson_01.jpg",
+      "fullImageUrl": "https://hoopshobby.com/wp-content/uploads/2024/07/quenton_jackson_01.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/",
+      "sourceName": "Hoops Hobby",
+      "sourceDocs": "https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/",
+      "width": 1491,
+      "height": 2077,
+      "checkedAt": "2026-12-26T09:33:05.438Z"
     }
   ],
   "intakeReport": {
-    "checkedAt": "2026-12-26T02:44:32.166Z",
-    "previous": 498,
-    "candidateCount": 7,
-    "added": 7,
+    "checkedAt": "2026-12-26T09:33:05.438Z",
+    "previous": 505,
+    "candidateCount": 2,
+    "added": 2,
     "rejected": 0,
     "skipped": 0,
-    "total": 505,
+    "total": 507,
     "rosterPlayers": 594,
-    "coveredPlayers": 505,
-    "missing": 89,
+    "coveredPlayers": 507,
+    "missing": 87,
     "stoppedSources": [],
     "additions": [
       {
-        "personId": "1629111",
-        "sourceId": "cncz-10211",
-        "playerName": "Jock Landale",
-        "sourceName": "Cardsnation.cz"
+        "personId": "1643539",
+        "sourceId": "gdc-30379",
+        "playerName": "Henri Veesaar",
+        "sourceName": "Grumpy Dad Cards"
       },
       {
-        "personId": "1642348",
-        "sourceId": "cehu-13829",
-        "playerName": "Justin Edwards",
-        "sourceName": "CardEmpire"
-      },
-      {
-        "personId": "1642885",
-        "sourceId": "bac-diawara-c14",
-        "playerName": "Mohamed Diawara",
-        "sourceName": "Big Apple Collects"
-      },
-      {
-        "personId": "1641761",
-        "sourceId": "hhl-84685ede0ce93003",
-        "playerName": "Grant Nelson",
-        "sourceName": "Hobby House London"
-      },
-      {
-        "personId": "1631255",
-        "sourceId": "hhl-c8b2a2dbfd2eabb7",
-        "playerName": "Karlo Matković",
-        "sourceName": "Hobby House London"
-      },
-      {
-        "personId": "1629723",
-        "sourceId": "hhl-97aa6435c6c70e00",
-        "playerName": "John Konchar",
-        "sourceName": "Hobby House London"
-      },
-      {
-        "personId": "1643570",
-        "sourceId": "chc-6b04c9edd31e6936ab0b0bff",
-        "playerName": "Bruce Thornton",
-        "sourceName": "Card Hunter Collectibles"
+        "personId": "1631245",
+        "sourceId": "hh-4641",
+        "playerName": "Quenton Jackson",
+        "sourceName": "Hoops Hobby"
       }
     ],
     "failures": [],
@@ -11444,10 +11461,6 @@
       {
         "personId": "1643633",
         "name": "Graham Ike"
-      },
-      {
-        "personId": "1631245",
-        "name": "Quenton Jackson"
       },
       {
         "personId": "1641998",
@@ -11632,10 +11645,6 @@
       {
         "personId": "1643640",
         "name": "Ernest Udeh, Jr."
-      },
-      {
-        "personId": "1643539",
-        "name": "Henri Veesaar"
       },
       {
         "personId": "1629731",

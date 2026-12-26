@@ -20,7 +20,8 @@
     "Museum collection Next.js, sports card collection gallery, artwork caption, SKILL.md frontend design",
     "React hover input modalities, projected card preview, SKILL.md reduced motion",
     "NBA basketball card images, sports cards API, SKILL.md browser automation",
-    "PSA certificate card scans, paired photographs, Playwright CLI skill verification"
+    "PSA certificate card scans, paired photographs, Playwright CLI skill verification",
+    "Next.js image decode, React pending state, SKILL.md rendering and delayed card flips"
   ],
   "scoreDimensions": {
     "taskFit": 25,
@@ -34,6 +35,30 @@
   },
   "notes": "Engineering estimates only. Scores follow scoreDimensions order. Blobs identify reviewed files. No external code installed.",
   "references": [
+    {
+      "repo": "vercel/next.js",
+      "file": "packages/next/src/client/image-component.tsx",
+      "ref": "bc742d672dece384d5b9dbbc00121f3c2b7b26e9",
+      "blob": "a77368473b9865e7ab57a1f36c451adf79befa5a",
+      "category": "Card image decoding",
+      "pattern": "Keep the current face visible until the requested image decodes. Ignore callbacks from detached elements.",
+      "limits": "Use native scan URLs and keep source credits. Check the active request as well as DOM connectivity.",
+      "scores": [
+        24,
+        19,
+        14,
+        15,
+        9,
+        5,
+        5,
+        5
+      ],
+      "total": 96,
+      "license": "MIT",
+      "reviewed": "2026-12-26",
+      "decision": "reference only",
+      "url": "https://github.com/vercel/next.js/blob/bc742d672dece384d5b9dbbc00121f3c2b7b26e9/packages/next/src/client/image-component.tsx"
+    },
     {
       "repo": "brad-newman/fetch-psa-api",
       "file": "app.py",
@@ -280,6 +305,12 @@
       "file": "skills/react-best-practices/SKILL.md",
       "ref": "main",
       "blob": "f5a51b96071cb285913badc2376c2aa56d9124a7",
+      "followUp": {
+        "file": "skills/react-best-practices/rules/rendering-hoist-jsx.md",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "blob": "32d2f3fcea53dadcf847231ee20c60fa2c5c3049",
+        "reviewed": "2026-12-26"
+      },
       "version": "1.0.0",
       "category": "React performance",
       "pattern": "Keep compact market rows at the server boundary and index filters once. Verify first interaction with delayed scripts. Defer offscreen gallery thumbnails while reserving their frame size.",

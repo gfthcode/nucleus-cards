@@ -91,3 +91,5 @@ Checked [sports-cards](https://github.com/gzervop/sports-cards#card-images) for 
 ## 2026-12-26 — Same-card reverses
 
 Reviewed [fetch-psa-api](https://github.com/brad-newman/fetch-psa-api/blob/b234bc11b9b1b3305724b352b910319cde0ef043/app.py) (47/100, no license confirmed) and [basketball-cards-api](https://github.com/denvermullets/basketball-cards-api/blob/6a6c1e7116ba0f81f35019d61163156ddb0cfeb5/routes/players.js) (32/100, ISC). The former requires PSA access and a certificate number. The latter serves game assets through signed storage URLs. Neither supplied licensed photographs for this list. Kept the existing public source links and checked each reverse against the exact asset, front and printed card number. No external code imported.
+
+Reviewed [Next.js image loading](https://github.com/vercel/next.js/blob/bc742d672dece384d5b9dbbc00121f3c2b7b26e9/packages/next/src/client/image-component.tsx) (MIT, 96/100). Used the decode and mounted-element checks as a reference. The market and detail viewer share a cancellable request per card. We keep the current face in view until the new image is ready. No framework code copied.

@@ -1,6 +1,19 @@
 import { expect, test } from "@playwright/test";
 import photos from "../../src/data/public-card-photos.json";
 
+// Exercise the real page, original src attributes and controls without
+// relying on third-party image transfers during navigation. The response
+// body is only a local test fixture. Live scan decoding is checked separately.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://**/*", (route) => {
+    if (route.request().resourceType() !== "image") return route.continue();
+    return route.fulfill({
+      path: "public/icon.svg",
+      contentType: "image/svg+xml",
+    });
+  });
+});
+
 test("turn the numbered card, open its record and walk back to its exact frame", async ({
   page,
 }) => {

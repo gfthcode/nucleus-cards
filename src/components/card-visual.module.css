@@ -27,11 +27,16 @@
   object-position: center;
   padding: var(--photo-inset);
 }
+.imageWrap > [aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
 .spread {
   position: absolute;
   inset: var(--photo-inset);
   container-type: size;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
 }
 .face {
@@ -51,6 +56,13 @@
 }
 .sideBack [data-spread="horizontal"] img {
   left: -100%;
+}
+.spread[data-turn] .face {
+  width: min(100cqh, calc(100cqw * var(--face-ratio)));
+  transform: rotate(-90deg);
+}
+.spread[data-turn="right"] .face {
+  transform: rotate(90deg);
 }
 [data-spread="vertical"] .face img {
   height: 200%;

@@ -5,14 +5,14 @@
 | 快照 | 范围 | 截止时间（UTC） |
 | --- | --- | --- |
 | [NBA 公开球员目录](https://www.nba.com/players) | 30 队，594 条球员记录，未区分合同类型 | 2026-09-24 |
-| 实物卡图 | 505 名球员各一张正面图，其中 [254 张可翻看背面](https://nucleus-cards-gfthcode.netlify.app/market?kind=back) | 2026-12-26 |
+| 实物卡图 | 507 名球员各一张正面图，其中 [255 张可翻看背面](https://nucleus-cards-gfthcode.netlify.app/market?kind=back) | 2026-12-26 |
 | [CourtMatch 对位](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/manifest.json) | 2026–27 常规赛，NBA Stats 经 SportsDataverse 汇总，499 名球员 | 2026-12-18 |
 | [CourtMatch 场均](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/player-stats.json) | 2026–27 常规赛，PBPStats，491 名球员 | 2026-12-08 |
 | [CourtMatch 历史档案](https://gfthcode.github.io/courtmatch-analytics/) | 2025–26 赛季对位，500 名球员 | 2026-09-22 |
 
-505 名有图球员中，445 名匹配本赛季对位，其中 442 名另有本赛季场均。34 名仅有历史对位，26 名暂无明确匹配。按球员 ID 和姓名共同核对，历史记录单独标注，不跨赛季拼接。每百回合按总得分和对位总回合计算，共使用 61,501 条有效记录，排除 851 条零回合记录。赛场表现不参与成交价计算。
+507 名有图球员中，446 名匹配本赛季对位，其中 443 名另有本赛季场均。34 名仅有历史对位，27 名暂无明确匹配。按球员 ID 和姓名共同核对，历史记录单独标注，不跨赛季拼接。每百回合按总得分和对位总回合计算，共使用 61,501 条有效记录，排除 851 条零回合记录。赛场表现不参与成交价计算。
 
-目录中另有 89 名球员暂无匹配卡图，可在球队名录或覆盖接口查看。不要把目录总数解读成当日正式合同人数。21 张演示卡保留其原有详情地址，单独筛选，排除在以上实物统计之外。
+目录中另有 87 名球员暂无匹配卡图，可在球队名录或覆盖接口查看。不要把目录总数解读成当日正式合同人数。21 张演示卡保留其原有详情地址，单独筛选，排除在以上实物统计之外。
 
 中文姓名使用站内译名和音译，可能与其他媒体的译法不同。[译名表](../src/i18n/player-names-zh.ts) 按 NBA 球员 ID 关联。英文原名保留在球员目录和单卡详情中，切换语言不会修改卡号、原始来源或球员身份。
 
@@ -24,7 +24,7 @@
 | [Collector Crypt](https://docs.collectorcrypt.com/marketplace/api) | 217 |
 | [Phygitals](https://www.phygitals.com/docs/public-api) | 5 |
 | [CardPricer](https://cardpricer.co/docs/api) | 10 |
-| [Grumpy Dad Cards](https://grumpydadcards.com/basketball/miami-heat/vlad-goldin/) | 19 |
+| [Grumpy Dad Cards](https://grumpydadcards.com/basketball/atlanta-hawks/henri-veesaar/) | 20 |
 | [Singlecards.eu](https://singlecards.eu/product-category/sports-cards/basketball-cards/) | 16 |
 | [Sammelgeist](https://sammelgeist.de/jamaree-bouyea-topps-g-league-base-set-2024-25-nr.-1/SG111063) | 6 |
 | [Taliko](https://taliko.de/products/basketball-nba-pat-spencer-2025-26-topps-nba-flagship-2026-golden-state-warriors-196-trading-card-original) | 2 |
@@ -36,10 +36,13 @@
 | [Big Apple Collects](https://www.bigapplecollects.com/nba/cards/mohamed-diawara-2026-topps-now-basketball-c14-nba-finals) | 1 |
 | [Hobby House London](https://hobbyhouselondon.com/card/2024-25-topps-bowman-university-s-best-prospect-dual-relic-autograph-grant-nelson-pdra-gn--84685ede0ce93003) | 3 |
 | [Card Hunter Collectibles](https://cardhuntercollect.com/shop/p/2026-27-topps-flagship-bruce-thornton-81bkc-91-1981-chrome-rc) | 1 |
+| [Hoops Hobby](https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/) | 1 |
 
-2026-12-26 补录了 7 位球员的正反面。两批合计覆盖原缺图名单的 64/153 人。保留原始商店链接，以卡背印刷号核对卡片。Justin Edwards 的卡号是 #161，088/129 为限量编号。Grant Nelson 的 #PDRA-GN 有两块布料，卡面只对应一位球员。
+2026-12-26 补录 9 位球员的卡图，其中 8 人有正反面，累计覆盖原缺图名单的 66/153 人。双面卡保留原店链接，以卡背印刷号核对卡片。Justin Edwards 的卡号是 #161，088/129 为限量编号。Grant Nelson 的 #PDRA-GN 有两块布料，卡面只对应一位球员。[Henri Veesaar](https://grumpydadcards.com/basketball/atlanta-hawks/henri-veesaar/) 的 2026 Topps Flagship #299 使用同一幅左右合图，右半面逆时针转 90 度后阅读。
 
-另为 199 张已有的 Collector Crypt 实物卡补齐背图。逐张核对原卡 ID、来源地址、年份、系列、平行、卡号及正面，核实两面均可解码。Keyonte George 的正面链接更新过，已核对为同一张 PSA 卡，证书号为 156959441。背面不增加球员计数。共 235 张使用独立背图，19 张为原站合图。
+Quenton Jackson 的大学签名卡只展示正面。[Hoops Hobby](https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/) 的同一篇文章有多名姓 Jackson 的球员，仅收录照片 4641，卡面印有 Texas A&M 和完整姓名。卡号 #CP-QJA 来自 [2022 Prizm Draft Picks College Penmanship Silver 清单](https://sportscarddatabase.com/basketball/2022/2022-panini-prizm-draft-picks/college-penmanship-prizms-silver/)。原文发表于 2024 年，未披露评级或成交信息。
+
+另为 199 张已有的 Collector Crypt 实物卡补齐背图。逐张核对原卡 ID、来源地址、年份、系列、平行、卡号及正面，核实两面均可解码。Keyonte George 的正面链接更新过，已核对为同一张 PSA 卡，证书号为 156959441。背面不增加球员计数。共 235 张使用独立背图，20 张为原站合图。
 
 2026-12-25 对照原缺图名单补录了 57 位球员，原有 441 条记录保持不变。41 张新增卡有背图。其中 19 张是原站将正反面排在同一张图上的实拍，按左右或上下分区显示。其余 22 张使用独立背图。只保存来源链接和卡片信息。
 

@@ -104,8 +104,30 @@ describe("reviewed photo intake identity and provenance", () => {
     expect(original.backImageUrl).toBeNull();
   });
 
+  it("binds the single published Quenton Jackson front to its athlete and checklist entry", () => {
+    const row = photos.records.find((r) => r.sourceId === "hh-4641")!;
+    expect(validateCandidate(row, directory, photos.fetchedAt)).toMatchObject({
+      personId: "1631245", year: 2022, playerName: "Quenton Jackson",
+      cardNumber: "CP-QJA", autographed: true, backImageUrl: null,
+    });
+    for (const changed of [
+      { imageUrl: row.imageUrl.replace("quenton_", "isaiah_") },
+      { parallel: "Blue Prizm" },
+      { cardNumber: "43", title: row.title.replace("CP-QJA", "43") },
+      { backImageUrl: row.imageUrl },
+      { grade: "10" },
+    ]) {
+      expect(() => validateCandidate({ ...row, ...changed }, directory, photos.fetchedAt)).toThrow();
+    }
+  });
+
   it("rejects another player's product, mismatched scans and unrelated R2 buckets", () => {
     const spread = photos.records.find((row) => row.sourceId === "gdc-32087")!;
+    const veesaar = photos.records.find((row) => row.sourceId === "gdc-30379")!;
+    expect(validateCandidate(veesaar, directory, photos.fetchedAt)).toMatchObject({
+      playerName: "Henri Veesaar", personId: "1643539", cardNumber: "299", year: 2026,
+      set: "Topps Flagship", backImageUrl: veesaar.imageUrl,
+    });
     const front = photos.records.find((row) => row.sourceId === "sce-164600")!;
     const pair = photos.records.find((row) => row.sourceId === "tn-9910")!;
     const spencer = photos.records.find((row) => row.sourceId === "taliko-16353230651724")!;
@@ -134,6 +156,7 @@ describe("reviewed photo intake identity and provenance", () => {
       { ...diallo, backImageUrl: diallo.imageUrl },
       { ...spread, sourceUrl: spread.sourceUrl.replace("bobby-portis", "paul-reed") },
       { ...spread, backImageUrl: null },
+      { ...veesaar, imageUrl: spread.imageUrl, fullImageUrl: spread.imageUrl, backImageUrl: spread.imageUrl },
       { ...spread, sourceId: "gdc-31084", id: "gdc-31084" },
       { ...spread, imageUrl: spread.imageUrl.replace(/pub-\w+/, "pub-unrelated") },
       { ...front, sourceUrl: front.sourceUrl.replace("-091-", "-092-") },

@@ -20,7 +20,7 @@ const PHOTO_HOSTS = new Set([
   "hobbyscan-images-prod.s3.us-east-2.amazonaws.com", "pub-bbacd6c319574a3c9702e0c3a9f14382.r2.dev",
   "singlecards.eu", "tradenatics.com", "cdn.shopify.com", "cardora.gr", "sammelgeist.de",
   "www.cardsnation.cz", "www.cardempire.hu", "cdn.bigapplecollects.com",
-  "hobbyhouselondon.com", "images.squarespace-cdn.com",
+  "hobbyhouselondon.com", "images.squarespace-cdn.com", "hoopshobby.com",
 ]);
 const ARCHIVE_HOSTS = new Set([...PHOTO_HOSTS]);
 const SOURCE_NAME_ALIASES: Record<string, string> = { "Alex Sarr": "Alexandre Sarr", "Vladislav Goldin": "Vlad Goldin" };
@@ -32,9 +32,9 @@ function normalizeName(value: string) {
 describe("public card photograph catalogue", () => {
   it("retains independently decoded photos and unique source, card and player identities", () => {
     const records = photoCatalogSnapshot.records;
-    expect(records.length).toBeGreaterThanOrEqual(505);
+    expect(records.length).toBeGreaterThanOrEqual(507);
     const backs = records.filter((row) => row.backImageUrl);
-    expect(backs.length).toBeGreaterThanOrEqual(254);
+    expect(backs.length).toBeGreaterThanOrEqual(255);
     expect(new Set(backs.map((row) => row.backImageUrl)).size).toBe(backs.length);
     const fronts = new Set(records.flatMap((row) => [row.imageUrl, row.fullImageUrl]));
     for (const row of backs) {
@@ -124,6 +124,10 @@ describe("public card photograph catalogue", () => {
         const sku = record.sourceId.slice(4);
         expect(record.imageUrl.endsWith("/" + sku + "_0.jpg")).toBe(true);
         expect(record.backImageUrl?.endsWith("/" + sku + "_1.jpg")).toBe(true);
+      } else if (record.sourceName === "Hoops Hobby") {
+        expect(record.sourceUrl).toBe("https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/");
+        expect(record.imageUrl).toBe("https://hoopshobby.com/wp-content/uploads/2024/07/quenton_jackson_01.jpg");
+        expect(record.backImageUrl).toBeNull();
       } else if (record.sourceName === "Big Apple Collects") {
         expect(source.hostname).toBe("www.bigapplecollects.com");
         const stem = "https://cdn.bigapplecollects.com" + source.pathname.replace(/^\/nba/, "");
@@ -253,7 +257,7 @@ describe("public card photograph catalogue", () => {
     expect(coverage.photosBySource.Sammelgeist).toBeGreaterThanOrEqual(6);
     expect(coverage.photosBySource.Taliko).toBeGreaterThanOrEqual(2);
     expect(coverage.photosBySource.Cardora).toBeGreaterThanOrEqual(1);
-    expect(coverage.photosBySource["Grumpy Dad Cards"]).toBeGreaterThanOrEqual(19);
+    expect(coverage.photosBySource["Grumpy Dad Cards"]).toBeGreaterThanOrEqual(20);
     expect(coverage.photosBySource["Singlecards.eu"]).toBeGreaterThanOrEqual(16);
     expect(Object.values<number>(coverage.photosBySource).reduce((a,b)=>a+b,0)).toBe(coverage.photos);
     expect(coverage.backPhotos).toBe(publicPhotoCards.filter(card=>card.image?.backUrl).length);

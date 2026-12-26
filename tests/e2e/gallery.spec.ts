@@ -3,6 +3,43 @@ import catalogue from "../../src/data/public-card-photos.json";
 
 const count = catalogue.records.length;
 
+test("lets a visitor walk and use the guide while card photos are still arriving", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const scans = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let held = 0;
+  await page.route("https://**/*", async (route) => {
+    if (route.request().resourceType() !== "image") return route.continue();
+    held++;
+    await scans;
+    return route.fulfill({
+      path: "public/icon.svg",
+      contentType: "image/svg+xml",
+    });
+  });
+  try {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect.poll(() => held).toBeGreaterThan(0);
+    const slider = page.getByRole("slider", { name: "展廊位置" });
+    await expect(slider).toHaveValue("1");
+    await page.getByRole("button", { name: "向前漫游", exact: true }).click();
+    await expect(slider).toHaveValue("2");
+    await page.getByRole("link", { name: "翻卡细看" }).click();
+    await expect(page.locator("#reading-table")).toBeInViewport();
+    await expect(page.getByRole("button", { name: "翻到背面" })).toBeEnabled();
+    await expect(
+      page.locator(".top-actions button.theme-button"),
+    ).toBeEnabled();
+  } finally {
+    release();
+    await page.unrouteAll({ behavior: "wait" });
+  }
+});
+
 test("approach a print, read its label, browse across and dismiss without moving the wall", async ({
   page,
   hasTouch,
@@ -93,11 +130,24 @@ test("walk, focus, customize, compare and reopen a local collection", async ({
 }) => {
   test.slow();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const response = await page.goto("/", { waitUntil: "domcontentloaded" });
   const gallery = page.getByRole("region", { name: "球星卡展廊" });
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   await expect(button("向前漫游")).toBeEnabled({ timeout: 15000 });
+  // Before JS positions the wall, don't preload every distant scan ahead of
+  // the controls. Once active the full nine-frame window can load eagerly.
+  const initial = await page.evaluate(
+    (html) => {
+      const root = new DOMParser().parseFromString(html, "text/html");
+      return {
+        frames: root.querySelectorAll("[data-painting]").length,
+        scans: root.querySelectorAll("[data-painting] img").length,
+      };
+    },
+    await response!.text(),
+  );
+  expect(initial).toEqual({ frames: 9, scans: 3 });
   const art = gallery.locator("[data-painting]");
   await expect(art).toHaveCount(9);
   await expect(

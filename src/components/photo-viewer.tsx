@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { Expand, RefreshCcw, RotateCw, X } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { CardVisual } from "@/components/card-visual";
+import { useCardTurn } from "./use-card-turn";
 import type { Card, Player } from "@/types/domain";
 import styles from "./photo-detail.module.css";
 
@@ -13,20 +14,34 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
   const { locale, t } = useI18n();
   const interactive = useInteractive();
   const en = locale === "en";
-  const [side, setSide] = useState<"front" | "back">("front");
+  const { side, next, unavailable, select } = useCardTurn();
   const [revision, retry] = useState(0);
   const [failed, setFailed] = useState(false);
   const [zoomed, zoom] = useState(false);
   const [turns, setTurns] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
   const expand = en ? "Enlarge photo" : "放大卡图";
-  const photo = (
+  // Only the visible reader owns a pending request. A background copy must
+  // not commit a turn before the photo in the dialog is ready.
+  const photo = (inDialog: boolean) => (
     <CardVisual
       card={card}
       player={player}
-      key={side + revision}
+      key={revision}
       density="image"
       side={side}
+      next={
+        zoomed === inDialog && next
+          ? {
+              ...next,
+              ready: () => {
+                setTurns(0);
+                setFailed(false);
+                next.ready();
+              },
+            }
+          : undefined
+      }
       priority
       onPhotoError={() => setFailed(true)}
     />
@@ -40,18 +55,18 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
             key={s}
             disabled={!interactive}
             aria-pressed={side === s}
-            onClick={() => {
-              if (s !== side) {
-                setTurns(0);
-                setFailed(false);
-                setSide(s);
-              }
-            }}
+            onClick={() => select(s)}
           >
-            {s === "front" ? t("market.front") : t("market.back")}
+            {next?.side === s
+              ? en
+                ? "Cancel"
+                : "取消加载"
+              : s === "front"
+                ? t("market.front")
+                : t("market.back")}
           </button>
         ))}
-      {failed && (
+      {failed && !next && (
         <button
           type="button"
           onClick={() => {
@@ -62,6 +77,25 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
           <RefreshCcw size={14} aria-hidden />
           {en ? "Retry" : "重新加载"}
         </button>
+      )}
+      {(next || unavailable) && (
+        <span className={styles.turnStatus} role="status">
+          {next
+            ? next.side === "back"
+              ? en
+                ? "Loading back…"
+                : "正在加载背面…"
+              : en
+                ? "Loading front…"
+                : "正在加载正面…"
+            : unavailable === "back"
+              ? en
+                ? "Back unavailable. Select it to retry."
+                : "背面暂时无法加载，点背面重试。"
+              : en
+                ? "Front unavailable. Select it to retry."
+                : "正面暂时无法加载，点正面重试。"}
+        </span>
       )}
     </div>
   );
@@ -78,7 +112,7 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
           modal.current?.showModal();
         }}
       >
-        {photo}
+        {photo(false)}
         <span>
           <Expand size={15} aria-hidden />
           {expand}
@@ -100,7 +134,9 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
           <div className={styles.viewerTools}>
             <button
               type="button"
-              aria-label={en ? "Rotate clockwise 90 degrees" : "顺时针旋转 90 度"}
+              aria-label={
+                en ? "Rotate clockwise 90 degrees" : "顺时针旋转 90 度"
+              }
               title={en ? "Rotate clockwise 90°" : "顺时针旋转 90°"}
               onClick={() => setTurns((n) => (n + 1) % 4)}
               disabled={failed}
@@ -116,7 +152,11 @@ export function PhotoViewer({ card, player }: { card: Card; player: Player }) {
             </button>
           </div>
         </div>
-        {zoomed && <div className={styles.enlarged} data-turns={turns}>{photo}</div>}
+        {zoomed && (
+          <div className={styles.enlarged} data-turns={turns}>
+            {photo(true)}
+          </div>
+        )}
       </dialog>
     </div>
   );

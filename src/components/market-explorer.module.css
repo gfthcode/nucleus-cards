@@ -346,6 +346,33 @@
   grid-column: 1 / -1;
   font-size: 11px;
 }
+.turnPending,
+.productTools .flip[data-pending] {
+  color: var(--focus);
+}
+.productTools .flip[data-pending] {
+  background: var(--tint);
+  gap: 3px;
+}
+.loadingRing {
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loadingRing {
+    animation: loadingTurn 0.9s linear infinite;
+  }
+}
+@keyframes loadingTurn {
+  to { transform: rotate(1turn); }
+}
+@container (max-width: 145px) {
+  .productTools .flip[data-pending] { padding-inline: 1px; gap: 2px; }
+  .loadingRing { width: 10px; height: 10px; }
+}
 .evidence {
   color: var(--subtle);
   display: flex;

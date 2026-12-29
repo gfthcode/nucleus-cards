@@ -72,6 +72,8 @@
 }
 .missing a {
   display: flex;
+  gap: 8px;
+  overflow-wrap: anywhere;
   justify-content: space-between;
   align-items: center;
   color: var(--ink);
@@ -82,6 +84,7 @@
 }
 .missing small {
   color: var(--subtle);
+  white-space: nowrap;
 }
 @media (max-width: 720px) {
   .masthead {

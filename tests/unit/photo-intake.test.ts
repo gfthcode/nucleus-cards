@@ -104,6 +104,24 @@ describe("reviewed photo intake identity and provenance", () => {
     expect(original.backImageUrl).toBeNull();
   });
 
+  it("binds both Kaluma photographs to the White autograph, with the printed card number", () => {
+    const row = photos.records.find((r) => r.sourceId === "ssh-6471064f180d8c1e2ab5832f")!;
+    expect(validateCandidate(row, directory, photos.fetchedAt)).toMatchObject({
+      personId: "1641751", playerName: "Arthur Kaluma", year: 2022, cardNumber: "IP-AK1",
+      set: "Leaf Vivid Inside Painting Autographs", parallel: "White", autographed: true,
+    });
+    for (const changed of [
+      { imageUrl: row.backImageUrl, backImageUrl: row.imageUrl },
+      { backImageUrl: row.imageUrl }, { backImageUrl: null },
+      { imageUrl: row.imageUrl.replace("G8GNFX", "G8GNFY") },
+      { sourceUrl: row.sourceUrl.replace("kaluma", "jones") },
+      { title: row.title.replace("IP-AK1", "5"), cardNumber: "5" },
+      { set: "Leaf Metal" }, { parallel: "Teal" }, { grade: "10" }, { autographed: false },
+    ]) {
+      expect(() => validateCandidate({ ...row, ...changed }, directory, photos.fetchedAt)).toThrow();
+    }
+  });
+
   it("binds the Krejčí front to the right archive cell without inventing its parallel", () => {
     const row = photos.records.find((r) => r.sourceId === "saz-4a-krejci")!;
     expect(validateCandidate(row, directory, photos.fetchedAt)).toMatchObject({

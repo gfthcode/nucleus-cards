@@ -5,14 +5,14 @@
 | 快照 | 范围 | 截止时间（UTC） |
 | --- | --- | --- |
 | [NBA 公开球员目录](https://www.nba.com/players) | 30 队，594 条球员记录，未区分合同类型 | 2026-09-24 |
-| 实物卡图 | 509 名球员各一张正面图，其中 [256 张可翻看背面](https://nucleus-cards-gfthcode.netlify.app/market?kind=back) | 2026-12-29 |
+| 实物卡图 | 510 名球员各一张正面图，其中 [257 张可翻看背面](https://nucleus-cards-gfthcode.netlify.app/market?kind=back) | 2026-12-29 |
 | [CourtMatch 对位](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/manifest.json) | 2026–27 常规赛，NBA Stats 经 SportsDataverse 汇总，499 名球员 | 2026-12-18 |
 | [CourtMatch 场均](https://github.com/gfthcode/courtmatch-analytics/blob/f7128f190f47c6cf4c39c5f0c75e43247795b238/data/player-stats.json) | 2026–27 常规赛，PBPStats，491 名球员 | 2026-12-08 |
 | [CourtMatch 历史档案](https://gfthcode.github.io/courtmatch-analytics/) | 2025–26 赛季对位，500 名球员 | 2026-09-22 |
 
-509 名有图球员中，447 名匹配本赛季对位，其中 444 名另有本赛季场均。34 名仅有历史对位，28 名暂无明确匹配。按球员 ID 和姓名共同核对，历史记录单独标注，不跨赛季拼接。每百回合按总得分和对位总回合计算，共使用 61,501 条有效记录，排除 851 条零回合记录。赛场表现不参与成交价计算。
+510 名有图球员中，447 名匹配本赛季对位，其中 444 名另有本赛季场均。34 名仅有历史对位，29 名暂无明确匹配。按球员 ID 和姓名共同核对，历史记录单独标注，不跨赛季拼接。每百回合按总得分和对位总回合计算，共使用 61,501 条有效记录，排除 851 条零回合记录。赛场表现不参与成交价计算。
 
-目录中另有 85 名球员暂无匹配卡图，可在球队名录或覆盖接口查看。不要把目录总数解读成当日正式合同人数。21 张演示卡保留其原有详情地址，单独筛选，排除在以上实物统计之外。
+目录中另有 84 名球员暂无匹配卡图，可在球队名录或覆盖接口查看。不要把目录总数解读成当日正式合同人数。21 张演示卡保留其原有详情地址，单独筛选，排除在以上实物统计之外。
 
 中文姓名使用站内译名和音译，可能与其他媒体的译法不同。[译名表](../src/i18n/player-names-zh.ts) 按 NBA 球员 ID 关联。英文原名保留在球员目录和单卡详情中，切换语言不会修改卡号、原始来源或球员身份。
 
@@ -39,6 +39,9 @@
 | [Hoops Hobby](https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/) | 1 |
 | [MK Cards](https://mkkards.com/pages/about-us) | 1 |
 | [Sportovní archiv Zálesí](https://www.autogramy-sport.cz/cz-nba/) | 1 |
+| [Sports Stuff Hub](https://www.sportsstuffhub.com/our-story) | 1 |
+
+2026-12-29 补录 [Arthur Kaluma 的双面签名卡](https://www.sportsstuffhub.com/cardshop/p/2022-23-leaf-vivid-arthur-kaluma-inside-painting-autographs-ip-ak1)，原缺图名单累计补录 69/153 人。对照 [2022–23 Leaf Vivid 清单](https://mysportdex.com/en/checklists/nba/2022/leaf-vivid-basketball) 与实拍背面，卡号为 #IP-AK1，5/25 是这张卡的限量编号。保留球员大学时期的卡图，未录入挂牌价或推断评级。同店的 Spencer Jones 为棒球卡，已排除。
 
 2026-12-29 新增 [Vít Krejčí 的签名新秀卡](https://www.autogramy-sport.cz/cz-nba/)，原缺图名单累计补录 68/153 人。图中为雷霆时期的 National Pride 签名卡，卡号 #NPS-VIT 对应 [2021–22 Panini Chronicles 清单](https://mysportdex.com/en/checklists/nba/2021/panini-chronicles-basketball)。原站只发布了正面，未核实平行版本、限量编号、评级或价格。
 
@@ -48,7 +51,7 @@ Tamar Bates 的 2021–22 Bowman Chrome University 粉折卡见 [MK Cards 商品
 
 Quenton Jackson 的大学签名卡只展示正面。[Hoops Hobby](https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/) 的同一篇文章有多名姓 Jackson 的球员，仅收录照片 4641，卡面印有 Texas A&M 和完整姓名。卡号 #CP-QJA 来自 [2022 Prizm Draft Picks College Penmanship Silver 清单](https://sportscarddatabase.com/basketball/2022/2022-panini-prizm-draft-picks/college-penmanship-prizms-silver/)。原文发表于 2024 年，未披露评级或成交信息。
 
-另为 199 张已有的 Collector Crypt 实物卡补齐背图。逐张核对原卡 ID、来源地址、年份、系列、平行、卡号及正面，核实两面均可解码。Keyonte George 的正面链接更新过，已核对为同一张 PSA 卡，证书号为 156959441。背面不增加球员计数。共 236 张使用独立背图，20 张为原站合图。
+另为 199 张已有的 Collector Crypt 实物卡补齐背图。逐张核对原卡 ID、来源地址、年份、系列、平行、卡号及正面，核实两面均可解码。Keyonte George 的正面链接更新过，已核对为同一张 PSA 卡，证书号为 156959441。背面不增加球员计数。共 237 张使用独立背图，20 张为原站合图。
 
 2026-12-25 对照原缺图名单补录了 57 位球员，原有 441 条记录保持不变。41 张新增卡有背图。其中 19 张是原站将正反面排在同一张图上的实拍，按左右或上下分区显示。其余 22 张使用独立背图。只保存来源链接和卡片信息。
 

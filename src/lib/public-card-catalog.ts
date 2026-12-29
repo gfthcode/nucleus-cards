@@ -20,8 +20,13 @@ export function buildPublicPhotoCards(rosterPlayers: Player[]): Card[] {
     if (!player || !record.imageUrl || !record.cardNumber || !record.year) return [];
     const id = `photo-${record.sourceId}`;
     const grade = Number(record.grade?.match(/\b(10|[1-9](?:\.5)?)\b/)?.[1]) || undefined;
-    const reportedBrand = record.set+" "+record.title;
-    const brand = /panini/i.test(reportedBrand) ? "Panini" : /topps|bowman/i.test(reportedBrand) ? "Topps" : /upper deck/i.test(reportedBrand) ? "Upper Deck" : /fleer/i.test(reportedBrand) ? "Fleer" : "Other";
+    const reportedBrand = [record.set, record.title].join(" ");
+    const brand = /panini/i.test(reportedBrand) ? "Panini"
+      : /topps|bowman/i.test(reportedBrand) ? "Topps"
+      : /upper deck/i.test(reportedBrand) ? "Upper Deck"
+      : /fleer/i.test(reportedBrand) ? "Fleer"
+      : /\bleaf\b/i.test(reportedBrand) ? "Leaf"
+      : "Other";
     const gradingCompany = record.gradingCompany ?? record.grade?.match(/^(PSA|BGS|CGC|SGC|Beckett)\s/i)?.[1];
     const condition = gradingCompany ? "graded" : "raw";
     const autograph = record.autographed || /autograph|signature/i.test(`${record.title} ${record.set} ${record.parallel ?? ""}`);

@@ -33,9 +33,9 @@ function normalizeName(value: string) {
 describe("public card photograph catalogue", () => {
   it("retains independently decoded photos and unique source, card and player identities", () => {
     const records = photoCatalogSnapshot.records;
-    expect(records.length).toBeGreaterThanOrEqual(509);
+    expect(records.length).toBeGreaterThanOrEqual(510);
     const backs = records.filter((row) => row.backImageUrl);
-    expect(backs.length).toBeGreaterThanOrEqual(256);
+    expect(backs.length).toBeGreaterThanOrEqual(257);
     expect(new Set(backs.map((row) => row.backImageUrl)).size).toBe(backs.length);
     const fronts = new Set(records.flatMap((row) => [row.imageUrl, row.fullImageUrl]));
     for (const row of backs) {
@@ -129,6 +129,11 @@ describe("public card photograph catalogue", () => {
         expect(record.sourceUrl).toBe("https://www.autogramy-sport.cz/cz-nba/");
         expect(record.imageUrl).toBe("https://www.autogramy-sport.cz/A1%20-%20Sport/e%20-%20Cz%20NBA/4a%20Krejci.jpg");
         expect(record.backImageUrl).toBeNull();
+      } else if (record.sourceName === "Sports Stuff Hub") {
+        expect(source.hostname).toBe("www.sportsstuffhub.com");
+        expect(record.sourceId).toBe("ssh-6471064f180d8c1e2ab5832f");
+        expect(record.imageUrl).toContain("1685128812202-G8GNFX2QFR5JQ4S656RJ/Arthur+Kaluma");
+        expect(record.backImageUrl).toContain("1685128815922-WQ8JSQTD1BJAJOXBVKFF/Arthur+Kaluma");
       } else if (record.sourceName === "MK Cards") {
         expect(source.hostname).toBe("mkkards.com");
         expect(record.sourceId).toBe("mk-10256654303396");
@@ -201,6 +206,16 @@ describe("public card photograph catalogue", () => {
       expect(image.isSlabbed).toBe(card.condition === "graded");
     }
     expect(buildPublicPhotoCards([])).toEqual([]);
+  });
+
+  it("recognizes Leaf for the Kaluma autograph and earlier catalogue entries", () => {
+    const leaf = publicPhotoCards.filter((c) => c.brand === "Leaf");
+    expect(leaf.map((c) => c.photoEvidence?.sourceId)).toEqual(expect.arrayContaining([
+      "ssh-6471064f180d8c1e2ab5832f", "hobbyscan-960122", "hobbyscan-877732", "hobbyscan-98882",
+    ]));
+    expect(leaf.find((c) => c.playerId === "nba-1641751")).toMatchObject({
+      autograph: true, type: "Auto", condition: "raw", cardNumber: "IP-AK1", parallel: "White",
+    });
   });
 
   it("preserves prefix-numbered grades and authenticated slabs", () => {

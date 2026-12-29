@@ -198,7 +198,8 @@ describe("CourtMatch snapshot integrity", () => {
     expect(contexts.filter((c) => c?.status === "stale")).toHaveLength(34);
     expect(lookup("Henri Veesaar", "nba-1643539")).toBeUndefined();
     expect(lookup("Tamar Bates", "nba-1642926")).toBeUndefined();
-    expect(contexts.filter((c) => !c)).toHaveLength(28);
+    expect(lookup("Arthur Kaluma", "nba-1641751")).toBeUndefined();
+    expect(contexts.filter((c) => !c)).toHaveLength(29);
   });
   it("keeps dated, independently computed performance separate from price evidence", async () => {
     const card = publicPhotoCards.find((c) => c.playerId === "nba-1641705")!;

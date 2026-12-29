@@ -12,6 +12,7 @@ import {
 } from "react";
 import {
   ArrowUp,
+  ArrowUpRight,
   Columns2,
   ExternalLink,
   FlipHorizontal2,
@@ -29,6 +30,7 @@ import {
   browseCards,
   cardKinds,
   comparisonLimit,
+  findMissingPlayers,
   indexMarketRow,
   initialFilters,
   knownSale,
@@ -41,6 +43,7 @@ import {
   type Filters,
   type MarketRow,
   type MarketState,
+  type MissingPlayer,
   type View,
 } from "@/lib/market-browser";
 import { CardVisual } from "./card-visual";
@@ -373,7 +376,13 @@ function years(values: number[]) {
   return [...new Set(values.filter((y) => y > 0))].sort((a, b) => b - a);
 }
 
-export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
+export function MarketExplorer({
+  rows,
+  missing,
+}: {
+  rows: MarketRow[];
+  missing: MissingPlayer[];
+}) {
   const { t, locale } = useI18n();
   const en = locale === "en";
   const { currency, rates } = useCurrency();
@@ -467,6 +476,13 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
     [data, f, onlyStars, watched],
   );
   const playerCount = new Set(filtered.map((row) => row.player.name)).size;
+  const waiting = useMemo(
+    () =>
+      onlyStars || (filtered.length && !/[#＃]/.test(f.query))
+        ? []
+        : findMissingPlayers(missing, f),
+    [missing, f, onlyStars, filtered.length],
+  );
   const photoCount = filtered.filter((row) => row.photoEvidence).length;
   const href = marketHref({ ...state, selected: comparison });
   const active = Object.keys(initialFilters).filter(
@@ -936,7 +952,54 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
             : "页面金额和涨跌幅均为演示样本。"}
         </p>
       )}
-      {!filtered.length ? (
+      {waiting.length > 0 && (
+        <section
+          className={styles.waiting}
+          aria-labelledby="awaiting-title"
+          data-testid="awaiting-players"
+        >
+          <h2 id="awaiting-title">
+            {en ? "Awaiting a card photo" : "待补实物图"} · {waiting.length}
+          </h2>
+          <p>
+            {waiting.some((player) => player.number)
+              ? en
+                ? "Open a player to check the source. These leads are excluded from the photo count."
+                : "点击球员查看卡号出处。以下线索暂不计入实物图数量。"
+              : en
+                ? "Player profiles are available. No card number has been confirmed yet."
+                : "暂未查到可靠卡号，可以先查看球员资料。"}
+          </p>
+          <div>
+            {waiting.map((p) => (
+              <Link key={p.id} prefetch={false} href={"/players/" + p.id}>
+                <span>
+                  <b>{displayPlayerName(p, locale)}</b>
+                  {p.number && (
+                    <span className={styles.number}> · #{p.number}</span>
+                  )}
+                  <small>
+                    {en ? "Roster" : "名单"} · {p.team}
+                    {p.cardTeam && (
+                      <>
+                        {"　"}
+                        {en ? "Checklist" : "卡片目录"} · {p.cardTeam}
+                      </>
+                    )}
+                  </small>
+                </span>
+                <ArrowUpRight size={16} aria-hidden />
+              </Link>
+            ))}
+          </div>
+          {!filtered.length && (
+            <button type="button" disabled={!stars.ready} onClick={reset}>
+              {t("market.clearFilters")}
+            </button>
+          )}
+        </section>
+      )}
+      {!filtered.length && !waiting.length && (
         <div className={styles.empty}>
           <Search aria-hidden size={24} />
           <b>{t("market.noMatch")}</b>
@@ -959,34 +1022,36 @@ export function MarketExplorer({ rows }: { rows: MarketRow[] }) {
             {t("market.clearFilters")}
           </button>
         </div>
-      ) : view === "gallery" ? (
-        <div className={styles.gallery} data-testid="market-gallery">
-          {products}
-        </div>
-      ) : (
-        <div
-          className={styles.tableWrap}
-          role="region"
-          aria-label={t("market.tableView")}
-          tabIndex={0}
-        >
-          <table>
-            <thead>
-              <tr>
-                <th>{t("market.card")}</th>
-                <th>{en ? "Grade" : "评级"}</th>
-                <th>{t("market.dataSource")}</th>
-                <th>{t("market.latestSale")}</th>
-                <th>{t("market.thirtyDay")}</th>
-                <th>{t("market.samples")}</th>
-                <th>{t("market.liquidity")}</th>
-                <th>{en ? "Actions" : "操作"}</th>
-              </tr>
-            </thead>
-            <tbody>{products}</tbody>
-          </table>
-        </div>
       )}
+      {!!filtered.length &&
+        (view === "gallery" ? (
+          <div className={styles.gallery} data-testid="market-gallery">
+            {products}
+          </div>
+        ) : (
+          <div
+            className={styles.tableWrap}
+            role="region"
+            aria-label={t("market.tableView")}
+            tabIndex={0}
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>{t("market.card")}</th>
+                  <th>{en ? "Grade" : "评级"}</th>
+                  <th>{t("market.dataSource")}</th>
+                  <th>{t("market.latestSale")}</th>
+                  <th>{t("market.thirtyDay")}</th>
+                  <th>{t("market.samples")}</th>
+                  <th>{t("market.liquidity")}</th>
+                  <th>{en ? "Actions" : "操作"}</th>
+                </tr>
+              </thead>
+              <tbody>{products}</tbody>
+            </table>
+          </div>
+        ))}
       <MarketComparison
         cards={chosen}
         toggle={select}

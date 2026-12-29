@@ -4,7 +4,11 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { useI18n } from "@/i18n/client";
-import { aliases, normalizeSearch } from "@/lib/market-browser";
+import {
+  aliases,
+  matchesCardQuery,
+  normalizeSearch,
+} from "@/lib/market-browser";
 import { displayPlayerName } from "@/i18n/display-names";
 import styles from "@/app/teams/teams.module.css";
 
@@ -17,6 +21,7 @@ export type RosterItem = {
   teamNameZh: string;
   position: string;
   cardId?: string;
+  number?: string;
 };
 
 export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
@@ -28,7 +33,8 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
     () =>
       entries.map((p) => ({
         p,
-        terms: normalizeSearch(
+        number: normalizeSearch(p.number ?? "").replaceAll(" ", ""),
+        text: normalizeSearch(
           [
             p.name,
             p.displayNameZh,
@@ -41,11 +47,14 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
       })),
     [entries],
   );
-  const terms = normalizeSearch(query).split(" ");
+  const matches = matchesCardQuery(query);
   const visible = searchIndex.filter(
-    ({ p, terms: search }) =>
-      (scope === "all" || (scope === "photos") === Boolean(p.cardId)) &&
-      terms.every((term) => search.includes(term)),
+    (row) =>
+      (scope === "all" ||
+        (scope === "photos" && row.p.cardId) ||
+        (scope === "missing" && !row.p.cardId) ||
+        (scope === "leads" && row.p.number)) &&
+      matches(row),
   );
   return (
     <section
@@ -69,7 +78,7 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label={en ? "Find a player" : "查找球员"}
-              placeholder={en ? "Name or team" : "输入姓名或球队"}
+              placeholder={en ? "Name, team or # lead" : "姓名、球队或卡号线索"}
             />
           </label>
           <select
@@ -80,6 +89,9 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
             <option value="all">{en ? "All players" : "全部球员"}</option>
             <option value="photos">{en ? "With photo" : "有实物图"}</option>
             <option value="missing">{en ? "Awaiting photo" : "待补图"}</option>
+            <option value="leads">
+              {en ? "With card leads" : "有卡号线索"}
+            </option>
           </select>
         </div>
       </div>
@@ -95,6 +107,7 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
                 <b>{displayPlayerName(p, locale)}</b>
                 <small>
                   {p.team} · {p.position}
+                  {p.number && " · #" + p.number}
                   {!en && p.name !== p.displayNameZh && (
                     <span lang="en"> · {p.name}</span>
                   )}

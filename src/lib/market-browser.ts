@@ -47,6 +47,12 @@ export type MarketRow = GalleryCard & {
   team?: Team;
 };
 
+export type MissingPlayer = Pick<Player, "id" | "name" | "displayNameZh"> & {
+  team: string;
+  number?: string;
+  cardTeam?: string;
+};
+
 export function toMarketRow(
   card: Card,
   player: Player,
@@ -288,6 +294,29 @@ export function matchesCardQuery(query: string) {
         ? number === term.replaceAll(" ", "")
         : text.includes(term) || number === term.replaceAll(" ", ""),
     );
+}
+
+// Deliberately exclude the number from text. DPA-CJ must not match DPA-CJH.
+export function findMissingPlayers(players: MissingPlayer[], f: Filters) {
+  if (
+    !normalizeSearch(f.query) ||
+    f.scope === "demo" ||
+    (Object.keys(initialFilters) as (keyof Filters)[]).some(
+      (key) =>
+        !["scope", "sort", "query", "team"].includes(key) &&
+        f[key] !== initialFilters[key],
+    )
+  )
+    return [];
+  const matches = matchesCardQuery(f.query);
+  return players.filter(
+    (player) =>
+      (f.team === "all" || player.team === f.team) &&
+      matches({
+        text: normalizeSearch(player.name + " " + player.displayNameZh),
+        number: normalizeSearch(player.number ?? "").replaceAll(" ", ""),
+      }),
+  );
 }
 
 export function browseCards(

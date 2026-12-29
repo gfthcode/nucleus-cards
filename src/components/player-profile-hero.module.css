@@ -73,8 +73,21 @@
 .signal strong {
   font-size: clamp(18px, 1.55vw, 26px);
 }
+.number {
+  white-space: nowrap;
+}
 .signal p {
   margin: 0;
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.sources a {
+  padding: 9px 0;
 }
 .card {
   text-align: center;

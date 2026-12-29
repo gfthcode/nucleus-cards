@@ -13,7 +13,8 @@ import {
   publicPhotoCards,
 } from "@/lib/demo-data";
 import { getCourtMatchPlayerContext } from "@/lib/courtmatch-context";
-import { toMarketRow } from "@/lib/market-browser";
+import { toMarketRow, type MissingPlayer } from "@/lib/market-browser";
+import { getPhotoLead } from "@/lib/card-photo-leads";
 import { photoCatalogSnapshot } from "@/lib/public-card-catalog";
 import styles from "./market.module.css";
 
@@ -38,9 +39,21 @@ for (const card of publicPhotoCards) {
   const name = card.photoEvidence?.sourceName;
   if (name) sources.set(name, (sources.get(name) ?? 0) + 1);
 }
-const missing = officialRosterRecords.filter(
-  (player) => !photographed.has("nba-" + player.personId),
-);
+const missing: MissingPlayer[] = officialRosterRecords
+  .filter((player) => !photographed.has("nba-" + player.personId))
+  .map(({ name, personId, teamAbbreviation }) => {
+    const id = "nba-" + personId;
+    const lead = getPhotoLead(id, name);
+    return {
+      id,
+      name,
+      displayNameZh: getPlayer(id)?.displayNameZh ?? name,
+      team: teamAbbreviation,
+      number: lead?.number,
+      cardTeam: lead?.cardTeam,
+    };
+  });
+const leadCount = missing.filter((p) => p.number).length;
 const rows = [...publicPhotoCards, ...cards].flatMap((card) => {
   const player = getPlayer(card.playerId);
   if (!player) return [];
@@ -123,26 +136,27 @@ export default async function MarketPage() {
           </div>
         </details>
       </header>
-      <MarketExplorer rows={rows} />
+      <MarketExplorer rows={rows} missing={missing} />
       <details id="missing" className={styles.missing}>
         <summary>
           {en
             ? "Players awaiting a verified card photograph"
             : "待补实物卡图的球员"}{" "}
-          · {missing.length}
+          · {missing.length} · {en ? "With card numbers" : "有卡号线索"}{" "}
+          {leadCount}
         </summary>
         <div>
           {missing.map((player) => (
             <Link
               prefetch={false}
-              key={player.personId}
-              href={"/players/nba-" + player.personId}
+              key={player.id}
+              href={"/players/" + player.id}
             >
-              {en
-                ? player.name
-                : (getPlayer("nba-" + player.personId)?.displayNameZh ??
-                  player.name)}{" "}
-              <small>{player.teamAbbreviation}</small>
+              {en ? player.name : player.displayNameZh}
+              <small>
+                {player.team}
+                {player.number && " · #" + player.number}
+              </small>
             </Link>
           ))}
         </div>

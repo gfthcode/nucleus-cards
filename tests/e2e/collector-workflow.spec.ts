@@ -274,6 +274,42 @@ test("searches the roster and keeps coverage gaps distinct from photos", async (
   await expect(page.locator("#missing")).toHaveJSProperty("open", true);
 });
 
+test("unphotographed players have separate, numbered research links", async ({
+  page,
+}) => {
+  await open(page, "/market?q=%23DPA-CJ");
+  await expect(page.getByTestId("market-result-count")).toHaveText("0");
+  await expect(page.getByTestId("market-gallery")).toHaveCount(0);
+  const suggestions = page.getByTestId("awaiting-players").getByRole("link");
+  await expect(suggestions).toHaveCount(2);
+  await expect(
+    suggestions.filter({ hasText: "Denver Nuggets" }),
+  ).toHaveAttribute("href", "/players/nba-1642938");
+  await suggestions.filter({ hasText: "Brooklyn Nets" }).click();
+  const reference = page.getByTestId("card-reference");
+  await expect(reference).toContainText("#DPA-CJ");
+  await expect(reference).toContainText("待补实物图");
+  await expect(
+    page.getByRole("link", { name: "查看球队卡片" }),
+  ).toHaveAttribute("href", "/market?team=BKN");
+  await expect(reference.locator("img")).toHaveCount(0);
+  const proof = reference.getByRole("link", { name: /原站实拍/ });
+  await expect(proof).toHaveAttribute("href", /chaney-johnson\/#proof$/);
+  await expect(proof).toHaveAttribute("rel", /noreferrer/);
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(reference).toContainText("Awaiting photo");
+  await open(page, "/teams#players");
+  await page.locator("#players select").selectOption("leads");
+  await page.locator("#players input").fill("#DPA-CJ");
+  const players = page.locator("#players li");
+  await expect(players).toHaveCount(2);
+  await expect(players.locator('a[href^="/cards/"]')).toHaveCount(0);
+  await players.locator('a[href$="1642938"]').click();
+  await expect(
+    reference.getByRole("link", { name: /Instagram/ }),
+  ).toHaveAttribute("href", /^https:\/\/www\.instagram\.com\/p\//);
+});
+
 test("keyboard global search updates an already open catalogue", async ({
   page,
 }) => {

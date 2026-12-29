@@ -152,6 +152,56 @@ test("market flips an individual scan in place, keeps its edges visible and reco
   expect(await article.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
 });
 
+test("a failed front retries in place and the Bates reverse reads upright", async ({ page }) => {
+  const card = photos.records.find((r) => r.sourceId === "mk-10256654303396")!;
+  let online = false;
+  for (const url of [card.imageUrl, card.backImageUrl!]) {
+    await page.route(url, (route) => {
+      if (!online) return route.abort();
+      return route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="796" height="1094"/>',
+      });
+    });
+  }
+  await page.goto("/market?q=Tamar+Bates", { waitUntil: "domcontentloaded" });
+  const article = page.locator('article:has([data-card-id="photo-mk-10256654303396"])');
+  await article.scrollIntoViewIfNeeded();
+  const retry = article.getByRole("button", { name: /重试加载卡图|Retry photo/i });
+  await expect(retry).toBeVisible();
+  await expect(article).toContainText(/卡图暂时无法加载|Photo failed to load/);
+  const link = article.locator('a[href^="/cards/"]');
+  const url = page.url();
+  const height = await article.evaluate((el) => el.clientHeight);
+  await retry.click();
+  await expect(retry).toBeVisible();
+  await expect(link).toBeFocused();
+  online = true;
+  await retry.press("Enter");
+  await expect(link).toBeFocused();
+  await expect(retry).toHaveCount(0);
+  await expect(link.locator("img")).toHaveAttribute("src", card.imageUrl);
+  await expect.poll(() => link.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(796);
+  await article.getByRole("button", { name: /翻面|Flip card/i }).click();
+  const back = link.locator('[data-card-side="back"] [data-spread="sideways"] img');
+  await expect(back).toHaveAttribute("src", card.backImageUrl!);
+  const orientation = await back.evaluate((img) => {
+    const box = img.getBoundingClientRect();
+    const frame = img.parentElement!.getBoundingClientRect();
+    return {
+      turn: new DOMMatrix(getComputedStyle(img).transform).b,
+      ratio: box.width / box.height,
+      inside: box.top >= frame.top - 1 && box.left >= frame.left - 1 &&
+        box.bottom <= frame.bottom + 1 && box.right <= frame.right + 1,
+    };
+  });
+  expect(orientation.turn).toBe(-1);
+  expect(orientation.ratio).toBeCloseTo(1094 / 796);
+  expect(orientation.inside).toBe(true);
+  expect(await article.evaluate((el) => el.clientHeight)).toBe(height);
+  expect(page.url()).toBe(url);
+});
+
 test("market only offers flips for published backs, including paired spreads", async ({ page }) => {
   await page.goto("/market", { waitUntil: "domcontentloaded" });
   const gallery = page.getByTestId("market-gallery");

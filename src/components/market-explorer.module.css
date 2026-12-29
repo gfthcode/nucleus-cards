@@ -275,6 +275,7 @@
 }
 .product {
   container-type: inline-size;
+  position: relative;
   min-width: 0;
   border-radius: 3px;
   background: var(--panel-base);
@@ -309,6 +310,17 @@
 }
 .product > a:focus-visible {
   outline-offset: -3px;
+}
+.product .reloadPhoto {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 34px;
+  font-size: 12px;
+  color: var(--focus);
+  background: var(--panel-base);
+  border-color: currentColor;
 }
 .product > footer {
   display: grid;

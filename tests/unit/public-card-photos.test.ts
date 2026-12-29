@@ -21,6 +21,7 @@ const PHOTO_HOSTS = new Set([
   "singlecards.eu", "tradenatics.com", "cdn.shopify.com", "cardora.gr", "sammelgeist.de",
   "www.cardsnation.cz", "www.cardempire.hu", "cdn.bigapplecollects.com",
   "hobbyhouselondon.com", "images.squarespace-cdn.com", "hoopshobby.com",
+  "www.autogramy-sport.cz",
 ]);
 const ARCHIVE_HOSTS = new Set([...PHOTO_HOSTS]);
 const SOURCE_NAME_ALIASES: Record<string, string> = { "Alex Sarr": "Alexandre Sarr", "Vladislav Goldin": "Vlad Goldin" };
@@ -32,9 +33,9 @@ function normalizeName(value: string) {
 describe("public card photograph catalogue", () => {
   it("retains independently decoded photos and unique source, card and player identities", () => {
     const records = photoCatalogSnapshot.records;
-    expect(records.length).toBeGreaterThanOrEqual(507);
+    expect(records.length).toBeGreaterThanOrEqual(509);
     const backs = records.filter((row) => row.backImageUrl);
-    expect(backs.length).toBeGreaterThanOrEqual(255);
+    expect(backs.length).toBeGreaterThanOrEqual(256);
     expect(new Set(backs.map((row) => row.backImageUrl)).size).toBe(backs.length);
     const fronts = new Set(records.flatMap((row) => [row.imageUrl, row.fullImageUrl]));
     for (const row of backs) {
@@ -124,6 +125,15 @@ describe("public card photograph catalogue", () => {
         const sku = record.sourceId.slice(4);
         expect(record.imageUrl.endsWith("/" + sku + "_0.jpg")).toBe(true);
         expect(record.backImageUrl?.endsWith("/" + sku + "_1.jpg")).toBe(true);
+      } else if (record.sourceName === "Sportovní archiv Zálesí") {
+        expect(record.sourceUrl).toBe("https://www.autogramy-sport.cz/cz-nba/");
+        expect(record.imageUrl).toBe("https://www.autogramy-sport.cz/A1%20-%20Sport/e%20-%20Cz%20NBA/4a%20Krejci.jpg");
+        expect(record.backImageUrl).toBeNull();
+      } else if (record.sourceName === "MK Cards") {
+        expect(source.hostname).toBe("mkkards.com");
+        expect(record.sourceId).toBe("mk-10256654303396");
+        expect(record.imageUrl).toContain("/0591/5364/5732/files/front-2025-06-14T121446.024.jpg");
+        expect(record.backImageUrl).toContain("/0591/5364/5732/files/back-2025-06-14T121443.088.jpg");
       } else if (record.sourceName === "Hoops Hobby") {
         expect(record.sourceUrl).toBe("https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/");
         expect(record.imageUrl).toBe("https://hoopshobby.com/wp-content/uploads/2024/07/quenton_jackson_01.jpg");

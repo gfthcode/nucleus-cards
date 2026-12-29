@@ -47,11 +47,16 @@ export type MarketRow = GalleryCard & {
   team?: Team;
 };
 
-export type MissingPlayer = Pick<Player, "id" | "name" | "displayNameZh"> & {
-  team: string;
+export type PlayerNumbers = {
   number?: string;
   cardTeam?: string;
+  alternatives?: { number: string; cardTeam: string }[];
+  hasChecklist?: boolean;
+  selectedNumber?: string;
 };
+
+export type MissingPlayer = Pick<Player, "id" | "name" | "displayNameZh"> &
+  PlayerNumbers & { team: string };
 
 export function toMarketRow(
   card: Card,
@@ -296,6 +301,29 @@ export function matchesCardQuery(query: string) {
     );
 }
 
+// Test the entire query against one version at a time, never across two cards.
+export function matchPlayerNumber<T extends PlayerNumbers>(
+  player: T,
+  text: string,
+  matches: ReturnType<typeof matchesCardQuery>,
+): T | undefined {
+  const accepts = (v: PlayerNumbers) =>
+    matches({
+      text,
+      number: normalizeSearch(v.number ?? "").replaceAll(" ", ""),
+    });
+  if (accepts(player)) return player;
+  const hit = player.alternatives?.find(accepts);
+  if (hit) return { ...player, ...hit, selectedNumber: hit.number };
+}
+
+export function playerLeadHref(player: { id: string } & PlayerNumbers) {
+  const path = "/players/" + player.id;
+  return player.selectedNumber
+    ? path + "?lead=" + encodeURIComponent(player.selectedNumber)
+    : path;
+}
+
 // Deliberately exclude the number from text. DPA-CJ must not match DPA-CJH.
 export function findMissingPlayers(players: MissingPlayer[], f: Filters) {
   if (
@@ -309,14 +337,12 @@ export function findMissingPlayers(players: MissingPlayer[], f: Filters) {
   )
     return [];
   const matches = matchesCardQuery(f.query);
-  return players.filter(
-    (player) =>
-      (f.team === "all" || player.team === f.team) &&
-      matches({
-        text: normalizeSearch(player.name + " " + player.displayNameZh),
-        number: normalizeSearch(player.number ?? "").replaceAll(" ", ""),
-      }),
-  );
+  return players.flatMap((player) => {
+    if (f.team !== "all" && player.team !== f.team) return [];
+    const text = normalizeSearch(player.name + " " + player.displayNameZh);
+    const hit = matchPlayerNumber(player, text, matches);
+    return hit ? [hit] : [];
+  });
 }
 
 export function browseCards(

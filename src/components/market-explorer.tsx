@@ -31,6 +31,7 @@ import {
   cardKinds,
   comparisonLimit,
   findMissingPlayers,
+  playerLeadHref,
   indexMarketRow,
   initialFilters,
   knownSale,
@@ -972,7 +973,7 @@ export function MarketExplorer({
           </p>
           <div>
             {waiting.map((p) => (
-              <Link key={p.id} prefetch={false} href={"/players/" + p.id}>
+              <Link key={p.id} prefetch={false} href={playerLeadHref(p)}>
                 <span>
                   <b>{displayPlayerName(p, locale)}</b>
                   {p.number && (

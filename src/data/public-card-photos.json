@@ -1,5 +1,5 @@
 {
-  "source": "Collector Crypt, CardPricer, Phygitals, HobbyScan, Grumpy Dad Cards, Singlecards.eu, Tradenatics, Taliko, Cardora, Sammelgeist, Aloha Card Shop, Cardsnation.cz, CardEmpire, Big Apple Collects, Hobby House London, Card Hunter Collectibles, Hoops Hobby, MK Cards and Sportovní archiv Zálesí public sources",
+  "source": "Collector Crypt, CardPricer, Phygitals, HobbyScan, Grumpy Dad Cards, Singlecards.eu, Tradenatics, Taliko, Cardora, Sammelgeist, Aloha Card Shop, Cardsnation.cz, CardEmpire, Big Apple Collects, Hobby House London, Card Hunter Collectibles, Hoops Hobby, MK Cards, Sportovní archiv Zálesí and Sports Stuff Hub public sources",
   "sourceUrl": "https://docs.collectorcrypt.com/marketplace/api",
   "sourceDocs": [
     "https://docs.collectorcrypt.com/marketplace/api",
@@ -20,10 +20,11 @@
     "https://cardhuntercollect.com/terms-of-service",
     "https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/",
     "https://mkkards.com/pages/about-us",
-    "https://www.autogramy-sport.cz/cz-nba/"
+    "https://www.autogramy-sport.cz/cz-nba/",
+    "https://www.sportsstuffhub.com/our-story"
   ],
   "imageDocs": "https://docs.collectorcrypt.com/metadata",
-  "fetchedAt": "2026-12-29T02:30:56.026Z",
+  "fetchedAt": "2026-12-29T05:10:16.217Z",
   "records": [
     {
       "id": "2026092327C265753",
@@ -11323,26 +11324,49 @@
       "width": 324,
       "height": 450,
       "checkedAt": "2026-12-29T02:30:56.026Z"
+    },
+    {
+      "id": "ssh-6471064f180d8c1e2ab5832f",
+      "sourceId": "ssh-6471064f180d8c1e2ab5832f",
+      "personId": "1641751",
+      "playerName": "Arthur Kaluma",
+      "title": "2022-23 Leaf Vivid Arthur Kaluma Inside Painting Autographs #IP-AK1",
+      "year": 2022,
+      "set": "Leaf Vivid Inside Painting Autographs",
+      "cardNumber": "IP-AK1",
+      "parallel": "White",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": true,
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5fe807f45f85887630f85ece/1685128812202-G8GNFX2QFR5JQ4S656RJ/Arthur+Kaluma+Leaf+Vivid+Inside+Painting+Auto+White+F.JPG",
+      "fullImageUrl": "https://images.squarespace-cdn.com/content/v1/5fe807f45f85887630f85ece/1685128812202-G8GNFX2QFR5JQ4S656RJ/Arthur+Kaluma+Leaf+Vivid+Inside+Painting+Auto+White+F.JPG",
+      "backImageUrl": "https://images.squarespace-cdn.com/content/v1/5fe807f45f85887630f85ece/1685128815922-WQ8JSQTD1BJAJOXBVKFF/Arthur+Kaluma+Leaf+Vivid+Inside+Painting+Auto+White+B.JPG",
+      "sourceUrl": "https://www.sportsstuffhub.com/cardshop/p/2022-23-leaf-vivid-arthur-kaluma-inside-painting-autographs-ip-ak1",
+      "sourceName": "Sports Stuff Hub",
+      "sourceDocs": "https://www.sportsstuffhub.com/our-story",
+      "width": 1599,
+      "height": 2284,
+      "checkedAt": "2026-12-29T05:10:16.217Z"
     }
   ],
   "intakeReport": {
-    "checkedAt": "2026-12-29T02:30:56.026Z",
-    "previous": 508,
+    "checkedAt": "2026-12-29T05:10:16.217Z",
+    "previous": 509,
     "candidateCount": 1,
     "added": 1,
     "rejected": 0,
     "skipped": 0,
-    "total": 509,
+    "total": 510,
     "rosterPlayers": 594,
-    "coveredPlayers": 509,
-    "missing": 85,
+    "coveredPlayers": 510,
+    "missing": 84,
     "stoppedSources": [],
     "additions": [
       {
-        "personId": "1630249",
-        "sourceId": "saz-4a-krejci",
-        "playerName": "Vít Krejčí",
-        "sourceName": "Sportovní archiv Zálesí"
+        "personId": "1641751",
+        "sourceId": "ssh-6471064f180d8c1e2ab5832f",
+        "playerName": "Arthur Kaluma",
+        "sourceName": "Sports Stuff Hub"
       }
     ],
     "failures": [],
@@ -11527,10 +11551,6 @@
       {
         "personId": "1642461",
         "name": "Spencer Jones"
-      },
-      {
-        "personId": "1641751",
-        "name": "Arthur Kaluma"
       },
       {
         "personId": "1643627",

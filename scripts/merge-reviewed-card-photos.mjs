@@ -174,11 +174,24 @@ export const SOURCE_POLICIES = Object.freeze({
     imagePath: /^\/s\/files\/1\/0591\/5364\/5732\/files\/(?:front-2025-06-14T121446\.024|back-2025-06-14T121443\.088)\.jpg$/,
     id: /^mk-10256654303396$/,
   }),
+  "Sports Stuff Hub": Object.freeze({
+    docs: "https://www.sportsstuffhub.com/our-story",
+    sourceHost: "www.sportsstuffhub.com",
+    sourcePath: /^\/cardshop\/p\/2022-23-leaf-vivid-arthur-kaluma-inside-painting-autographs-ip-ak1$/,
+    imageHosts: Object.freeze(["images.squarespace-cdn.com"]),
+    imagePath: /^\/content\/v1\/5fe807f45f85887630f85ece\/\d{13}-[A-Z0-9]{20}\/Arthur\+Kaluma\+Leaf\+Vivid\+Inside\+Painting\+Auto\+White\+[FB]\.JPG$/,
+    id: /^ssh-6471064f180d8c1e2ab5832f$/,
+  }),
 });
 
 // These stores use opaque image names unrelated to their product IDs.
 // Bind the front and back to the inspected listing, including the printed number.
 const reviewedPairs = new Map([
+  // The back shows both IP-AK1 (checklist number) and 5/25 (copy number).
+  ["ssh-6471064f180d8c1e2ab5832f", ["1641751", 2022, "IP-AK1",
+    "/cardshop/p/2022-23-leaf-vivid-arthur-kaluma-inside-painting-autographs-ip-ak1",
+    "/content/v1/5fe807f45f85887630f85ece/1685128812202-G8GNFX2QFR5JQ4S656RJ/Arthur+Kaluma+Leaf+Vivid+Inside+Painting+Auto+White+F.JPG",
+    "/content/v1/5fe807f45f85887630f85ece/1685128815922-WQ8JSQTD1BJAJOXBVKFF/Arthur+Kaluma+Leaf+Vivid+Inside+Painting+Auto+White+B.JPG"]],
   // The seller copied a URL slug from another card. The title and both
   // scans on product 10256654303396 identify Tamar Bates, printed #39.
   ["mk-10256654303396", ["1642926", 2021, "39",
@@ -373,9 +386,15 @@ export function validateCandidate(row, roster, now = new Date().toISOString()) {
        row.autographed || row.grade != null || row.gradingCompany != null)) {
     reject("source-id-mismatch", "Unexpected MK Cards checklist entry or variant");
   }
+  if (sourceName === "Sports Stuff Hub" &&
+      (title !== "2022-23 Leaf Vivid Arthur Kaluma Inside Painting Autographs #IP-AK1" ||
+       row.set !== "Leaf Vivid Inside Painting Autographs" || row.parallel !== "White" ||
+       row.autographed !== true || row.grade != null || row.gradingCompany != null)) {
+    reject("source-id-mismatch", "Unexpected identity or variant for the Kaluma autograph");
+  }
   if (reviewedPairs.has(sourceId) || [
     "Tradenatics", "Taliko", "Cardora", "Aloha Card Shop", "Cardsnation.cz", "CardEmpire",
-    "Big Apple Collects", "Hobby House London", "Card Hunter Collectibles",
+    "Big Apple Collects", "Hobby House London", "Card Hunter Collectibles", "Sports Stuff Hub",
   ].includes(sourceName)) {
     const expected = reviewedPairs.get(sourceId);
     const pair = [personId, year, cardNumber, sourceUrl.pathname, new URL(imageUrl).pathname,

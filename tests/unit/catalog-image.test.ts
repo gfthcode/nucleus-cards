@@ -63,6 +63,22 @@ afterEach(() => {
 });
 
 describe("catalogue photo lookup", () => {
+  it("finds the reviewed Leaf photograph with or without the manufacturer in the series", async () => {
+    const fields = {
+      brand: "Leaf", set: "Vivid Inside Painting Autographs", year: "2022", cardNumber: "IP-AK1",
+    };
+    const response = await query("亚瑟·卡卢马", fields);
+    expect(response.status).toBe(200);
+    expect((await response.json()).image).toMatchObject({
+      sourceName: "Sports Stuff Hub", cardId: "photo-ssh-6471064f180d8c1e2ab5832f",
+    });
+    expect(searchActiveEbayListings).not.toHaveBeenCalled();
+    const card = { playerName: "Arthur Kaluma", ...fields, year: 2022 };
+    expect(findReviewedImage({ ...card, setName: "Leaf " + fields.set })).not.toBeNull();
+    expect(findReviewedImage({ ...card, setName: "Topps " + fields.set })).toBeNull();
+    expect(findReviewedImage({ ...card, cardNumber: "5" })).toBeNull();
+  });
+
   it("uses bilingual identities and strict card numbers before any outgoing request", async () => {
     const source = external([]);
     expect(resolveCardPlayer("SGA")).toBe("Shai Gilgeous-Alexander");

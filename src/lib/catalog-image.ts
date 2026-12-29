@@ -61,7 +61,7 @@ const series = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 const product = (s: string) =>
-  series(s).replace(/^(?:panini|topps|upper deck|fleer) /, "");
+  series(s).replace(/^(?:panini|topps|upper deck|fleer|leaf) /, "");
 const number = (s: string) => s.trim().replace(/^#/, "").toUpperCase();
 
 export function matchesCardFields(query: CardQuery, card: Fields) {

@@ -7,12 +7,15 @@ import { useI18n } from "@/i18n/client";
 import {
   aliases,
   matchesCardQuery,
+  matchPlayerNumber,
   normalizeSearch,
+  playerLeadHref,
+  type PlayerNumbers,
 } from "@/lib/market-browser";
 import { displayPlayerName } from "@/i18n/display-names";
 import styles from "@/app/teams/teams.module.css";
 
-export type RosterItem = {
+export type RosterItem = PlayerNumbers & {
   id: string;
   name: string;
   displayNameZh: string;
@@ -21,7 +24,6 @@ export type RosterItem = {
   teamNameZh: string;
   position: string;
   cardId?: string;
-  number?: string;
 };
 
 export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
@@ -33,7 +35,6 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
     () =>
       entries.map((p) => ({
         p,
-        number: normalizeSearch(p.number ?? "").replaceAll(" ", ""),
         text: normalizeSearch(
           [
             p.name,
@@ -48,14 +49,17 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
     [entries],
   );
   const matches = matchesCardQuery(query);
-  const visible = searchIndex.filter(
-    (row) =>
-      (scope === "all" ||
-        (scope === "photos" && row.p.cardId) ||
-        (scope === "missing" && !row.p.cardId) ||
-        (scope === "leads" && row.p.number)) &&
-      matches(row),
-  );
+  const visible = searchIndex.flatMap(({ p, text }) => {
+    if (
+      (scope === "photos" && !p.cardId) ||
+      (scope === "missing" && p.cardId) ||
+      (scope === "leads" && !p.number) ||
+      (scope === "issuer" && !p.hasChecklist)
+    )
+      return [];
+    const hit = matchPlayerNumber(p, text, matches);
+    return hit ? [hit] : [];
+  });
   return (
     <section
       className={styles.directory}
@@ -92,6 +96,9 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
             <option value="leads">
               {en ? "With card leads" : "有卡号线索"}
             </option>
+            <option value="issuer">
+              {en ? "Topps checklists" : "有 Topps 发行清单"}
+            </option>
           </select>
         </div>
       </div>
@@ -101,9 +108,9 @@ export function RosterBrowser({ entries }: { entries: RosterItem[] }) {
           tabIndex={0}
           aria-label={en ? "Matching players" : "匹配球员"}
         >
-          {visible.map(({ p }) => (
+          {visible.map((p) => (
             <li key={p.id}>
-              <Link prefetch={false} href={"/players/" + p.id}>
+              <Link prefetch={false} href={playerLeadHref(p)}>
                 <b>{displayPlayerName(p, locale)}</b>
                 <small>
                   {p.team} · {p.position}

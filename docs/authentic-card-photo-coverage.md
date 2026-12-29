@@ -20,6 +20,10 @@
 
 [线索清单](../src/data/card-photo-leads.json) 按 NBA 球员 ID 和英文姓名同时匹配。19 条开卡追踪链接中有 10 条另附原帖，外站可能要求登录。链接仅供查证，不加载第三方帖子内容，不作为实物图、交易、价格或评级记录。补入实物图时同步移除该球员的线索，再核对覆盖统计。
 
+2026-12-29 对照 [6 份 Topps 发行清单](../src/data/card-issuer-checklists.json)，确认 27 条原有卡号，另为 7 人补充 18 个不同卡号。合计 28 名球员的 45 条记录可以直接打开原始 PDF 对应页。部分 PDF 阅读器会从第一页打开，可按链接上的页码定位。以球员、系列、球队和卡号共同识别，清单本身不能证明实拍、平行版、评级或成交。
+
+例如 [#BV-31](https://nucleus-cards.vercel.app/market?q=%23BV-31) 是 Cormac Ryan 的 Oklahoma City Blue 卡，[#DPA-CR](https://nucleus-cards.vercel.app/market?q=%23DPA-CR) 对应 Milwaukee Bucks。按姓名搜索只展示一名球员，按卡号搜索会先展示该版本及其出处。覆盖接口的 `research` 统计只涉及待补图名单，`missingPlayers[].references` 列出该球员的全部候选卡。没有核对到卡号时返回空数组。
+
 中文姓名使用站内译名和音译，可能与其他媒体的译法不同。[译名表](../src/i18n/player-names-zh.ts) 按 NBA 球员 ID 关联。英文原名保留在球员目录和单卡详情中，切换语言不会修改卡号、原始来源或球员身份。
 
 ## 来源

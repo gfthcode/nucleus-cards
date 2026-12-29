@@ -288,6 +288,9 @@ test("unphotographed players have separate, numbered research links", async ({
   await suggestions.filter({ hasText: "Brooklyn Nets" }).click();
   const reference = page.getByTestId("card-reference");
   await expect(reference).toContainText("#DPA-CJ");
+  await expect(
+    reference.getByRole("link", { name: /Topps 发行清单 · 第 26 页/ }),
+  ).toHaveAttribute("href", /#page=26$/);
   await expect(reference).toContainText("待补实物图");
   await expect(
     page.getByRole("link", { name: "查看球队卡片" }),
@@ -308,6 +311,52 @@ test("unphotographed players have separate, numbered research links", async ({
   await expect(
     reference.getByRole("link", { name: /Instagram/ }),
   ).toHaveAttribute("href", /^https:\/\/www\.instagram\.com\/p\//);
+  await expect(
+    reference.getByRole("link", { name: /Topps checklist · p\. 25/ }),
+  ).toHaveAttribute("href", /#page=25$/);
+});
+
+test("alternative card numbers keep the selected reference across navigation", async ({
+  page,
+}) => {
+  await open(page, "/market?q=%23BV-31");
+  const suggestion = page.getByTestId("awaiting-players").getByRole("link");
+  await expect(suggestion).toHaveCount(1);
+  await expect(suggestion).toContainText("Oklahoma City Blue");
+  await expect(suggestion).toContainText("#BV-31");
+  await suggestion.click();
+  const ref = page.getByTestId("card-reference");
+  await expect(ref.locator("strong")).toContainText("#BV-31");
+  await expect(ref.getByRole("link", { name: /第 3 页/ })).toHaveAttribute(
+    "href",
+    /#page=3$/,
+  );
+  await expect(ref.locator("img")).toHaveCount(0);
+  await ref.locator("summary").click();
+  await expect(ref.locator("li")).toHaveCount(2);
+  await expect(ref.locator("li").filter({ hasText: "#DPA-CR" })).toContainText(
+    "Milwaukee Bucks",
+  );
+  await page.reload();
+  await expect(ref.locator("strong")).toContainText("#BV-31");
+  await open(page, "/teams#players");
+  await page.locator("#players select").selectOption("issuer");
+  await page.locator("#players input").fill("#DPA-CR");
+  const result = page.locator("#players li");
+  await expect(result).toHaveCount(1);
+  await expect(result).toContainText("#DPA-CR");
+  await result.getByRole("link").click();
+  await expect(ref.locator("strong")).toContainText("#DPA-CR");
+  await expect(ref.getByRole("link", { name: /第 27 页/ })).toHaveAttribute(
+    "href",
+    /#page=27$/,
+  );
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(ref.locator("summary")).toHaveText("Other cards to check · 2");
+  await expect(ref.locator("strong")).toContainText("#DPA-CR");
+  await expect(
+    ref.getByRole("link", { name: /Topps checklist/ }),
+  ).toHaveAttribute("href", /#page=27$/);
 });
 
 test("keyboard global search updates an already open catalogue", async ({

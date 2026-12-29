@@ -14,7 +14,7 @@ import {
 } from "@/lib/demo-data";
 import { getCourtMatchPlayerContext } from "@/lib/courtmatch-context";
 import { toMarketRow, type MissingPlayer } from "@/lib/market-browser";
-import { getPhotoLead } from "@/lib/card-photo-leads";
+import { photoLeadIndex } from "@/lib/card-photo-leads";
 import { photoCatalogSnapshot } from "@/lib/public-card-catalog";
 import styles from "./market.module.css";
 
@@ -43,14 +43,12 @@ const missing: MissingPlayer[] = officialRosterRecords
   .filter((player) => !photographed.has("nba-" + player.personId))
   .map(({ name, personId, teamAbbreviation }) => {
     const id = "nba-" + personId;
-    const lead = getPhotoLead(id, name);
     return {
       id,
       name,
       displayNameZh: getPlayer(id)?.displayNameZh ?? name,
       team: teamAbbreviation,
-      number: lead?.number,
-      cardTeam: lead?.cardTeam,
+      ...photoLeadIndex(id, name),
     };
   });
 const leadCount = missing.filter((p) => p.number).length;

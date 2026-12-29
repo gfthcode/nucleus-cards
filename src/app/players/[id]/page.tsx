@@ -38,8 +38,10 @@ export async function generateMetadata({
 
 export default async function PlayerPage({
   params,
+  searchParams,
 }: PageProps<"/players/[id]">) {
   const { id } = await params;
+  const { lead } = await searchParams;
   const player = getPlayer(id);
   if (!player) notFound();
   const team = player.currentTeamId ? getTeam(player.currentTeamId) : undefined;
@@ -50,7 +52,12 @@ export default async function PlayerPage({
   const context = getCourtMatchPlayerContext(player.name, player.id);
   return (
     <main className="page-shell inner-page">
-      <PlayerProfileHero player={player} team={team} lead={related[0]} />
+      <PlayerProfileHero
+        player={player}
+        team={team}
+        lead={related[0]}
+        selectedNumber={typeof lead === "string" ? lead : undefined}
+      />
       <PlayerTerminalTabs
         key={player.id}
         player={player}

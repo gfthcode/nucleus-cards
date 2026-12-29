@@ -3,22 +3,65 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { CardVisual } from "@/components/card-visual";
 import { PlayerCohortBadges } from "@/components/player-cohort-badges";
 import { rosterUpdatedAt } from "@/lib/demo-data";
-import { getPhotoLead } from "@/lib/card-photo-leads";
+import { getCardReferences, type CardReference } from "@/lib/card-photo-leads";
 import { getLocale } from "@/i18n/server";
 import { displayPlayerName, displayTeamName } from "@/i18n/display-names";
 import type { Card, Player, Team } from "@/types/domain";
 import styles from "./player-profile-hero.module.css";
 
-function ChecklistReference({
+function ReferenceSources({
   reference,
   en,
 }: {
-  reference: NonNullable<ReturnType<typeof getPhotoLead>>;
+  reference: CardReference;
   en: boolean;
 }) {
-  const { series, number, cardTeam, sourceUrl, trackerUrl, postUrl } =
-    reference;
-  const source = new URL(sourceUrl).hostname.replace(/^www\./, "");
+  const { issuerUrl, page, sourceUrl, trackerUrl, postUrl } = reference;
+  return (
+    <div className={styles.sources}>
+      {issuerUrl && (
+        <a href={issuerUrl} target="_blank" rel="noopener noreferrer">
+          {en
+            ? "Topps checklist · p. " + page
+            : "Topps 发行清单 · 第 " + page + " 页"}{" "}
+          ↗
+        </a>
+      )}
+      {sourceUrl && (
+        <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
+          {new URL(sourceUrl).hostname.replace(/^www\./, "")} ↗
+        </a>
+      )}
+      {trackerUrl && (
+        <a href={trackerUrl} target="_blank" rel="noopener noreferrer">
+          {trackerUrl.endsWith("#proof")
+            ? en
+              ? "Collector photo"
+              : "原站实拍"
+            : en
+              ? "Pull tracker"
+              : "开卡记录"}{" "}
+          ↗
+        </a>
+      )}
+      {postUrl && (
+        <a href={postUrl} target="_blank" rel="noopener noreferrer">
+          {en ? "Instagram post" : "Instagram 原帖"} ↗
+        </a>
+      )}
+    </div>
+  );
+}
+
+function ChecklistReference({
+  references,
+  en,
+}: {
+  references: CardReference[];
+  en: boolean;
+}) {
+  const [reference, ...others] = references;
+  const { series, number, cardTeam } = reference;
   return (
     <div className={styles.signal} data-testid="card-reference">
       <span className={styles.kicker}>
@@ -45,28 +88,25 @@ function ChecklistReference({
           ? "Use these sources to identify the card. We have no verified photo or sale on file."
           : "以下出处可用于查找这张卡。本站暂未收录实物图或核实成交。"}
       </p>
-      <div className={styles.sources}>
-        <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
-          {source} ↗
-        </a>
-        {trackerUrl && (
-          <a href={trackerUrl} target="_blank" rel="noopener noreferrer">
-            {trackerUrl.endsWith("#proof")
-              ? en
-                ? "Collector photo"
-                : "原站实拍"
-              : en
-                ? "Pull tracker"
-                : "开卡记录"}{" "}
-            ↗
-          </a>
-        )}
-        {postUrl && (
-          <a href={postUrl} target="_blank" rel="noopener noreferrer">
-            {en ? "Instagram post" : "Instagram 原帖"} ↗
-          </a>
-        )}
-      </div>
+      <ReferenceSources reference={reference} en={en} />
+      {others.length > 0 && (
+        <details className={styles.alternatives}>
+          <summary>
+            {en ? "Other cards to check" : "其他卡号线索"} · {others.length}
+          </summary>
+          <ul>
+            {others.map((row) => (
+              <li lang="en" key={row.number}>
+                <b className={styles.number}>#{row.number}</b> {row.series}
+                {row.cardTeam && <p>{row.cardTeam}</p>}
+                <div lang={en ? "en" : "zh-CN"}>
+                  <ReferenceSources reference={row} en={en} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
@@ -75,15 +115,19 @@ export async function PlayerProfileHero({
   player,
   team,
   lead,
+  selectedNumber,
 }: {
   player: Player;
   team?: Team;
   lead?: Card;
+  selectedNumber?: string;
 }) {
   const locale = await getLocale();
   const en = locale === "en";
   const name = displayPlayerName(player, locale);
-  const reference = !lead && getPhotoLead(player.id, player.name);
+  const references = lead
+    ? []
+    : getCardReferences(player.id, player.name, selectedNumber);
   const priced = lead?.latestSaleCny != null;
   const change = lead?.change30d;
   const market = lead
@@ -141,8 +185,8 @@ export async function PlayerProfileHero({
           )}
         </div>
       </div>
-      {reference ? (
-        <ChecklistReference reference={reference} en={en} />
+      {references.length ? (
+        <ChecklistReference references={references} en={en} />
       ) : (
         <div className={styles.signal}>
           <span className={styles.kicker}>

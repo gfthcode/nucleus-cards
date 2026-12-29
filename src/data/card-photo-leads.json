@@ -14,7 +14,22 @@
     "cardTeam": "Orlando Magic",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/alex-morales-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/alex-morales/",
-    "postUrl": "https://www.instagram.com/p/DbzAPHKRFhI/"
+    "postUrl": "https://www.instagram.com/p/DbzAPHKRFhI/",
+    "alternatives": [
+      {
+        "series": "2024–25 Topps G League Basketball",
+        "number": "59",
+        "cardTeam": "Osceola Magic",
+        "issuer": {
+          "sheet": "gLeague24",
+          "page": 2
+        }
+      }
+    ],
+    "issuer": {
+      "sheet": "debut25",
+      "page": 26
+    }
   },
   {
     "personId": "1630264",
@@ -29,7 +44,11 @@
     "series": "2023–24 Topps G League Basketball",
     "number": "31",
     "cardTeam": "Grand Rapids Gold",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/au-diese-toney-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/au-diese-toney-cards",
+    "issuer": {
+      "sheet": "gLeague23",
+      "page": 1
+    }
   },
   {
     "personId": "1643016",
@@ -38,7 +57,11 @@
     "number": "DPA-BM",
     "cardTeam": "Utah Jazz",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/bez-mbeng-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/bez-mbeng/"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/bez-mbeng/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 26
+    }
   },
   {
     "personId": "1642396",
@@ -47,7 +70,31 @@
     "number": "DPA-BH",
     "cardTeam": "Utah Jazz",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/blake-hinson-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/blake-hinson/"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/blake-hinson/",
+    "alternatives": [
+      {
+        "series": "2024–25 Topps G League Basketball · Base Cards Chrome Variation",
+        "number": "BV-46",
+        "cardTeam": "Santa Cruz Warriors",
+        "issuer": {
+          "sheet": "gLeague24",
+          "page": 3
+        }
+      },
+      {
+        "series": "2024–25 Topps G League Basketball · Autograph Cards",
+        "number": "AU-BH",
+        "cardTeam": "Santa Cruz Warriors",
+        "issuer": {
+          "sheet": "gLeague24",
+          "page": 6
+        }
+      }
+    ],
+    "issuer": {
+      "sheet": "debut25",
+      "page": 26
+    }
   },
   {
     "personId": "1643624",
@@ -65,7 +112,11 @@
     "cardTeam": "Phoenix Suns",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/cj-huntley-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/cj-huntley/",
-    "postUrl": "https://www.instagram.com/p/DcQrMgFG_Y7/"
+    "postUrl": "https://www.instagram.com/p/DcQrMgFG_Y7/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1643052",
@@ -74,7 +125,11 @@
     "number": "DPA-CJ",
     "cardTeam": "Brooklyn Nets",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/chaney-johnson-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/chaney-johnson/#proof"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/chaney-johnson/#proof",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 26
+    }
   },
   {
     "personId": "1643024",
@@ -84,7 +139,11 @@
     "cardTeam": "Los Angeles Lakers",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/chris-manon-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/chris-manon/",
-    "postUrl": "https://www.instagram.com/p/DcJYzjCEdRi/"
+    "postUrl": "https://www.instagram.com/p/DcJYzjCEdRi/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 25
+    }
   },
   {
     "personId": "1642959",
@@ -94,7 +153,11 @@
     "cardTeam": "Oklahoma City Thunder",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/chris-youngblood-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/chris-youngblood/",
-    "postUrl": "https://www.instagram.com/p/DbwVEOlRm39/"
+    "postUrl": "https://www.instagram.com/p/DbwVEOlRm39/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 25
+    }
   },
   {
     "personId": "1642935",
@@ -104,7 +167,11 @@
     "cardTeam": "Toronto Raptors",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/chucky-hepburn-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/chucky-hepburn/",
-    "postUrl": "https://www.instagram.com/p/Db13VtdxG1y/"
+    "postUrl": "https://www.instagram.com/p/Db13VtdxG1y/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 25
+    }
   },
   {
     "personId": "1642504",
@@ -112,7 +179,27 @@
     "series": "2026–27 Topps Chrome Basketball",
     "number": "127",
     "cardTeam": "Milwaukee Bucks",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/cormac-ryan-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/cormac-ryan-cards",
+    "alternatives": [
+      {
+        "series": "2024–25 Topps G League Basketball · Base Cards Chrome Variation",
+        "number": "BV-31",
+        "cardTeam": "Oklahoma City Blue",
+        "issuer": {
+          "sheet": "gLeague24",
+          "page": 3
+        }
+      },
+      {
+        "series": "2025–26 Topps Chrome Update · NBA Debut Patch Autographs",
+        "number": "DPA-CR",
+        "cardTeam": "Milwaukee Bucks",
+        "issuer": {
+          "sheet": "debut25",
+          "page": 27
+        }
+      }
+    ]
   },
   {
     "personId": "1642938",
@@ -122,7 +209,11 @@
     "cardTeam": "Denver Nuggets",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/curtis-jones-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/curtis-jones/",
-    "postUrl": "https://www.instagram.com/p/Db72SWMn4Dp/"
+    "postUrl": "https://www.instagram.com/p/Db72SWMn4Dp/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 25
+    }
   },
   {
     "personId": "1643120",
@@ -155,7 +246,11 @@
     "cardTeam": "Sacramento Kings",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/dylan-cardwell-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/dylan-cardwell/",
-    "postUrl": "https://www.instagram.com/p/DbtmwA4RQ-F/"
+    "postUrl": "https://www.instagram.com/p/DbtmwA4RQ-F/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 25
+    }
   },
   {
     "personId": "1641989",
@@ -163,7 +258,11 @@
     "series": "2023–24 Topps G League Basketball",
     "number": "59",
     "cardTeam": "Ontario Clippers",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/elijah-harkless-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/elijah-harkless-cards",
+    "issuer": {
+      "sheet": "gLeague23",
+      "page": 2
+    }
   },
   {
     "personId": "1643640",
@@ -194,7 +293,11 @@
     "number": "DPA-HGR",
     "cardTeam": "Utah Jazz",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/hayden-gray-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/hayden-gray/"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/hayden-gray/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1629312",
@@ -224,7 +327,22 @@
     "series": "2024–25 Topps G League Basketball",
     "number": "89",
     "cardTeam": "Texas Legends",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/jamarion-sharp-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/jamarion-sharp-cards",
+    "issuer": {
+      "sheet": "gLeague24",
+      "page": 2
+    },
+    "alternatives": [
+      {
+        "series": "2024–25 Topps G League Basketball · Take It to the Rack",
+        "number": "TB-3",
+        "cardTeam": "Texas Legends",
+        "issuer": {
+          "sheet": "gLeague24",
+          "page": 5
+        }
+      }
+    ]
   },
   {
     "personId": "1629600",
@@ -232,7 +350,11 @@
     "series": "2024–25 Topps G League Basketball",
     "number": "10",
     "cardTeam": "Delaware Blue Coats",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/jarron-cumberland-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/jarron-cumberland-cards",
+    "issuer": {
+      "sheet": "gLeague24",
+      "page": 1
+    }
   },
   {
     "personId": "1629750",
@@ -249,7 +371,11 @@
     "number": "DPA-JK",
     "cardTeam": "Portland Trail Blazers",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/jayson-kent-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/jayson-kent/"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/jayson-kent/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1631219",
@@ -257,7 +383,11 @@
     "series": "2024–25 Topps G League Basketball",
     "number": "14",
     "cardTeam": "Capital City Go-Go",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/john-butler-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/john-butler-cards",
+    "issuer": {
+      "sheet": "gLeague24",
+      "page": 1
+    }
   },
   {
     "personId": "1642967",
@@ -267,7 +397,11 @@
     "cardTeam": "Dallas Mavericks",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/john-poulakidas-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/john-poulakidas/",
-    "postUrl": "https://www.instagram.com/p/Dbs-tHftmxJ/"
+    "postUrl": "https://www.instagram.com/p/Dbs-tHftmxJ/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1643740",
@@ -283,7 +417,11 @@
     "number": "DPA-KRI",
     "cardTeam": "Washington Wizards",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/kadary-richmond-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/kadary-richmond/"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/kadary-richmond/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1643564",
@@ -307,7 +445,11 @@
     "number": "DPA-MSI",
     "cardTeam": "Brooklyn Nets",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/malachi-smith-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/malachi-smith/"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/malachi-smith/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1643576",
@@ -323,7 +465,85 @@
     "series": "2024–25 Bowman University Best Basketball",
     "number": "55",
     "cardTeam": "Ohio State",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/meechie-johnson-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/meechie-johnson-cards",
+    "issuer": {
+      "sheet": "best24",
+      "page": 2
+    },
+    "alternatives": [
+      {
+        "series": "2024–25 Bowman University Best Basketball · Best of 2024 Autographs",
+        "number": "B24-MJ",
+        "cardTeam": "Ohio State",
+        "issuer": {
+          "sheet": "best24",
+          "page": 7
+        }
+      },
+      {
+        "series": "2024–25 Bowman University Best Basketball · ISO Signatures",
+        "number": "ISO-MJ",
+        "cardTeam": "Ohio State",
+        "issuer": {
+          "sheet": "best24",
+          "page": 8
+        }
+      },
+      {
+        "series": "2024–25 Bowman University Chrome Basketball",
+        "number": "54",
+        "cardTeam": "Ohio State",
+        "issuer": {
+          "sheet": "chromeU24",
+          "page": 2
+        }
+      },
+      {
+        "series": "2024–25 Bowman University Chrome Basketball · Campus Visit Autographs",
+        "number": "CVA-MJ",
+        "cardTeam": "Ohio State",
+        "issuer": {
+          "sheet": "chromeU24",
+          "page": 12
+        }
+      },
+      {
+        "series": "2024–25 Bowman University Chrome Basketball · Course Load Autographs",
+        "number": "CLA-MJ",
+        "cardTeam": "Ohio State",
+        "issuer": {
+          "sheet": "chromeU24",
+          "page": 13
+        }
+      },
+      {
+        "series": "2024–25 Bowman University Chrome Basketball · Campus Dorm Signatures",
+        "number": "CDS-MJ",
+        "cardTeam": "Ohio State",
+        "issuer": {
+          "sheet": "chromeU24",
+          "page": 14
+        }
+      },
+      {
+        "series": "2024–25 Bowman University Chrome Basketball · Sapphire Selections Autographs",
+        "number": "SSA-MJ",
+        "cardTeam": "Ohio State",
+        "issuer": {
+          "sheet": "chromeU24",
+          "page": 14
+        }
+      },
+      {
+        "series": "2024–25 Bowman University Chrome Basketball · Final Exam Autographs",
+        "number": "FEA-MJ",
+        "cardTeam": "Ohio State",
+        "issuer": {
+          "sheet": "chromeU24",
+          "page": 15
+        }
+      }
+    ]
   },
   {
     "personId": "1642369",
@@ -340,7 +560,11 @@
     "cardTeam": "Dallas Mavericks",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/moussa-cisse-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/moussa-cisse/",
-    "postUrl": "https://www.instagram.com/p/Dc_0pprmvjY/"
+    "postUrl": "https://www.instagram.com/p/Dc_0pprmvjY/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 26
+    }
   },
   {
     "personId": "1642957",
@@ -355,7 +579,31 @@
     "series": "2025–26 Bowman Basketball",
     "number": "BPP-62",
     "cardTeam": "Northwestern",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/nick-martinelli-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/nick-martinelli-cards",
+    "issuer": {
+      "sheet": "bowman25",
+      "page": 11
+    },
+    "alternatives": [
+      {
+        "series": "2025–26 Bowman Basketball · Chrome Prospects",
+        "number": "BCP-62",
+        "cardTeam": "Northwestern",
+        "issuer": {
+          "sheet": "bowman25",
+          "page": 13
+        }
+      },
+      {
+        "series": "2025–26 Bowman Basketball · Chrome Prospect Autograph",
+        "number": "CPA-NM",
+        "cardTeam": "Northwestern",
+        "issuer": {
+          "sheet": "bowman25",
+          "page": 16
+        }
+      }
+    ]
   },
   {
     "personId": "1643761",
@@ -371,7 +619,11 @@
     "number": "DPA-PSA",
     "cardTeam": "Oklahoma City Thunder",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/payton-sandfort-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/payton-sandfort/"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/payton-sandfort/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1643772",
@@ -401,7 +653,11 @@
     "number": "DPA-SPE",
     "cardTeam": "LA Clippers",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/sean-pedulla-cards",
-    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/sean-pedulla/"
+    "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/sean-pedulla/",
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1642461",
@@ -417,7 +673,11 @@
     "series": "2024–25 Topps G League Basketball",
     "number": "26",
     "cardTeam": "Motor City Cruise",
-    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/tolu-smith-cards"
+    "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/tolu-smith-cards",
+    "issuer": {
+      "sheet": "gLeague24",
+      "page": 1
+    }
   },
   {
     "personId": "1641998",
@@ -434,7 +694,31 @@
     "cardTeam": "Cleveland Cavaliers",
     "sourceUrl": "https://www.cardchecklisthq.com/players/basketball/tristan-enaruna-cards",
     "trackerUrl": "https://www.breakinganalytics.com/has-it-been-pulled/nba-debut-patch/tristan-enaruna/",
-    "postUrl": "https://www.instagram.com/p/Db-_SJZxVVz/"
+    "postUrl": "https://www.instagram.com/p/Db-_SJZxVVz/",
+    "alternatives": [
+      {
+        "series": "2024–25 Topps G League Basketball · Base Cards Chrome Variation",
+        "number": "BV-26",
+        "cardTeam": "Maine Celtics",
+        "issuer": {
+          "sheet": "gLeague24",
+          "page": 3
+        }
+      },
+      {
+        "series": "2024–25 Topps G League Basketball · Take It to the Rack",
+        "number": "TB-1",
+        "cardTeam": "Maine Celtics",
+        "issuer": {
+          "sheet": "gLeague24",
+          "page": 5
+        }
+      }
+    ],
+    "issuer": {
+      "sheet": "debut25",
+      "page": 27
+    }
   },
   {
     "personId": "1643620",

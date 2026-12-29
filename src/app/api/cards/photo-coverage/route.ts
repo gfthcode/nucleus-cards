@@ -1,10 +1,19 @@
 import { NextResponse } from "next/server";
 import { officialRosterRecords, publicPhotoCards } from "@/lib/demo-data";
 import { photoCatalogSnapshot } from "@/lib/public-card-catalog";
+import { getCardReferences } from "@/lib/card-photo-leads";
 import roster from "@/data/nba-official-roster.json";
 
 export function GET() {
   const found = new Set(publicPhotoCards.map((card) => card.playerId));
+  const missingPlayers = officialRosterRecords
+    .filter((p) => !found.has(`nba-${p.personId}`))
+    .map(({ personId, name, teamAbbreviation }) => ({
+      personId,
+      name,
+      team: teamAbbreviation,
+      references: getCardReferences("nba-" + personId, name),
+    }));
   const bySource = new Map<string, number>();
   for (const card of publicPhotoCards) {
     const label = card.photoEvidence?.sourceName;
@@ -31,13 +40,16 @@ export function GET() {
       catalogueUpdatedAt: photoCatalogSnapshot.fetchedAt,
       noInventedCardNumbers: true,
       generatedImagesCountedAsPhotos: 0,
-      missingPlayers: officialRosterRecords
-        .filter((p) => !found.has(`nba-${p.personId}`))
-        .map((p) => ({
-          personId: p.personId,
-          name: p.name,
-          team: p.teamAbbreviation,
-        })),
+      research: {
+        playersWithLeads: missingPlayers.filter((p) => p.references.length)
+          .length,
+        playersWithIssuerChecklist: missingPlayers.filter((p) =>
+          p.references.some((r) => r.issuerUrl),
+        ).length,
+        references: missingPlayers.reduce((n, p) => n + p.references.length, 0),
+        note: "Unphotographed players only. References do not establish a photograph or sale.",
+      },
+      missingPlayers,
     },
     { headers: { "Cache-Control": "public, s-maxage=300" } },
   );

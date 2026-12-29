@@ -66,6 +66,8 @@
 }
 .signal {
   display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
   gap: 9px;
   border-left: 1px solid var(--edge);
   padding-left: 22px;
@@ -88,6 +90,29 @@
 }
 .sources a {
   padding: 9px 0;
+}
+.alternatives {
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.alternatives summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--focus);
+}
+.alternatives ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.alternatives li {
+  border-top: 1px solid var(--edge);
+  padding: 12px 0 2px;
+}
+.alternatives b {
+  font-family: var(--font-mono);
+  margin-right: 5px;
 }
 .card {
   text-align: center;

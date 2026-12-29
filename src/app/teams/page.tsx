@@ -14,7 +14,7 @@ import {
   teams,
 } from "@/lib/demo-data";
 import { RosterBrowser } from "@/components/roster-browser";
-import { getPhotoLead } from "@/lib/card-photo-leads";
+import { photoLeadIndex } from "@/lib/card-photo-leads";
 import styles from "./teams.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,9 +44,7 @@ const entries = officialRosterRecords
         teamNameZh: team.name,
         position: player.position,
         cardId: photos.get(player.id),
-        number: photos.has(player.id)
-          ? undefined
-          : getPhotoLead(player.id, player.name)?.number,
+        ...(!photos.has(player.id) && photoLeadIndex(player.id, player.name)),
       },
     ];
   })

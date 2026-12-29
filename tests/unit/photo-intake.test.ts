@@ -104,6 +104,44 @@ describe("reviewed photo intake identity and provenance", () => {
     expect(original.backImageUrl).toBeNull();
   });
 
+  it("binds the Krejčí front to the right archive cell without inventing its parallel", () => {
+    const row = photos.records.find((r) => r.sourceId === "saz-4a-krejci")!;
+    expect(validateCandidate(row, directory, photos.fetchedAt)).toMatchObject({
+      personId: "1630249", year: 2021, playerName: "Vít Krejčí",
+      cardNumber: "NPS-VIT", autographed: true, parallel: null, backImageUrl: null,
+    });
+    for (const changed of [
+      { imageUrl: row.imageUrl.replace("4a%20Krejci", "3a%20Satoransky") },
+      { imageUrl: row.imageUrl.replace("www.autogramy-sport.cz", "example.com") },
+      { title: row.title + " Silver" },
+      { parallel: "Silver" },
+      { autographed: false },
+      { backImageUrl: row.imageUrl },
+    ]) {
+      expect(() => validateCandidate({ ...row, ...changed }, directory, photos.fetchedAt)).toThrow();
+    }
+  });
+
+  it("uses the inspected Bates pair and product ID even though the seller reused a different slug", () => {
+    const row = photos.records.find((r) => r.sourceId === "mk-10256654303396")!;
+    expect(validateCandidate(row, directory, photos.fetchedAt)).toMatchObject({
+      personId: "1642926", playerName: "Tamar Bates", year: 2021,
+      cardNumber: "39", set: "Bowman Chrome University", parallel: "Pink Refractor",
+    });
+    for (const changed of [
+      { sourceUrl: row.sourceUrl.replace("ousmane-dieng", "tamar-bates") },
+      { backImageUrl: row.imageUrl },
+      { backImageUrl: null },
+      { imageUrl: row.backImageUrl, backImageUrl: row.imageUrl },
+      { title: row.title.replace("Pink", "Blue") },
+      { parallel: "Blue Refractor" },
+      { autographed: true },
+      { grade: "10" },
+    ]) {
+      expect(() => validateCandidate({ ...row, ...changed }, directory, photos.fetchedAt)).toThrow();
+    }
+  });
+
   it("binds the single published Quenton Jackson front to its athlete and checklist entry", () => {
     const row = photos.records.find((r) => r.sourceId === "hh-4641")!;
     expect(validateCandidate(row, directory, photos.fetchedAt)).toMatchObject({

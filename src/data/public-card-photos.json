@@ -1,5 +1,5 @@
 {
-  "source": "Collector Crypt, CardPricer, Phygitals, HobbyScan, Grumpy Dad Cards, Singlecards.eu, Tradenatics, Taliko, Cardora, Sammelgeist, Aloha Card Shop, Cardsnation.cz, CardEmpire, Big Apple Collects, Hobby House London, Card Hunter Collectibles and Hoops Hobby public sources",
+  "source": "Collector Crypt, CardPricer, Phygitals, HobbyScan, Grumpy Dad Cards, Singlecards.eu, Tradenatics, Taliko, Cardora, Sammelgeist, Aloha Card Shop, Cardsnation.cz, CardEmpire, Big Apple Collects, Hobby House London, Card Hunter Collectibles, Hoops Hobby, MK Cards and Sportovní archiv Zálesí public sources",
   "sourceUrl": "https://docs.collectorcrypt.com/marketplace/api",
   "sourceDocs": [
     "https://docs.collectorcrypt.com/marketplace/api",
@@ -18,10 +18,12 @@
     "https://www.bigapplecollects.com/about",
     "https://hobbyhouselondon.com/about",
     "https://cardhuntercollect.com/terms-of-service",
-    "https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/"
+    "https://hoopshobby.com/2024/07/28/pacers-autographs-by-the-letter-j-part-1/",
+    "https://mkkards.com/pages/about-us",
+    "https://www.autogramy-sport.cz/cz-nba/"
   ],
   "imageDocs": "https://docs.collectorcrypt.com/metadata",
-  "fetchedAt": "2026-12-26T09:33:05.438Z",
+  "fetchedAt": "2026-12-29T02:30:56.026Z",
   "records": [
     {
       "id": "2026092327C265753",
@@ -11275,32 +11277,72 @@
       "width": 1491,
       "height": 2077,
       "checkedAt": "2026-12-26T09:33:05.438Z"
+    },
+    {
+      "id": "mk-10256654303396",
+      "sourceId": "mk-10256654303396",
+      "personId": "1642926",
+      "playerName": "Tamar Bates",
+      "title": "2021-22 - Tamar Bates - Bowman Chrome University Pink Refractors - #39",
+      "year": 2021,
+      "set": "Bowman Chrome University",
+      "cardNumber": "39",
+      "parallel": "Pink Refractor",
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": false,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0591/5364/5732/files/front-2025-06-14T121446.024.jpg",
+      "fullImageUrl": "https://cdn.shopify.com/s/files/1/0591/5364/5732/files/front-2025-06-14T121446.024.jpg",
+      "backImageUrl": "https://cdn.shopify.com/s/files/1/0591/5364/5732/files/back-2025-06-14T121443.088.jpg",
+      "sourceUrl": "https://mkkards.com/products/2021-22-ousmane-dieng-bowman-chrome-university-pink-refractors-9-copy",
+      "sourceName": "MK Cards",
+      "sourceDocs": "https://mkkards.com/pages/about-us",
+      "width": 796,
+      "height": 1094,
+      "checkedAt": "2026-12-26T12:00:26.733Z"
+    },
+    {
+      "id": "saz-4a-krejci",
+      "sourceId": "saz-4a-krejci",
+      "personId": "1630249",
+      "playerName": "Vít Krejčí",
+      "title": "2021-22 Panini Chronicles National Pride Signatures #NPS-VIT Vít Krejčí",
+      "year": 2021,
+      "set": "Panini Chronicles National Pride Signatures",
+      "cardNumber": "NPS-VIT",
+      "parallel": null,
+      "grade": null,
+      "gradingCompany": null,
+      "autographed": true,
+      "imageUrl": "https://www.autogramy-sport.cz/A1%20-%20Sport/e%20-%20Cz%20NBA/4a%20Krejci.jpg",
+      "fullImageUrl": "https://www.autogramy-sport.cz/A1%20-%20Sport/e%20-%20Cz%20NBA/4a%20Krejci.jpg",
+      "backImageUrl": null,
+      "sourceUrl": "https://www.autogramy-sport.cz/cz-nba/",
+      "sourceName": "Sportovní archiv Zálesí",
+      "sourceDocs": "https://www.autogramy-sport.cz/cz-nba/",
+      "width": 324,
+      "height": 450,
+      "checkedAt": "2026-12-29T02:30:56.026Z"
     }
   ],
   "intakeReport": {
-    "checkedAt": "2026-12-26T09:33:05.438Z",
-    "previous": 505,
-    "candidateCount": 2,
-    "added": 2,
+    "checkedAt": "2026-12-29T02:30:56.026Z",
+    "previous": 508,
+    "candidateCount": 1,
+    "added": 1,
     "rejected": 0,
     "skipped": 0,
-    "total": 507,
+    "total": 509,
     "rosterPlayers": 594,
-    "coveredPlayers": 507,
-    "missing": 87,
+    "coveredPlayers": 509,
+    "missing": 85,
     "stoppedSources": [],
     "additions": [
       {
-        "personId": "1643539",
-        "sourceId": "gdc-30379",
-        "playerName": "Henri Veesaar",
-        "sourceName": "Grumpy Dad Cards"
-      },
-      {
-        "personId": "1631245",
-        "sourceId": "hh-4641",
-        "playerName": "Quenton Jackson",
-        "sourceName": "Hoops Hobby"
+        "personId": "1630249",
+        "sourceId": "saz-4a-krejci",
+        "playerName": "Vít Krejčí",
+        "sourceName": "Sportovní archiv Zálesí"
       }
     ],
     "failures": [],
@@ -11325,10 +11367,6 @@
       {
         "personId": "1643709",
         "name": "Miles Barnstable"
-      },
-      {
-        "personId": "1642926",
-        "name": "Tamar Bates"
       },
       {
         "personId": "1643548",
@@ -11501,10 +11539,6 @@
       {
         "personId": "1643257",
         "name": "Jayson Kent"
-      },
-      {
-        "personId": "1630249",
-        "name": "Vít Krejčí"
       },
       {
         "personId": "1642502",

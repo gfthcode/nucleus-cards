@@ -158,11 +158,33 @@ export const SOURCE_POLICIES = Object.freeze({
     imagePath: /^\/wp-content\/uploads\/2024\/07\/quenton_jackson_01\.jpg$/,
     id: /^hh-4641$/,
   }),
+  "Sportovní archiv Zálesí": Object.freeze({
+    docs: "https://www.autogramy-sport.cz/cz-nba/",
+    sourceHost: "www.autogramy-sport.cz",
+    sourcePath: /^\/cz-nba\/$/,
+    imageHosts: Object.freeze(["www.autogramy-sport.cz"]),
+    imagePath: /^\/A1%20-%20Sport\/e%20-%20Cz%20NBA\/4a%20Krejci\.jpg$/,
+    id: /^saz-4a-krejci$/,
+  }),
+  "MK Cards": Object.freeze({
+    docs: "https://mkkards.com/pages/about-us",
+    sourceHost: "mkkards.com",
+    sourcePath: /^\/products\/2021-22-ousmane-dieng-bowman-chrome-university-pink-refractors-9-copy$/,
+    imageHosts: Object.freeze(["cdn.shopify.com"]),
+    imagePath: /^\/s\/files\/1\/0591\/5364\/5732\/files\/(?:front-2025-06-14T121446\.024|back-2025-06-14T121443\.088)\.jpg$/,
+    id: /^mk-10256654303396$/,
+  }),
 });
 
 // These stores use opaque image names unrelated to their product IDs.
 // Bind the front and back to the inspected listing, including the printed number.
 const reviewedPairs = new Map([
+  // The seller copied a URL slug from another card. The title and both
+  // scans on product 10256654303396 identify Tamar Bates, printed #39.
+  ["mk-10256654303396", ["1642926", 2021, "39",
+    "/products/2021-22-ousmane-dieng-bowman-chrome-university-pink-refractors-9-copy",
+    "/s/files/1/0591/5364/5732/files/front-2025-06-14T121446.024.jpg",
+    "/s/files/1/0591/5364/5732/files/back-2025-06-14T121443.088.jpg"]],
   ["hhl-84685ede0ce93003", ["1641761", 2024, "PDRA-GN",
     "/card/2024-25-topps-bowman-university-s-best-prospect-dual-relic-autograph-grant-nelson-pdra-gn--84685ede0ce93003",
     "/uploads/7c2177cb0005226fa844.jpg",
@@ -334,6 +356,22 @@ export function validateCandidate(row, roster, now = new Date().toISOString()) {
        row.autographed !== true || row.grade != null || row.gradingCompany != null ||
        row.backImageUrl != null || (row.fullImageUrl ?? imageUrl) !== imageUrl)) {
     reject("source-id-mismatch", "Unexpected identity or reverse for the Hoops Hobby front");
+  }
+  // The Czech archive shows several players together. Only 4a depicts
+  // Krejčí. The checklist identifies the number, but not this print run.
+  if (sourceName === "Sportovní archiv Zálesí" &&
+      (personId !== "1630249" || year !== 2021 || cardNumber !== "NPS-VIT" ||
+       row.set !== "Panini Chronicles National Pride Signatures" ||
+       title !== "2021-22 Panini Chronicles National Pride Signatures #NPS-VIT Vít Krejčí" ||
+       row.autographed !== true || row.grade != null || row.gradingCompany != null ||
+       row.parallel != null || row.backImageUrl != null || (row.fullImageUrl ?? imageUrl) !== imageUrl)) {
+    reject("source-id-mismatch", "Unexpected identity or variant for the Krejčí front");
+  }
+  if (sourceName === "MK Cards" &&
+      (title !== "2021-22 - Tamar Bates - Bowman Chrome University Pink Refractors - #39" ||
+       row.set !== "Bowman Chrome University" || row.parallel !== "Pink Refractor" ||
+       row.autographed || row.grade != null || row.gradingCompany != null)) {
+    reject("source-id-mismatch", "Unexpected MK Cards checklist entry or variant");
   }
   if (reviewedPairs.has(sourceId) || [
     "Tradenatics", "Taliko", "Cardora", "Aloha Card Shop", "Cardsnation.cz", "CardEmpire",

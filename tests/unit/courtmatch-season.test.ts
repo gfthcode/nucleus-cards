@@ -192,11 +192,13 @@ describe("CourtMatch snapshot integrity", () => {
     const contexts = publicPhotoCards.map((c) =>
       lookup(getPlayer(c.playerId)!.name, c.playerId),
     );
-    expect(contexts.filter((c) => c?.status === "snapshot")).toHaveLength(446);
-    expect(contexts.filter((c) => c?.boxScore)).toHaveLength(443);
+    expect(contexts.filter((c) => c?.status === "snapshot")).toHaveLength(447);
+    expect(contexts.filter((c) => c?.boxScore)).toHaveLength(444);
+    expect(lookup("Vít Krejčí", "nba-1630249")?.status).toBe("snapshot");
     expect(contexts.filter((c) => c?.status === "stale")).toHaveLength(34);
     expect(lookup("Henri Veesaar", "nba-1643539")).toBeUndefined();
-    expect(contexts.filter((c) => !c)).toHaveLength(27);
+    expect(lookup("Tamar Bates", "nba-1642926")).toBeUndefined();
+    expect(contexts.filter((c) => !c)).toHaveLength(28);
   });
   it("keeps dated, independently computed performance separate from price evidence", async () => {
     const card = publicPhotoCards.find((c) => c.playerId === "nba-1641705")!;

@@ -145,7 +145,9 @@ export function CardVisual({
         ) : (
           <div className={styles.placeholder}>
             <b>
-              {side === "back"
+              {failedUrl && failedUrl === imageUrl && onPhotoError
+                ? locale === "en" ? "Photo failed to load" : "卡图暂时无法加载"
+                : side === "back"
                 ? locale === "en"
                   ? "Back photo unavailable"
                   : "背面照片待补充"
@@ -154,7 +156,9 @@ export function CardVisual({
                   : "实物卡图待补充"}
             </b>
             <strong>{playerName}</strong>
-            <small>{cardIdentity}</small>
+            {!(failedUrl && density === "compact" && onPhotoError) && (
+              <small>{cardIdentity}</small>
+            )}
           </div>
         )}
         {next && face(next.side, next)}
@@ -262,6 +266,8 @@ function frameFor(image: PhotoRef, side: CardSide) {
     return { axis: "sideways", ratio: 1393 / 1000 };
   if (cardId === "photo-sg106094")
     return { axis: "sideways", ratio: 800 / 571 };
+  if (cardId === "photo-mk-10256654303396")
+    return { axis: "sideways", ratio: 1094 / 796 };
   return null;
 }
 

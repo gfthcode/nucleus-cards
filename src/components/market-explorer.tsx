@@ -17,6 +17,7 @@ import {
   FlipHorizontal2,
   Grid2X2,
   List,
+  RefreshCcw,
   Search,
   SlidersHorizontal,
   Star,
@@ -135,6 +136,8 @@ const Product = memo(function Product({
   const name = displayPlayerName(row.player, locale);
   const source = row.photoEvidence;
   const { side, next, unavailable, select } = useCardTurn();
+  const [failedFace, setFailedFace] = useState<typeof side>();
+  const [photoAttempt, setPhotoAttempt] = useState(0);
   const canFlip =
     view !== "table" && !row.demo && source &&
     row.image?.cardId === row.id && row.image.imageVerified && row.image.backUrl;
@@ -301,14 +304,38 @@ const Product = memo(function Product({
         data-analytics-label={row.player.name}
       >
         <CardVisual
+          key={photoAttempt}
           card={row}
           player={row.player}
           density="compact"
           priority={priority}
           side={side}
-          next={next}
+          onPhotoError={source && !row.demo ? () => setFailedFace(side) : undefined}
+          next={next && next.side === failedFace ? {
+            ...next,
+            ready: () => {
+              setFailedFace(undefined);
+              next.ready();
+            },
+          } : next}
         />
       </Link>
+      {failedFace === side && !next && (
+        <button
+          type="button"
+          className={styles.reloadPhoto}
+          aria-label={(en ? "Retry photo" : "重试加载卡图") + " · " + identity}
+          onClick={(event) => {
+            // Keep the user's place when the retry control disappears.
+            event.currentTarget.closest("article")?.querySelector("a")?.focus({ preventScroll: true });
+            setFailedFace(undefined);
+            setPhotoAttempt((n) => n + 1);
+          }}
+        >
+          <RefreshCcw size={13} aria-hidden />
+          {en ? "Retry" : "重新加载"}
+        </button>
+      )}
       <footer>
         <div className={styles.evidence}>
           {next ? (
